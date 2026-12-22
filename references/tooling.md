@@ -1,0 +1,110 @@
+# Built-in browser tools
+
+Start with what works in the project. A single labeled range input can update a scoped CSS variable. Use a module below when it saves work. A [reference check](match.md), [file conversion](convert.md) or [repeatable state](states.md) may need no editor at all.
+
+For a full example, open [Ripple study](../assets/example.html) locally and see [how it connects the controls](../assets/example.js). Keep the project’s design and renderer when adapting it.
+
+## Pick the smallest set
+
+| Decision | Files to copy into the development preview | Use |
+| --- | --- | --- |
+| Tune several values | [controls.js](../assets/controls.js) and [controls.css](../assets/controls.css) | Labeled inputs, exact numbers, optional groups and a floating panel |
+| Edit an easing or spring when the curve is open | [curve.js](../assets/curve.js) and [curve.css](../assets/curve.css) | Current motion, named presets, custom curves and playback marker |
+| Coordinate effects | [timeline.js](../assets/timeline.js) and [timeline.css](../assets/timeline.css) | One labeled clip per coordinated effect, signed offsets, durations, event markers and a shared playhead |
+| Compare with the original | [hold-to-compare.js](../assets/hold-to-compare.js) | A temporary preview while a pointer or key is held |
+| Recover a complex draft | [draft-recovery.js](../assets/draft-recovery.js) | An optional restore or discard choice on return |
+| Transfer selected settings | [property-transfer.js](../assets/property-transfer.js) | A validated, in-memory copy between compatible targets |
+| Keep and revisit alternatives | [variations.js](../assets/variations.js) and [variations.css](../assets/variations.css) | Locks, selected changes, named snapshots and optional thumbnails |
+| Branch from a favorite | [rounds.js](../assets/rounds.js) | [Rounds](rounds.md) with protected source choices, independent drafts and validated import |
+
+Load each chosen script and its stylesheet, if provided, before mounting. For timing alone, the timeline works without the curve module. Load the curve module when editing easing or rendering saved curve overrides. If it is already loaded and curves are settled, pass `easingHost: false` to keep the editor hidden while preserving playback. For a single offline HTML file, inline their contents in `<style>` and `<script>`. In an app, use the existing development-only path and mount after the host exists. Avoid imports from the installation path. Call each instance’s `destroy()` when its view unmounts.
+
+## Inspect, arrange or review
+
+| Question | Smallest optional tool |
+| --- | --- |
+| What does the reference actually use? | [Measurement](extract.md) with [measure.js](../assets/measure.js) |
+| How do live drafts relate? | [Canvas](canvas.md) with [canvas.js](../assets/canvas.js) and [canvas.css](../assets/canvas.css) |
+| Which named component state matters? | The same canvas in [components mode](components.md) |
+| Where can a user go next? | [Journey data](journeys.md) works as an outline. For the interactive map, load the canvas plus [journey.js](../assets/journey.js) and [journey.css](../assets/journey.css). |
+| Where did a reviewer see an issue? | [Feedback and evidence](evidence.md) with [feedback.js](../assets/feedback.js) and [feedback.css](../assets/feedback.css) |
+
+Load only the relevant scripts. For example, measuring a color needs no canvas. Use the surrounding project’s controls when they already answer the question. The [one-slider example](../assets/timing-example.html) uses just the curve and draft history helpers.
+
+## Connect a draft
+
+```html
+<link rel="stylesheet" href="controls.css">
+<div id="inspector"></div>
+<script src="controls.js"></script>
+<script>
+  const fields = [
+    {key: 'duration', label: 'Duration', type: 'range',
+     min: 100, max: 600, step: 10, unit: 'ms', value: 220},
+    {key: 'direction', label: 'Direction', type: 'select',
+     options: ['Up', 'Down'], value: 'Up'}
+  ];
+  const panel = DesignLab.controls(document.querySelector('#inspector'), {
+    fields,
+    values: draft,
+    onChange(values, key) {
+      Object.assign(draft, values);
+      render(draft);
+    }
+  });
+</script>
+```
+
+Provide the project’s `draft` and `render`. Each field has a unique key, label, type and default `value`. For a range, choose bounds and a step that represent the exact default and saved values. The panel rejects off-step settings. A select uses strings. A checkbox uses a boolean. Text and color take strings. Add `group` to a field for a collapsible section. Set `placement: 'floating'` and `title` on the panel when inline controls would crowd the preview. The panel falls back to inline placement if necessary.
+
+Pass a stable `baseline` object to enable [individual reset and modified indicators](editing.md#adjust-one-value). Set `step` to the smallest legal interval and optionally set `nudge` to a positive multiple for ordinary arrow keys. The [Ripple study](../assets/example.js) uses a 5% nudge and a 1% step for brightness. The timeline accepts a baseline clip array, matched by ID.
+
+Keep one plain draft. When recalling a preset, update the draft, call `panel.set(draft)`, `editor.set(draft.curve)` or `timeline.setClips(draft.clips)` for the mounted tools, then refresh the preview. These setters do not emit edits. Apply the same validation to restored data as to any [import](history.md#share-an-experiment).
+
+## Draft history
+
+Use the project’s existing history or include [draft-history.js](../assets/draft-history.js) and [its toolbar styles](../assets/draft-history.css) when several editable values, linked effects or costly recovery make draft history useful. A simple preview can use native undo or a property reset. The [ripple example](../assets/example.js) shares one history across timing, curves and style controls.
+
+Mount `DesignLab.draftHistory(scope, {read, apply, undo, redo, onCommit})` with the experiment root and its two button elements. Use `document` only on a dedicated page. Return a small JSON-compatible draft from `read()`. Wrap actual draft changes in `edits.edit(() => { /* update the draft */ })`. Preview each input. Leave scrubbing and playback outside the edit. The helper keeps up to 50 changes in memory and combines pointer gestures and typed values.
+
+Optional `onCommit(snapshot)` receives the current draft once after each completed change, undo or redo. Treat it as read-only. Use it for [local recovery](editing.md#recover-a-draft) if needed.
+
+Restore values and redraw in `apply(snapshot)` without recording a new edit. Use `timeline.setClips(snapshot.clips, {preservePlayback: true})` to keep playback and the current frame independent. Call `edits.destroy()` when unmounting. See [draft history behavior](history.md#undo-and-redo).
+
+## Add only the behavior needed
+
+- **Curve.** Mount `DesignLab.curve(host, {value, onChange})`. Use `{type: 'bezier', x1: 0.35, y1: 0.05, x2: 0.75, y2: 0.3}` or `{type: 'spring', stiffness: 150, damping: 14, mass: 1}`. Pass normalized time to `DesignLab.sampleCurve(value, progress)` and `editor.mark(progress)`. Keep overshoot visible. Match the product’s [motion model](tune.md) before transferring settings.
+- **Timeline.** Mount `DesignLab.timeline(host, {duration, clips, onChange, onFrame, onSelect, inspectorId, layoutKey, easingHost, nativeCurve})` with milliseconds. A clip such as `{id: 'drop', label: 'Drop', endLabel: 'Landing', start: 0, duration: 620}` can anchor `{id: 'ring', label: 'Ring', after: 'drop', offset: 30, duration: 940}`. Each parent with followers gets a marker at its end. Use `endLabel` to name that event. Give every secondary effect a separate clip and keep starts, signed offsets and durations on the timeline. Choose a duration that contains the sequence. `onChange(clips)` gets edited timing. `onFrame(ms, frames)` runs on mount and during preview. Render from the [active curve](#connect-easing-to-the-preview) and `frames.ring.active`. Use `seek(ms)`, `play()`, `pause()` or `replay()` on the same [clock](timeline.md).
+- **Variations.** Mount `DesignLab.variations(host, {fields, read, apply, thumbnail})`. List just the ranges, selects and checkboxes that can change together. Keep the seed outside that list. `read()` returns a complete JSON-compatible snapshot. `apply(snapshot)` restores a draft. Call `refresh()` on the instance after external edits. An optional `thumbnail(element, snapshot)` draws a miniature using its own values. Follow the [history guide](history.md) for storage choices.
+
+### Connect the effect inspector
+
+Keep a stable ID for each clip. The timeline highlights a label and its clip together and calls `onSelect(id)` on mount and activation. Use that ID to display the effect’s visual and behavior controls, adding easing only when the curve is open. Handle an empty timeline with no selection (`null`). The [ripple example](../assets/example.js) reads the current draft when switching effects. It keeps selection separate from `onChange` and saved presets.
+
+Pass the ID of a focusable inspector region as `inspectorId` to show **Inspect** on the active row. Use `tabindex="-1"` on the region if needed. Offer a way back to the active row. **Enter** or **Space** selects a focused label or clip. Arrow keys still edit timing.
+
+Use unique clip IDs and whole milliseconds. A linked clip can precede its anchor’s end with a negative offset. Moving an anchor stops at the first limit reached by any follower. The spring graph samples one second of motion from rest. It can overshoot or still be settling at the last sample. The example holds the final pose when the clip ends.
+
+### Connect easing to the preview
+
+When the curve is an open question, load the curve module and pass an element as `easingHost` in the selected effect’s inspector. The timeline otherwise uses the region named by `inspectorId` or an inline editor. Pass `nativeCurve(id)` when an exact starting curve is known. A standalone effect can use `DesignLab.easing(host, {value, nativeCurve, onChange})` with a concrete starting curve. Its `set(value)`, `mark(progress)` and `destroy()` methods work like the curve editor’s.
+
+Keep raw time in `frame.progress`. With **Current motion** or an older clip, run the original renderer. A preset or custom override supplies `frame.eased` and `frame.curve`. For one property use `frame.eased ?? original(frame.progress)`. For staggered children, sample `frame.curve` at each child’s local progress. Applying it to an already eased value changes the motion twice.
+
+Keep each clip’s `easing` in the draft returned by `onChange`. For example, `{mode: 'ease-out'}` selects a preset and `{mode: 'custom', custom: {type: 'bezier', x1: .3, y1: 0, x2: .7, y2: 1}}` saves an editable curve. Switching to a preset retains the last manual curve. Restore clips with `setClips`. For a thumbnail, `timeline.sample(snapshot.clips, ms)` evaluates the saved settings without seeking or changing the draft. The [Ripple study](../assets/example.js) demonstrates both paths.
+
+### Remember the row layout
+
+Pass a stable, project-specific `layoutKey` for each study. The [Ripple study](../assets/example.js) uses `'ripple-study'`. The timeline saves just the ordered clip IDs in versioned local storage. It ignores missing and duplicate IDs and appends new effects in source order. If the key is omitted or storage is unavailable, changes still work in memory.
+
+Move the grip with a vertical drag or the keyboard. The timeline moves the existing row without changing selection, invoking `onChange` or changing the clip array. Keep this layout out of presets, undo history and motion exports.
+
+### Save variations
+
+Snapshots stay in memory by default. The Ripple study explicitly saves named snapshots in the current browser, validates them on recall and keeps each curve with its clip. It checks named and custom choices with `DesignLab.validEasing(value)`. For browser storage, supply a project-specific, versioned `storageKey` and a `validate(snapshot)` function that returns true only for complete, compatible values. Keep sensitive data out. When the browser blocks storage or the existing data fails validation, changes stay in the session.
+
+## Style the tuning tools
+
+Use the host font and a neutral grayscale palette. Scope the editor’s `--dl-ink`, `--dl-muted`, `--dl-line`, `--dl-surface` and `--dl-soft` to its controls. Keep `--dl-accent` neutral too, with charcoal on light surfaces or a light gray on dark ones. Avoid inheriting a product’s brand accent for active controls, focus rings or curves.
+
+Distinguish selected tracks, active handles and modified values with outlines, contrast and visible labels. Make the playhead readable across the empty track and filled clips. Preserve colors in artwork, swatches, preset thumbnails and the actual product. Check keyboard focus and narrow widths. Keep the tools outside the [production build](workspace.md).

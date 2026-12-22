@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Room booking journey</title>
+<link rel="stylesheet" href="canvas.css">
+<link rel="stylesheet" href="journey.css">
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; padding:clamp(14px,3vw,48px); background:#fafaf7; color:#202628; font:15px/1.5 system-ui,sans-serif }
+  main { max-width:1280px; margin:auto }
+  h1 { font-weight:665; font-size:clamp(28px,4vw,40px); letter-spacing:-.045em; margin:0; line-height:1.15 }
+  main > p { max-width:76ch; color:#535b61; margin:12px 0 24px }
+  #map { height:clamp(632px,72svh,860px) }
+  .room { background:#f2f4f8; padding:16px; height:100%; display:flex; flex-direction:column; justify-content:space-between; gap:8px; color:#1d3053 }
+  .room[data-step=reserved] { background:#e2f1e8; color:#164932 }
+  .room[data-step=conflict] { background:#fff0dc; color:#7a340b }
+  .room h2 { margin:0; font-size:20px; letter-spacing:-.04em; line-height:1.2 }
+  .room p { margin:0; font-size:14px }
+  .room label { font-weight:550; font-size:14px; display:flex; gap:8px; align-items:center; flex-wrap:wrap }
+  .room :is(button,input,select) { padding:8px 10px; color:inherit; font:inherit; font-size:14px; border:1px solid #b2bac5; background:white; border-radius:7px; min-width:0; max-width:100% }
+  .room input { width:100% }
+  .room select { flex:1 }
+  .room button { background:#223e72; color:white; cursor:pointer; font-weight:550; padding-block:10px; border:0 }
+  .room button:hover { background:#122b56 }
+  .room :focus-visible { outline:3px solid #315ef8; outline-offset:2px }
+  .room [data-title] { font-size:20px; font-weight:650; line-height:1.2; overflow-wrap:anywhere }
+  .legend { margin-top:16px; font-size:14px; max-width:90ch }
+</style>
+</head>
+<body>
+<main>
+  <h1>Room booking journey</h1>
+  <p>Change the time and follow the booking. Choose 11:00 to try a conflict, then return to the same draft. No room is actually reserved.</p>
+  <div id="map"></div>
+  <p class="legend">Open a step to inspect it. Blue action labels jump to a mapped destination. Counts describe the evidence for each action. Following a link does not verify the transition.</p>
+</main>
+<!-- This data can also drive an outline, a test plan or a different viewer. -->
+<script type="application/json" id="booking">
+{
+  "entry": "choose", "goal": "reserved",
+  "steps": [
+    {"id":"choose","name":"Choose a time","kind":"live","actions":[
+      {"label":"Continue","to":"review","status":"source-confirmed"}
+    ]},
+    {"id":"review","name":"Review","kind":"live","actions":[
+      {"label":"Reserve","to":"reserved","status":"expected"},
+      {"label":"Slot taken","to":"conflict","status":"expected"},
+      {"label":"Edit","to":"choose","status":"source-confirmed"}
+    ]},
+    {"id":"reserved","name":"Booked","kind":"live","actions":[
+      {"label":"Cancel booking","status":"unverified"}
+    ]},
+    {"id":"conflict","name":"Time taken","kind":"proposal","actions":[
+      {"label":"Retry","to":"choose","status":"expected"}
+    ]}
+  ]
+}
+</script>
+<script src="canvas.js"></script>
+<script src="journey.js"></script>
+<script>
+  const draft = { time:'10:00', title:'Studio review' };
+  const flow = JSON.parse(document.getElementById('booking').textContent);
+  const summaries = [];
+  function refresh() {
+    for (const el of summaries) {
+      el.querySelector('[data-title]').textContent = draft.title.trim() || 'Untitled meeting';
+      el.querySelector('[data-slot]').textContent = 'North room · ' + draft.time + ' · 30 min';
+    }
+  }
+  const viewer = DesignLab.journey(document.getElementById('map'),{
+    id:'room-booking', flow, height:218,
+    render(step,follow) {
+      const el = document.createElement('section');
+      el.className = 'room';
+      el.dataset.step = step.id;
+      if (step.id === 'choose') {
+        el.innerHTML = '<label>Meeting name<input maxlength="32"></label><label>Start time<select><option>10:00</option><option>11:00</option><option>14:30</option></select></label><button type="button">Continue</button>';
+        const input = el.querySelector('input');
+        input.value = draft.title;
+        input.oninput = () => { draft.title = input.value; refresh(); };
+        el.querySelector('select').onchange = e => { draft.time = e.target.value; refresh(); };
+        el.querySelector('button').onclick = () => follow('review');
+      } else if (step.id === 'conflict') {
+        el.innerHTML = '<h2>That time was taken</h2><p>Your meeting name is saved in this draft. Pick a different start time.</p><button type="button">Choose another time</button>';
+        el.querySelector('button').onclick = () => follow('choose');
+      } else {
+        el.innerHTML = '<h2></h2><p data-title></p><p data-slot></p>';
+        summaries.push(el);
+        if (step.id === 'review') {
+          el.querySelector('h2').textContent = 'Check the details';
+          const reserve = document.createElement('button');
+          reserve.type = 'button';
+          reserve.textContent = 'Reserve room';
+          reserve.onclick = () => follow(draft.time === '11:00' ? 'conflict' : 'reserved');
+          el.append(reserve);
+        } else {
+          el.querySelector('h2').textContent = 'Reservation confirmed';
+          const note = document.createElement('p');
+          note.textContent = 'Sample outcome only';
+          el.append(note);
+        }
+      }
+      return el;
+    }
+  });
+  refresh();
+  window.addEventListener('pagehide',e => { if (!e.persisted) viewer.destroy(); });
+</script>
+</body>
+</html>

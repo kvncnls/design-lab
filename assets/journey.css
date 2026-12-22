@@ -1,0 +1,25 @@
+.dl-route { height: 100%; display: flex; flex-direction: column; gap: 12px; }
+.dl-route__tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.dl-route__path { margin: 0; font: 600 14px/1.5 system-ui,sans-serif; overflow-wrap: anywhere; }
+.dl-route__coverage { margin: 0; font: 13px/1.5 system-ui,sans-serif; color: #4c545d; }
+.dl-route__tools button, .dl-route__actions button {
+  font: 550 13px/1.35 system-ui, sans-serif; cursor: pointer; border: 0; text-align: left;
+}
+.dl-route__tools button { padding: 10px 15px; border-radius: 8px; color: white; background: #244ed9; }
+.dl-route__tools button:hover { background: #1b3da9; }
+.dl-route__tools button:disabled { opacity: .55; cursor: default; }
+.dl-route__canvas { min-height: 240px; flex: 1; }
+.dl-route__source { padding: 11px 14px; height: 40px; font: 500 13px/18px system-ui,sans-serif; color: #4c545d; box-sizing: border-box; }
+.dl-route__preview { overflow: auto; overscroll-behavior: contain; }
+.dl-route__actions {
+  height: 112px; padding: 6px 9px; font: 13px/1.5 system-ui,sans-serif; color: #525a65;
+  box-sizing: border-box; overflow: auto; overscroll-behavior: contain;
+}
+.dl-route__actions > * {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 6px;
+  width: 100%; box-sizing: border-box; padding: 6px; border-radius: 5px; overflow-wrap: anywhere;
+}
+.dl-route__actions > button { background: transparent; color: #234ac6; }
+.dl-route__actions > button:hover { background: #edf2ff; }
+.dl-route__actions > * > :last-child { font: 12px/1.4 system-ui,sans-serif; color: #575f68; }
+.dl-route__tools :focus-visible, .dl-route__actions :focus-visible { outline: 3px solid #244ed9; outline-offset: 1px; }

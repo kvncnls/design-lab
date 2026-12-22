@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Component comparison · Design Lab</title>
+<link rel="stylesheet" href="canvas.css">
+<link rel="stylesheet" href="components-example.css">
+</head>
+<body>
+<main>
+  <h1>Notice tones</h1>
+  <p class="lead">Compare the same notice with matched content, dimensions and theme. Change tone only, then inspect hover, focus, selection and details without changing product defaults.</p>
+  <div id="component-canvas" class="components-host" aria-label="Component comparison canvas"></div>
+  <p class="canvas-note">Choose a notice from the menu to inspect it at full size. Back returns to the comparison.</p>
+  <div class="study-notes" aria-label="Study notes">
+    <p><strong>Coverage</strong> Four supported tone values use the same fixture and dimensions. Hover and focus are live. Selection and details stay local to this browser tab.</p>
+    <p><strong>Omissions</strong> Loading, disabled, long-copy and error recovery are outside this question. <button class="text-button" id="open-method" type="button">Read the method</button></p>
+  </div>
+</main>
+
+<dialog id="method-dialog" aria-labelledby="method-title">
+  <div class="dialog-heading">
+    <div>
+      <h2 id="method-title">How to compare the notices</h2>
+    </div>
+    <form method="dialog">
+      <button class="icon-button" type="submit" aria-label="Close method">×</button>
+    </form>
+  </div>
+  <p>Only the tone value changes between cards. The content, theme, dimensions and spacing stay fixed so the visual and interaction differences remain easy to judge.</p>
+  <p>Use the real buttons inside a card to select it or open its local details dialog. Any selection is a draft in this tab and can be changed without writing to the product.</p>
+</dialog>
+
+<dialog id="details-dialog" aria-labelledby="details-title">
+  <div class="dialog-heading">
+    <div>
+      <h2 id="details-title">Team update ready · <span id="details-tone">Selected tone</span></h2>
+    </div>
+    <form method="dialog">
+      <button class="icon-button" type="submit" aria-label="Close details">×</button>
+    </form>
+  </div>
+  <p id="details-copy">This local dialog is opened by the component so its return path can be checked without leaving the study.</p>
+</dialog>
+
+<noscript>
+  <p class="no-script">JavaScript is needed for the live comparison.</p>
+</noscript>
+<script src="canvas.js"></script>
+<script src="components-example.js"></script>
+</body>
+</html>

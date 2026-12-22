@@ -1,0 +1,21 @@
+.dl-history {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.dl-history button {
+  min-height: 40px;
+  padding: 7px 12px;
+  border: 1px solid var(--dl-line, #b0b0b0);
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: 540 .9rem/1.35 system-ui, sans-serif;
+  cursor: pointer;
+}
+.dl-history button:hover:enabled { background: var(--dl-soft, #f4f4f4) }
+.dl-history button:disabled { opacity: .5; cursor: default }
+.dl-history button:focus-visible { outline: 2px solid var(--dl-accent, #303030); outline-offset: 2px }
+@media (pointer: coarse) {
+  .dl-history button { min-height: 44px }
+}

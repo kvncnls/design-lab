@@ -1,0 +1,79 @@
+:root {
+  color: #192724;
+  background: #fafaf7;
+  font: 16px/1.45 system-ui, sans-serif;
+  --green: #165b49;
+  --muted: #566560;
+  --line: #d8dfd9;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body, h1, h2, p, ul { margin: 0 }
+main { max-width: 1050px; margin: auto; padding: clamp(28px, 7vw, 80px) clamp(16px, 4vw, 40px) 64px }
+header, h1, .controls, [role=group], label, .summary { display: flex; align-items: center; gap: 12px }
+header { justify-content: space-between; margin-bottom: 34px; flex-wrap: wrap }
+h1 { font-size: clamp(1.9rem, 4vw, 2.4rem); line-height: 1.2; letter-spacing: -.045em; font-weight: 650 }
+h1 svg { color: var(--green) }
+svg:not(h1 svg) { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round }
+button, select, input { color: inherit; font: inherit; border: 0; background: none }
+button, select, .group, #group { cursor: pointer }
+input, select, button, .group { min-height: 44px }
+button, select, .controls, .summary { font-size: .91rem }
+select, [type=search] { border: 1px solid #abb7b0; background: white; border-radius: 9px; padding: 8px 12px }
+.search { position: relative; width: min(100%, 324px) }
+.search svg { position: absolute; left: 14px; color: var(--muted); pointer-events: none }
+[type=search] { width: 100%; padding-left: 42px }
+[type=search]::placeholder { color: var(--muted) }
+:focus-visible { outline: 3px solid #275db6; outline-offset: 3px; border-radius: 6px }
+.controls { flex-wrap: wrap; gap: 10px }
+[role=group] { gap: 3px; margin-right: auto }
+[role=group] button { border-radius: 9px; font-weight: 550; padding: 0 13px }
+button span { font-variant-numeric: tabular-nums; font-weight: 400; margin-left: 3px }
+[aria-pressed=false]:hover { background: #edf1ec }
+[aria-pressed=true] { background: var(--green); color: white }
+select { max-width: 100% }
+.group { white-space: nowrap; gap: 8px; padding: 0 4px }
+#group { accent-color: var(--green); margin: 0; width: 17px; height: 17px; min-height: auto }
+.summary { color: var(--muted); margin-top: 12px; min-height: 48px; border-bottom: 1px solid var(--line) }
+#clear { color: var(--green); text-decoration: underline; text-underline-offset: 3px; font-weight: 550 }
+h2 { font-size: 1.16rem; letter-spacing: -.02em; padding: 26px 0 10px }
+ul { list-style: none; padding: 0 }
+li { border-bottom: 1px solid var(--line) }
+a {
+  display: grid; grid-template-columns: 44px minmax(0, 1fr) 135px 135px 20px;
+  align-items: center; gap: 16px; padding: 20px 4px; color: inherit; text-decoration: none;
+  overflow-wrap: anywhere;
+}
+a:hover, a:focus-visible { background: #f0f4ee }
+a:hover strong { color: var(--green); text-decoration: underline; text-underline-offset: 4px }
+a .symbol { width: 44px; height: 44px; border-radius: 12px; padding: 10px; background: #e0f0e6; color: #246550 }
+[data-type=prototype] .symbol { color: #54488d; background: #ebe8f6 }
+[data-type=prototype] .tool, li:not([data-type=prototype]) .prototype { display: none }
+strong { display: block; font-size: 1.06rem; letter-spacing: -.015em; font-weight: 630 }
+.description, .category, time, .unknown-date { color: var(--muted) }
+.description { display: block; font-size: .93rem; margin-top: 3px }
+.meta, time, .unknown-date { font-size: .87rem }
+.category, time span { display: block }
+time, .unknown-date { text-align: right; font-variant-numeric: tabular-nums }
+@media (max-width: 890px) {
+  [role=group] { width: 100% }
+  a { grid-template-columns: 44px minmax(0, 1fr) 130px 20px; gap: 6px 14px }
+  .meta { grid-column: 2; display: flex; gap: 10px; flex-wrap: wrap; color: var(--muted) }
+  .symbol, time, .unknown-date, a svg:last-child { grid-row: 1 / 3 }
+  time, .unknown-date { grid-column: 3 }
+  a svg:last-child { grid-column: 4 }
+}
+@media (max-width: 660px) {
+  header { margin-bottom: 16px; gap: 24px }
+  .search { width: 100% }
+  [role=group] button { padding: 0 8px; flex: auto }
+  select { flex: 1 1 128px; min-width: 0 }
+  .group { width: 100% }
+  .summary { margin: 0 }
+  a { grid-template-columns: minmax(0, 1fr) 20px; padding: 16px 0 }
+  .symbol { display: none }
+  .study, .meta, time, .unknown-date { grid-column: 1 }
+  time, .unknown-date { grid-row: 3; text-align: left }
+  time span { display: inline; margin-left: 6px }
+  a svg:last-child { grid-column: 2; grid-row: 1 / 4 }
+}
