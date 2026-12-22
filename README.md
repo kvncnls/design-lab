@@ -1,0 +1,190 @@
+# Design Lab
+
+**Make ideas tangible. Make exploration effortless.**
+
+Design Lab helps you decide how something should look or work without requiring design vocabulary. Explore UI prototypes, marketing pages, graphic design, illustration and visual identity. Try different executions of a favorite, tune a specific detail, reproduce a rare state, prepare a file for your project or build a reusable experiment. A preview can run as a standalone HTML file or inside your project’s development-only `/lab`.
+
+> Explore generously. Select deliberately. Refine relentlessly. Ship what belongs.
+
+Keep the `design-lab` folder together, including `assets/`, `references/` and `agents/`. Start a new chat and use `$design-lab`.
+
+## Choose the right ambition
+
+The medium changes what deserves attention.
+
+| Medium | Aim for |
+| --- | --- |
+| Everyday app | Ease, confidence and a detail that stays useful through repetition |
+| Marketing or landing page | Story, intrigue, desire and memorability that serve the message |
+| Graphic design, illustration or visual identity | Visual impact, originality, composition and point of view |
+
+Start here or bring a question from Soul. If you like one poster better, try its lettering on the other version. You can ask Soul to explain what changed and why it might matter. Either Skill works alone. You choose what to keep. A preference is useful even before anyone has tested how the audience responds.
+
+## Time to first usable experiment
+
+Start with the quickest way to test the idea. For a fade, you should be able to change the timing, see the real transition and replay it. Use undo or reset when the edit needs recovery. For a prototype, you should be able to try the main action and repeat it. That can be enough. Add [editing tools](references/editing.md) individually when they help answer the question.
+
+Try a rough sketch just to see what happens. Push it until it breaks, then bring back what worked. When choosing what to ship, give the strongest alternatives the same attention to detail.
+
+The [tuning controls](references/tooling.md#style-the-tuning-tools) use neutral grays. Outlines and labels show which effect you selected, where the keyboard focus is and which values you changed. The preview and its swatches keep the colors you chose.
+
+## Try it offline
+
+Open any example in a browser with its neighboring files in place. No packages or server are required. Each example is a separate starting point. A direct question may need no example at all.
+
+| Try | What to look for |
+| --- | --- |
+| [Lab index](assets/index-example.html) | Browse the nine examples. Try filtering, grouping and sorting, then open a study and go back. |
+| [Session picker](assets/schedule-example.html) | Try choosing a festival session by schedule or interest. Compare two executions of either idea and tune a layout. |
+| [Festival poster](assets/poster-example.html) | Explore three art directions. Try another composition, vary the seed and export the chosen SVG. |
+| [Save confirmation](assets/timing-example.html) | Drag one slider and replay. Use Shift for larger steps or Alt/Option for finer ones. Reset just the duration. |
+| [Reference measurement](assets/measure-example.html) | Inspect a rendered source and sample local colors. Separate the measurement from your interpretation. |
+| [Print motion](assets/freeform-example.html) | Branch a print with + and compare two curves on the same clock. Only the view and original positions survive reload. |
+| [Notice tones](assets/components-example.html) | Compare public variants with matched content. Select a notice and open its dialog using the keyboard. |
+| [Room booking](assets/journey-example.html) | Try the conflicting 11:00 slot and retry. Return from full-size inspection to the same map. |
+| [Feedback](assets/feedback-example.html) | Pin a note, resolve it and copy a handoff with its context. |
+| [Ripple study](assets/example.html) | Trim the drop to move the landing marker and its followers. Reorder tracks and edit a curve without moving the playhead. |
+
+Start with the project’s own controls. The [browser tools](references/tooling.md) are optional. The examples leave product files alone. Save confirmation works entirely in memory. With browser storage available, Ripple remembers your row layout and named snapshots separately from a temporary draft. Reload after an edit to **Restore draft** or **Discard**. Recovery expires seven days after the last edit.
+
+## Explore a design in rounds
+
+Ask for [different ideas](references/explore.md) when the direction is open. Each should give you a different reason to choose it. If you know the idea you want, start with the part you’re still deciding. When you cannot explain a preference, keep the task, content, viewport, seed and starting state steady while changing one variable at a time.
+
+| Ask for | UI prototype | Graphic design |
+| --- | --- | --- |
+| **Concepts** | “How could a visitor find a festival session?” | “What could make this festival poster recognizable?” |
+| **Executions** | “Keep the schedule. Let me compare organizing it by time and by room.” | “Keep the pattern. Show me what circles and ribbons do to the composition.” |
+| **Parameter variations** | “How tightly can we space the listings while keeping long titles readable?” | “Hold the composition and seed. Let me change mark density.” |
+
+In either festival example, choose a concept, select **Explore executions** and then **Tune this design**. **Branch from here** keeps an exact source while you edit a copy. Follow the source link or use **Round** to revisit any earlier set. A branch starts with the same settings. On the poster, **New variation** changes only the seed.
+
+**Export JSON** saves the design settings and related rounds to a file. Use **Open JSON** in the same example to return to your selection. Trial interactions, recent seeds and undo history stay in the current page. Export before leaving. The [two walkthroughs](references/rounds.md#try-the-studies) take you from an open brief to a design you can reproduce.
+
+## Start with the result you need
+
+Tell Design Lab where the result will go and what is hard to judge. If you already know a fade should last 180 ms, it can change the value directly. If you want to find the right timing, it can add one slider and replay. If the fade appears only after a failure, it can make that failure easy to replay. For an artwork you want to reopen, save the favorite and what you need to reproduce it. A procedural illustration may need its seed, renderer version and original dimensions.
+
+If an interaction or architecture would be costly to change and has no reliable precedent, Design Lab usually compares two or three approaches. Each one tests a specific prediction. A familiar pattern or a choice you’ve already made can go straight to verification.
+
+## Where experiments live
+
+Open `/lab` on your development server to find the project's experiments. Each new experiment that needs a page gets one stable address, such as `/lab/registration`. Compare variants and follow a journey on that same page. A quick inline adjustment or standalone HTML example needs no route.
+
+The [lab index](references/index.md) opens with the newest experiments first. Search names and descriptions, filter by **Tools** or **Prototypes**, or pick a category. Use a tool to adjust or measure something. Open a prototype to try a screen or flow. An experiment that does both appears once, under its main purpose.
+
+Sort by creation time in either direction or by name A–Z. Turn on **Group by category** to keep related experiments together in that order. Open an experiment and go back to the same filters, sort order, grouping and scroll position.
+
+Existing `/proto` pages can stay in place while you finish a comparison. If you ask to move a study into `/lab`, its old link can redirect to the new page in development. See the [routing and migration guide](references/workspace.md).
+
+## Example requests
+
+**An existing lab**
+
+> Organize /lab so I can find the navigation prototypes, sort them by name and come back to the same place. Keep the existing experiment links working.
+
+**A visual language**
+
+> Extract the spacing and type relationships from this reference. Tell me which values you could measure and which you inferred. Check the rules on a new empty state.
+
+**A component comparison**
+
+> Compare the supported button sizes with the same long label. Let me inspect each one at full size and open the real menu. Keep submissions local.
+
+**A journey**
+
+> Show the shortest booking path. Expand the conflict and retry branches. Keep my draft while I inspect a step. Mark any transition we haven’t verified.
+
+**One value**
+
+> Use $design-lab to tune the entrance duration in /lab/receipt. Keep our existing replay button. Show one slider with the current value in milliseconds.
+
+In [Save confirmation](assets/timing-example.html), focus the slider. Arrow keys move by 10 ms, **Shift** by 100 ms and **Alt/Option** by 1 ms. A modified value reveals **Reset**. Resetting to 180 ms leaves your easing intact.
+
+When a study has several meaningful edits, use **Undo** and **Redo** with the toolbar or **⌘Z** on Mac and **Ctrl+Z** on Windows and Linux. Add **Shift** to redo. A drag or trim takes one step to reverse. A simple preview can use native undo or a property reset without a history toolbar. Scrubbing and replay leave edit history intact. Text fields keep their native shortcuts.
+
+**Several effects**
+
+Use one [scrubbable timeline](references/timeline.md) when coordinating several effects or their relationships. A single value can use direct editing and replay. Drag a clip horizontally to move it, trim either edge or type exact times on the track. Paused edits keep the playhead fixed.
+
+Drag the grip beside a name up or down with a mouse or touch. You can also focus it and press **↑** or **↓**, **Home** or **End**. The study remembers your arrangement separately from the motion. Changing a time leaves the rows in place, and moving a row leaves playback and undo history intact.
+
+Expose **Easing** only when the curve is an open question or an exact curve must transfer. Preserve the current motion without an inspector when the curve is settled. When it is open, choose a preset or **Custom** to drag curve handles or enter exact values. Scrubbing and playback use the same curve.
+
+In the [Ripple study](assets/example.html), select **Glow** by its name or clip. Both highlight, and the right inspector shows its palette, brightness, spread and easing. Use **Inspect** to reach those controls on a phone. Choose **Presets → Save snapshot** to save all three curves together. With browser storage enabled, you can recall the snapshot after reloading. **Copy prompt** includes the settings for use elsewhere.
+
+To try a change across effects, set **Glow** to **Ease in**, open **Copy and paste properties** and choose **Copy from Glow**. Select **Ripple** and paste just **Easing**. Its palette and timing stay put. Use **Hold for original** with a pointer, Space or Enter to see the original at the same instant. Release to return to your draft. Use the reset arrow beside a changed property to restore just that value.
+
+> Give the mark, glow, coin pop and background ripple separate clips. Show the landing marker and let me start the glow 30 ms before landing. Keep the saved timing unchanged.
+
+**A reference match**
+
+> The title wraps differently in my phone screenshot. Compare the same content at the original width and tell me what explains the difference before changing the typography.
+
+**A one-time conversion**
+
+> Convert our timing spreadsheet to the JSON format the player already reads. Keep the source intact, flag any rounding and check the exported file in the player.
+
+**A rare state**
+
+> Open the failed upload row with a long filename. Let me retry, reset while the response is pending and see whether a late response changes the row. Use local examples only.
+
+**A few ways to solve a problem**
+
+> Use $design-lab to compare our current guide navigation with an inline outline and a bottom sheet. Try the longest topic names at phone width. Show me the same state in each version.
+
+> Mix the outline with features from the other versions. Let me toggle the pieces, undo a change and send a favorite to a teammate running the project locally.
+
+**An unfamiliar visual style**
+
+> Use $design-lab to research a two-color print texture for our hero. Show me the sources and proposed rules first. Once we agree, let me shuffle designs and reopen a favorite.
+
+> Lock the palette. Shuffle only the texture settings and show my pinned versions as thumbnails. Copy a prompt so I can reopen my favorite in another chat.
+
+**An engineering decision**
+
+> Use $design-lab to find out whether our SVG coin would feel smoother on Canvas. Match the appearance and gesture, measure on the same phone and explain the trade-offs.
+
+## Ask in your own words
+
+These are shortcuts for requests. Use any one independently.
+
+| Ask | Result |
+| --- | --- |
+| `research` | Visual vocabulary, sources and proposed constraints. Stop before building for research alone. |
+| `explore` or `compare` | New concepts or executions with a gain and cost for each, or a fair comparison of existing options. |
+| `branch` | A new round from a chosen draft with a way back to its source and earlier alternatives. |
+| `extract` or `measure` | [Find the rules](references/extract.md) that give a reference its character, or inspect one property. |
+| `freeform` | [Arrange and branch live drafts](references/canvas.md) with independent or linked edits. |
+| `components` | [Compare supported variants](references/components.md) under matched conditions. |
+| `journey` | [Trace actions and outcomes](references/journeys.md) with optional recovery branches. |
+| `comment` or `evidence` | [Pin feedback](references/evidence.md) and explain what was checked. |
+| `match` | [Compare a specific target](references/match.md) and isolate the cause of a visible difference. |
+| `convert` | [Transform an asset or dataset](references/convert.md) for the format your project expects. |
+| `recreate` | [Open a hard-to-reach state](references/states.md) or replay the steps leading to it. |
+| `tune` or `riff` | Adjust a value, or try a new direction around a favorite. |
+| `timeline` | Scrub coordinated effects together. Drag clips horizontally to change timing or move rows vertically to organize the view. |
+| `easing` | Open an effect’s curve when easing is still a decision, then compare current motion with a preset, custom Bézier curve or spring at the same frame. |
+| `lock` or `shuffle` | Protect settled values or vary a selected group within its bounds. |
+| `mix` | Combine chosen features and preserve the originals. |
+| `generate` | Reproducible variations with a visible seed and live controls. |
+| `benchmark` | Evidence about competing implementations and the limits of the measurements. |
+| `undo` or `redo` | Reverse or restore a draft edit, including linked effects. Saved settings stay unchanged. |
+| `keep` or `archive` | Record a choice, or move an older study out of the active list while keeping it accessible. |
+| `save`, `apply` or `harvest` | Write settings to a named destination, integrate the chosen result or produce the requested asset from saved values. |
+
+## Know what changes
+
+**Pin a design** keeps a snapshot in the current browser. A comment pin marks a location in a feedback record. A named preset is a reusable starting point. Use a portable link or JSON export to share a configuration with someone running a compatible copy of the project. Opening a shared design creates a draft.
+
+**Copy prompt** describes the target, chosen values and what to preserve for another agent. Attach the exported settings when exact reproduction matters. Copying a prompt leaves the project unchanged.
+
+**Save settings** writes to the project file shown by the lab. If the product already reads that file, the saved settings become its defaults. For exploration without changes to those defaults, ask for preview only.
+
+When you are ready to use a decision in the product, identify the chosen design and the checks that matter.
+
+> Apply the outline I chose in /lab/navigation. Keep the lab for future comparisons. Check the live guide with a keyboard and at phone width.
+
+A decision belongs to the experiment. Repeated feedback can lead to a proposed project rule. The designer approves its scope before adoption.
+
+See the [skill instructions](SKILL.md) and [changelog](CHANGELOG.md).

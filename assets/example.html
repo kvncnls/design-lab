@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ripple study · Design Lab</title>
+<link rel="stylesheet" href="controls.css">
+<link rel="stylesheet" href="curve.css">
+<link rel="stylesheet" href="timeline.css">
+<link rel="stylesheet" href="variations.css">
+<style>
+  :root {
+    --dl-ink: #202020;
+    --dl-muted: #606060;
+    --dl-accent: #303030;
+    --dl-line: #dedede;
+    --dl-surface: #fff;
+    --dl-soft: #f4f4f4;
+    font: 16px/1.45 system-ui, sans-serif;
+    color: var(--dl-ink);
+    background: #f8f8f8;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { max-width: 1300px; margin: auto; padding: 0 clamp(12px, 3.5vw, 52px) 32px; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--dl-accent); outline-offset: 3px; }
+  body > header, .brand, .tools, .switch, .copy, .section-title { display: flex; align-items: center; gap: 12px; }
+  body > header { min-height: 84px; justify-content: space-between; }
+  h1, h2, p { margin: 0; }
+  h1 { font-size: 1rem; font-weight: 500; color: var(--dl-muted); letter-spacing: -.025em; }
+  h2 { font-size: .96rem; font-weight: 610; letter-spacing: -.015em; }
+  .brand strong { font-size: 1.12rem; letter-spacing: -.05em; }
+  .brand svg { color: var(--dl-accent); }
+  .slash { color: #b3b3b3; }
+  .copy, .ghost, .switch button { border: 0; border-radius: 8px; font-size: .84rem; font-weight: 550; }
+  .copy { padding: 10px 15px; background: var(--dl-ink); color: white; gap: 8px; }
+  .copy:hover { background: #414141; }
+  .ghost { background: transparent; color: var(--dl-muted); padding: 8px; }
+  .ghost:hover { background: var(--dl-soft); color: var(--dl-ink); }
+  .sheet {
+    background: var(--dl-surface);
+    border: 1px solid var(--dl-line);
+    box-shadow: 0 2px 3px #00000004;
+    border-radius: 18px;
+    min-width: 0;
+    padding: clamp(15px, 2vw, 24px);
+  }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(324px, 33%); gap: 18px; align-items: start; }
+  .study { min-width: 0; display: grid; gap: 18px; }
+  .stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 0;
+    background: radial-gradient(ellipse at 50% 60%, #fff, #f0f0f0 92%);
+    min-height: 285px;
+    height: clamp(310px, 44vh, 485px);
+  }
+  .stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(#40404025 .8px, transparent 1px) center / 20px 20px;
+    mask-image: radial-gradient(ellipse, transparent 23%, black 78%);
+  }
+  .art { width: 100%; height: 100%; min-height: 0; display: block; }
+  .stage-caption {
+    position: absolute;
+    inset: 16px 19px auto;
+    display: flex;
+    justify-content: space-between;
+    font: 500 .75rem/1.4 ui-monospace, monospace;
+    color: var(--dl-muted);
+    pointer-events: none;
+  }
+  .stage-caption span { display: flex; align-items: center; gap: 7px; }
+  .stage-caption span::before { content: ""; width: 7px; height: 7px; background: var(--dl-accent); border-radius: 50%; }
+  #compare {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    background: #fffe;
+    border: 1px solid var(--dl-line);
+    color: var(--dl-ink);
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+  #compare[aria-pressed=true], #paste-properties:enabled { background: var(--dl-accent); color: white; }
+  .dl-draft-recovery, .dl-draft-recovery__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .dl-draft-recovery { margin-bottom: 16px; padding: 10px 16px; font-size: .875rem; background: #eaeaea; border-radius: 12px; }
+  .dl-draft-recovery__actions { margin-left: auto; }
+  .dl-draft-recovery button { border: 0; border-radius: 8px; background: white; font-weight: 550; padding: 10px 12px; }
+  #transfer { margin-top: 15px; font-size: .875rem; }
+  #transfer summary { padding: 8px 0; font-weight: 550; cursor: pointer; }
+  #transfer button { padding-inline: 12px; background: var(--dl-soft); color: var(--dl-ink); }
+  #transfer button:disabled { color: var(--dl-muted); cursor: default; }
+  #paste-options { border: 0; margin: 12px 0 0; padding: 0; }
+  #paste-options legend { color: var(--dl-muted); padding: 0; }
+  #paste-options label { display: inline-flex; align-items: center; gap: 5px; min-height: 36px; margin-right: 6px; }
+  #paste-options input { margin: 0; width: 16px; height: 16px; accent-color: var(--dl-accent); }
+  #paste-properties { display: block; margin-top: 4px; }
+  #transfer-status:not(:empty) { margin-top: 8px; color: var(--dl-muted); }
+  .section-title { justify-content: space-between; margin-bottom: 14px; }
+  .section-title p, .hint { color: var(--dl-muted); font-size: .875rem; }
+  .switch { padding: 4px; background: var(--dl-soft); border-radius: 11px; gap: 3px; margin-bottom: 24px; }
+  .switch button { flex: 1; padding: 8px 4px; background: transparent; color: var(--dl-muted); }
+  .switch button[aria-pressed=true] { color: var(--dl-ink); background: white; box-shadow: 0 1px 4px #00000018; }
+  .hint { border-top: 1px solid var(--dl-line); margin-top: 22px; padding-top: 16px; line-height: 1.55; }
+  .inspector { min-height: 315px; }
+  #easing { border-top: 1px solid var(--dl-line); margin-top: 20px; padding-top: 16px; }
+  .inspector section { min-width: 0; }
+  #style-panel:focus { outline: 2px solid var(--dl-accent); outline-offset: 6px; border-radius: 8px; }
+  #back-to-effect { color: var(--dl-accent); }
+  #timing .dl-time, #presets .dl-var { border: 0; box-shadow: none; padding: 0; border-radius: 0; }
+  #timing .dl-time { font-size: .875rem; overflow: visible; }
+  #timing .dl-time__toolbar { padding-top: 0; }
+  #timing :is(.dl-time__toolbar, .dl-time__scrubber, .dl-time__axis, .dl-time__lanes) { padding-inline: 0; }
+  #timing .dl-time__hint { margin-inline: 0; }
+  #presets .dl-var { font-size: .875rem; }
+  #presets .dl-var__header { min-height: auto; }
+  #presets .art { display: block; width: 100%; height: 100%; background: #f6f6f6; }
+  dialog { color: inherit; border: 1px solid var(--dl-line); border-radius: 16px; width: min(92vw, 34rem); padding: 24px; }
+  dialog::backdrop { background: #17171750; }
+  textarea { width: 100%; margin-top: 14px; border: 1px solid var(--dl-line); border-radius: 8px; padding: 12px; resize: vertical; }
+  #message { font-size: .8rem; color: var(--dl-muted); }
+  @media (max-width: 870px) {
+    html { scroll-padding-top: min(35svh, 320px); }
+    main { grid-template-columns: minmax(0, 1fr); }
+    .study { display: contents; }
+    .stage { position: sticky; top: 0; z-index: 5; min-height: 0; height: min(32svh, 300px); }
+    .inspector { min-height: 0; }
+  }
+  @media (min-width: 871px) {
+    .stage { position: sticky; top: 0; z-index: 5; min-height: 0; height: min(38svh, 420px); }
+    html { scroll-padding-top: min(40svh, 440px); }
+    .inspector { position: sticky; top: 12px; }
+  }
+  @media (max-width: 540px) {
+    body > header { min-height: 73px; }
+    .brand { display: grid; grid-template-columns: auto 1fr; gap: 0 9px; }
+    .brand svg { grid-row: span 2; width: 26px; }
+    .brand strong { font-size: 1rem; }
+    h1 { font-size: .78rem; }
+    .slash, .copy svg { display: none; }
+    .copy { padding: 10px 12px; min-height: 44px; }
+    .tools { display: grid; gap: 0; text-align: right; }
+    #message:empty { display: none; }
+    .section-title p { font-size: .8125rem; }
+    .stage-caption { inset: 14px 15px auto; }
+    .switch button, .ghost { min-height: 44px; }
+    .study, main { gap: 12px; }
+  }
+</style>
+<link rel="stylesheet" href="draft-history.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4">
+      <ellipse cx="16" cy="22" rx="13" ry="6"/><ellipse cx="16" cy="15" rx="10" ry="5"/><circle cx="16" cy="6" r="3" fill="currentColor"/>
+    </svg>
+    <strong>Design Lab</strong><span class="slash" aria-hidden="true">/</span><h1>Ripple study</h1>
+  </div>
+  <div class="tools">
+    <span id="message" role="status"></span>
+    <button class="copy" type="button" id="copy">
+      <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="7" y="7" width="10" height="11" rx="2"/><path d="M4 13H3a1 1 0 0 1-1-1V4a2 2 0 0 1 2-2h7a1 1 0 0 1 1 1v1"/></svg>
+      Copy prompt
+    </button>
+  </div>
+</header>
+<div id="recovery"></div>
+<main>
+  <div class="study">
+    <div class="sheet stage" id="scene" role="group" aria-label="A glow appears as the ball lands, followed by concentric ripples.">
+      <div class="stage-caption" aria-hidden="true"><span id="preview-label">Preview</span><output id="stamp"></output></div>
+      <button type="button" class="ghost" id="compare" title="Hold with a pointer, Space or Enter">Hold for original</button>
+    </div>
+    <section class="sheet" aria-label="Timing">
+      <div class="section-title">
+        <h2>Timeline</h2>
+        <div class="dl-history" role="group" aria-label="Draft history">
+        <button type="button" id="undo" aria-keyshortcuts="Meta+Z Control+Z" title="Undo (⌘/Ctrl+Z)" disabled>Undo</button>
+        <button type="button" id="redo" aria-keyshortcuts="Meta+Shift+Z Control+Shift+Z" title="Redo (⇧⌘/Ctrl+Shift+Z)" disabled>Redo</button>
+      </div>
+      </div>
+      <div id="timing"></div>
+    </section>
+  </div>
+  <aside class="sheet inspector" aria-label="Edit the design">
+    <div class="switch" role="group" aria-label="Appearance and presets">
+      <button aria-pressed="true" aria-controls="style-panel">Style</button>
+      <button aria-pressed="false" aria-controls="presets-panel">Presets</button>
+    </div>
+    <section id="style-panel" tabindex="-1" aria-labelledby="effect-title">
+      <div class="section-title">
+        <h2 id="effect-title" aria-live="polite"></h2>
+        <button id="reset" type="button" class="ghost">Reset style</button>
+      </div>
+      <div id="style-fields"></div>
+      <div id="easing"></div>
+      <details id="transfer">
+        <summary>Copy and paste properties</summary>
+        <button type="button" class="ghost" id="copy-properties">Copy properties</button>
+        <fieldset id="paste-options" hidden>
+          <legend id="property-source"></legend>
+          <label><input type="checkbox" value="easing" checked>Easing</label>
+          <label><input type="checkbox" value="palette">Palette</label>
+          <label><input type="checkbox" value="duration">Duration</label>
+          <button type="button" class="ghost" id="paste-properties" disabled>Paste properties</button>
+        </fieldset>
+        <p role="status" id="transfer-status"></p>
+      </details>
+      <div class="hint">
+        <button type="button" id="back-to-effect" class="ghost">Back to selected clip</button>
+      </div>
+    </section>
+    <section id="presets-panel" hidden>
+      <div id="presets"></div>
+      <p class="hint">This browser keeps snapshots you save and can recover a separate draft for seven days when storage is available. Copy a prompt to take the settings with you.</p>
+    </section>
+  </aside>
+</main>
+<dialog aria-labelledby="copy-title">
+  <div class="section-title"><h2 id="copy-title">Copy your settings</h2><form method="dialog"><button class="ghost">Close</button></form></div>
+  <p>Automatic copying is unavailable. Select and copy the text below.</p>
+  <textarea aria-label="Preview prompt" rows="10" readonly></textarea>
+</dialog>
+<script src="controls.js"></script>
+<script src="curve.js"></script>
+<script src="timeline.js"></script>
+<script src="variations.js"></script>
+<script src="draft-history.js"></script>
+<script src="hold-to-compare.js"></script>
+<script src="draft-recovery.js"></script>
+<script src="property-transfer.js"></script>
+<script src="example.js"></script>
+</body>
+</html>

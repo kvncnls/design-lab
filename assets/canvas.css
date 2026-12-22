@@ -1,0 +1,125 @@
+/* UI selectors stop at the preview boundary. All sizes below are before camera zoom. */
+.dl-board {
+  --dl-map-bg: #f4f4f4;
+  --dl-map-ink: #202020;
+  --dl-map-accent: var(--dl-accent, #303030);
+  --dl-map-rule: #dedede;
+  box-sizing: border-box;
+  color: var(--dl-map-ink);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 220px;
+  background: var(--dl-map-bg);
+  border: 1px solid var(--dl-map-rule);
+  border-radius: 14px;
+  overflow: clip;
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+}
+.dl-board__bar, .dl-board__head, .dl-board__group {
+  font: 500 14px/1.25 system-ui, sans-serif;
+  color: var(--dl-map-ink);
+  box-sizing: border-box;
+}
+.dl-board__bar, .dl-board__head, .dl-board__tools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.dl-board__bar {
+  background: #fff;
+  padding: 9px 12px;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  border-bottom: 1px solid var(--dl-map-rule);
+}
+.dl-board__bar [hidden], .dl-board__pad[hidden], .dl-board__item[hidden],
+.dl-board__group[hidden], .dl-board--solo .dl-board__head { display: none; }
+.dl-board__bar :is(select,button,input), .dl-board__head > button {
+  min-width: 34px;
+  min-height: 34px;
+  padding: 6px 9px;
+  margin: 0;
+  box-sizing: border-box;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  color: inherit;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  line-height: 1.3;
+}
+.dl-board__bar :is(select,input) { border-color: var(--dl-map-rule); background: #fff; }
+.dl-board__bar select { max-width: min(240px,100%); text-overflow: ellipsis; }
+.dl-board__bar .dl-board__fallback { flex: 1 1 160px; max-width: 100%; }
+.dl-board__bar button:hover, .dl-board__head > button:hover { background: #eeeeee; }
+.dl-board__bar button:disabled { color: #8a8a8a; cursor: default; }
+.dl-board__status { font-size: 13px; color: #606060; overflow-wrap: anywhere; }
+.dl-board__status:empty { display: none; }
+.dl-board__tools button:nth-of-type(-n+2) { font-size: 18px; padding-block: 3px; }
+.dl-board__meter { min-width: 44px; text-align: center; font: 13px ui-monospace, monospace; }
+.dl-board__stage { flex: 1; position: relative; overflow: clip; min-height: 0; }
+.dl-board__pad {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+  touch-action: none;
+  background-image: radial-gradient(#d5d5d5 .95px,transparent 1px);
+  background-size: 21px 21px;
+}
+.dl-board__pad:active, .dl-board__handle:active { cursor: grabbing; }
+.dl-board__plane { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.dl-board__group {
+  position: absolute;
+  width: max-content;
+  max-width: 100%;
+  min-width: 220px;
+  margin: 0;
+  font-weight: 650;
+  line-height: 24px;
+  white-space: nowrap;
+}
+.dl-board__item {
+  position: absolute;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px #0000001f, 0 4px 14px #00000009;
+}
+.dl-board__item:focus-within { z-index: 1; }
+.dl-board__head {
+  height: 48px;
+  padding: 6px;
+  gap: 1px;
+  border-bottom: 1px solid #e7e7e7;
+}
+.dl-board__head > button { padding-inline: 7px; }
+.dl-board__head > .dl-board__handle { cursor: grab; touch-action: none; user-select: none; font: 19px/1 system-ui; }
+.dl-board__head > .dl-board__name { flex: 1; font-weight: 650; text-align: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.dl-board__head > .dl-board__open, .dl-board__bar .dl-board__back { color: var(--dl-map-accent); font-weight: 650; }
+.dl-board__head > .dl-board__new { font-size: 18px; padding-block: 3px; }
+.dl-board__bar :focus-visible, .dl-board__head :focus-visible, .dl-board__pad:focus-visible {
+  outline: 3px solid var(--dl-map-accent);
+  outline-offset: -2px;
+}
+.dl-board__content { display: flow-root; }
+.dl-board--solo .dl-board__stage { overflow: auto; overscroll-behavior: contain; }
+.dl-board--solo .dl-board__plane {
+  position: static;
+  width: max-content;
+  min-width: 100%;
+  min-height: 100%;
+  padding: 12px;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+}
+.dl-board--solo .dl-board__item { position: static; }
+@container (max-width: 480px) {
+  .dl-board__bar { gap: 5px; padding: 7px; }
+  .dl-board__tools { flex: 1 1 100%; justify-content: space-between; }
+  .dl-board__bar select { width: 100%; max-width: none; }
+  .dl-board__bar .dl-board__status { flex: 1 1 70px; }
+}

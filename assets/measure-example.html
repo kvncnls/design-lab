@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Measured light · Design Lab</title>
+<link rel="stylesheet" href="measure-example.css">
+<link rel="stylesheet" href="draft-history.css">
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <h1>Sample a color</h1>
+    <p class="lede">Pick a point in the image to see its color. Use the sliders for precise adjustments.</p>
+  </div>
+  <span class="badge">Local only</span>
+</header>
+
+<main class="layout">
+  <section class="card" aria-labelledby="source-title">
+    <div class="stage">
+      <div class="stage-head">
+        <strong id="source-title">Source image</strong>
+        <span id="source-size">Waiting for pixels</span>
+      </div>
+      <div class="art-frame" id="stage">
+        <img id="reference" alt="An abstract evening window with a warm square of light">
+        <span class="marker" id="marker" aria-hidden="true"></span>
+      </div>
+      <div class="stage-foot">
+        <span>Original composition</span>
+        <span id="point-readout">Variable · sampling point</span>
+      </div>
+    </div>
+    <div class="controls" aria-label="Sampling controls">
+      <label class="field" for="point-x">
+        <span class="field-label"><span>X position</span><output id="point-x-value">52%</output></span>
+        <input id="point-x" type="range" min="0" max="100" step="1" value="52">
+      </label>
+      <label class="field" for="point-y">
+        <span class="field-label"><span>Y position</span><output id="point-y-value">46%</output></span>
+        <input id="point-y" type="range" min="0" max="100" step="1" value="46">
+      </label>
+      <div class="actions">
+        <button class="primary" id="emphasis" type="button" aria-pressed="false">Emphasize card</button>
+        <button class="secondary" id="reset" type="button">Reset point</button>
+        <div class="dl-history" role="group" aria-label="Sampling point history">
+        <button type="button" id="undo" aria-keyshortcuts="Meta+Z Control+Z" title="Undo (⌘/Ctrl+Z)" disabled>Undo</button>
+        <button type="button" id="redo" aria-keyshortcuts="Meta+Shift+Z Control+Shift+Z" title="Redo (⇧⌘/Ctrl+Shift+Z)" disabled>Redo</button>
+      </div>
+        <p class="note">Arrow keys move the marker by 1%.</p>
+      </div>
+    </div>
+  </section>
+
+  <aside class="inspector" aria-label="Measured details">
+    <section class="card panel" aria-labelledby="color-title">
+      <div class="panel-head">
+        <h2 id="color-title">Color at the marker</h2>
+        <span class="measured">Measured</span>
+      </div>
+      <div class="swatch" id="swatch" role="img" aria-label="Sampled color"></div>
+      <div class="color-readout"><strong id="hex">Waiting</strong><span id="css">No sample yet</span></div>
+      <dl class="stats">
+        <div><dt>Scale</dt><dd id="scale">Waiting</dd></div>
+        <div><dt>Alpha</dt><dd id="alpha">Waiting</dd></div>
+        <div><dt>Pixel</dt><dd id="pixel">Waiting</dd></div>
+        <div><dt>Space</dt><dd id="space">Display</dd></div>
+      </dl>
+    </section>
+
+    <section class="card panel" aria-labelledby="state-title">
+      <div class="panel-head"><h2 id="state-title">Rendered card</h2><span class="measured">Observed</span></div>
+      <div class="state">
+        <p><strong>Surface</strong> <code id="surface">Waiting</code></p>
+        <p><strong>Geometry</strong> <code id="geometry">Waiting</code></p>
+        <p><strong>State</strong> <code id="state">Ready</code></p>
+      </div>
+    </section>
+
+    <section class="card method">
+      <h2>How it works</h2>
+      <p>Measured values come from the rendered card and a local image. The point and emphasis are chosen variables. The composition stays fixed.</p>
+      <details>
+        <summary>Limits</summary>
+        <p>One pixel cannot explain a whole palette. This study does not infer the source process or prove that the rules will transfer to another composition.</p>
+      </details>
+    </section>
+  </aside>
+</main>
+
+<footer>Original content · no network requests · use permitted references in real studies</footer>
+<script src="measure.js"></script>
+<script src="draft-history.js"></script>
+<script src="measure-example.js"></script>
+</body>
+</html>

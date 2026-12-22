@@ -1,0 +1,38 @@
+# Check every direction fairly
+
+Try the first meaningful action from a fresh start. Can someone see the effect and try again without configuring unrelated tools? Remove avoidable setup. Test only the [editing features](editing.md) used by this study.
+
+Apply the same relevant checks to the baseline, each actual candidate and any hybrid. Use the project's materials and existing quality tools. A throwaway discovery sketch can answer a limit question with a lighter check. Fix a broken candidate before judging it. If the baseline has an existing defect, identify it and preserve the original for comparison.
+
+| Dimension | What to exercise |
+| --- | --- |
+| Typography, color and surfaces | Real fonts, wrapping, hierarchy, contrast, layering, focus visibility and clipping on the actual background. |
+| Interaction and forms | Complete the main task. Try keyboard, touch, interruption, dismissal, error and retry with simulated actions. Check names, reading order and focus return. |
+| Nested experiences | Before activation, can someone tell whose controls these are and what each affects? Try the same task with the lab tools hidden. Check that the intended experience still works and that a change of view or state keeps those distinctions clear. |
+| Content and layout | Use the same long, short, empty or crowded fixtures. Check the actual target width, zoom and any critical breakpoint. |
+| Graphic design | Check the first read, silhouette, spacing, essential copy, crop and contrast in the intended placement. Open the exported file independently at its intended dimensions. Inspect edge cases such as the longest event name or densest generated field. |
+| Motion and performance | When motion is part of the question, try replay, reduced motion, rapid changes and leaving mid-animation. Look for layout jumps, blocked input and work left running. Measure only when it affects the decision. |
+
+## Check the finished alternatives
+
+Compare [new directions](explore.md#check-the-rendered-set) with their names hidden. Describe the actual difference in the task, reading order or construction. Repair uneven craft before drawing a conclusion. Preserve supplied candidates and the baseline. A discovery sketch can remain clearly labeled as exploratory. For new work, consolidate converged options or replace them to honor a requested count. Repeat the check on the replacement.
+
+For a [branching study](rounds.md), return to an earlier round and try another child. Verify independent edits, the exact source at the fork and any promised export and replay.
+
+## Keep evidence proportionate
+
+For a tunable value, compare the initial display, actual input value and renderer at load, after reset and after recalling a preset. A slider can silently round a default that falls between steps. Check that unrelated values survive the edit.
+
+For each study that adds draft history, check [undo and redo](history.md#undo-and-redo) by button and keyboard. For a simple preview, check the native undo or property reset that the study exposes. Reverse a whole drag or trim in one step. Confirm text fields keep native undo and replay leaves the draft usable.
+
+For a [multi-effect timeline](timeline.md#check-the-timeline-against-the-preview), check every effect, including visible lead-ins and tails. Verify inline timing, keyboard and pointer trims, linked markers and a fixed paused playhead. If easing is open, verify it in the selected inspector with the existing behavior, named presets and a custom curve. Confirm any curve drives scrubbing and playback. On wide and narrow screens, select and reorder effects. Check that the inspector follows the selection and that neither action changes playback, draft history or exported motion. Recall a saved curve when the study supports it and reload to check the layout. Verify only the settings intended to persist survive reload.
+
+For the [lab index](index.md#exercise-the-index), check combined filters, grouping, sorting and return navigation.
+
+When visual differences affect the decision, take [matched captures](evidence.md) of the relevant directions at the same size and state. Wait for fonts and assets, use a consistent seed and fixture, pause motion at the same instant and keep lab controls clear. Label each capture by direction, state and width. Use local non-sensitive examples. Test interactions live even when the stills match.
+
+For a repeatable visual regression risk or an explicit request, use the project's existing visual tests. Target a few meaningful states in a stable environment. Compare against a reviewed baseline with the same browser, fonts, viewport, pixel ratio and fixture. Inspect the difference before changing an expected image. Document intentional changes and avoid accepting unexplained drift. A one-off comparison can stop at matched captures.
+
+Check keyboard navigation, scrolling, return from full-size inspection and draft retention if the study uses a [canvas](canvas.md). Profile representative previews separately from product benchmarks.
+
+Give a short side-by-side account of what each direction gains, what it costs and any missing checks. Separate measured outcomes, predictions and designer preference. A preference can guide a choice without standing in for user evidence.
