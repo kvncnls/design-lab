@@ -1,96 +1,61 @@
 ---
 name: design-lab
-description: Explore UI prototypes, marketing pages, graphic design, illustration and visual identity, try different executions of a favorite, or fine-tune reproducible variations. Use for art direction, visual research, reference matching, asset conversion, UI states, tuning enter and exit animations, motion timing and easing, component or journey comparisons, and implementation benchmarks. Use for “Show the full journey on a canvas”, mapping flows and recovery paths, arranging live drafts, or switching between Canvas and Preview. Organize development-only experiments in a searchable /lab or use standalone HTML.
+description: Explore, compare and tune working UI, motion, marketing pages, graphics, illustration and visual identity. Use for design alternatives, art direction, visual research, repeated refinements, reference matching, asset conversion, hard-to-reach states, implementation benchmarks or a reusable development-only /lab. Supports standalone HTML, live controls, enter and exit animations, and requests like “Show the full journey on a canvas”.
 metadata:
-  version: "1.9.0"
+  version: "2.0.0"
 ---
 
 # Design Lab
 
 **Make ideas tangible. Make exploration effortless.**
 
-> Explore generously. Select deliberately. Refine relentlessly. Ship what belongs.
+## Find the decision
 
-Start with what the designer wants to try or decide. Respect requests for discussion, inspection, planning or research only. A direct edit, measurement or export can be the entire result.
+What should someone be able to see, try or use when you finish? Infer it from the conversation, project and existing work. Ask only when the answer would change what you build. Respect discussion, inspection, planning, research and diagnosis requests. Stop at the requested scope.
 
-Make the difference easy to see and explain in ordinary language. In an everyday app, try the interaction again after the surprise fades. On a marketing page, see how the story creates interest and where it leads. For a poster, illustration or visual identity, check what carries the message at its actual size and crop.
+- **The change is clear.** “Reduce the gap by 4 px” or “Set the fade to 180 ms” means edit and verify, then stop. Skip new controls, variants and routes. The same applies to a specific measurement, combination or export.
+- **The designer is still searching.** Try a sketch or working interaction. When asked for options, vary only what’s open. Respect the requested count.
+- **Repeated guesses miss the same detail.** Identify what blocks judgment. Fix a known defect directly. Otherwise propose the smallest experiment that exposes the difference. Say what it shows, what the designer can change and what comes out. If already asked to build it, proceed.
 
-**With Soul.** Start here or reuse a question from Soul. If creative critique would help, offer to bring the actual alternatives to Soul. Reuse what is already known. Skip automatic handoffs, audits and extra controls. The designer decides unless they delegate. Keep preference separate from observed behavior. Save reasons for a choice locally with approval.
+Reuse the real component, technique and fixtures. Check what consumes the result before choosing an export format. Start with one repeatable action. Let the designer try it and return to the start.
 
-## Experience first
+## Follow the request
 
-Keep the work visible. Expose only choices that are open, show changes immediately and favor direct manipulation when it clarifies a relationship. Make edits reversible. Preserve drafts across views. Add complexity only when it helps the designer decide. Keep the [lab interface](references/tooling.md#style-the-tuning-tools) grayscale, including the index, feedback pins, selections and keyboard focus. Preserve the colors of the work, swatches and thumbnails.
+Read only the relevant guides. Combine them when needed. Follow intent even when the wording differs.
 
-On `/lab` study pages, group Design Lab meta controls in a [floating panel](references/tooling.md#move-floating-controls) that designers can drag, minimize to its title bar or hide. Use **Shift+H** to hide and show it. Let the builder change or disable the shortcut and show the active binding. Keep a visible way to reopen it without a keyboard. Preserve the draft, position and minimized state when hiding. Keep product actions in the preview and existing inline or docked layouts in place.
-
-When one experience contains another, separate what the designer adjusts, what a demo viewer explores and what a product user can do. Before placing a control, ask who would have it in the finished experience and what it affects. Keep actions close to their targets. Use grouping, labels or a distinct overlay to make ownership clear, including during direct manipulation. A simulated product action can stay in the product UI.
-
-## Canvas and Preview
-
-Follow the intent even when the wording differs. An explicit canvas request takes precedence over a simpler default.
-
-| Request | Initial view |
+| What the designer wants | Where to start |
 | --- | --- |
-| “Show the full journey on a canvas” or “Map the entire flow” | [Journey canvas](references/journeys.md) with `expanded: true`. Show all reachable steps, branches and recovery paths. Flag unverified transitions and gaps. |
-| “Show just the happy path” | Show the verified main success route. Check that the shortest path represents it. |
-| “Put these designs on a canvas” | [Freeform canvas](references/canvas.md) with independent live drafts. |
-| “Show every state of this component” | [Component canvas](references/components.md) with the supported states grouped for comparison. |
-| “Let me try it from here” | Preview the current screen at full size and follow its actions. |
+| “Show me other ways to do this” | [Explore](references/explore.md) concepts or executions. [Compare](references/compare.md) working candidates against the unchanged original when available. |
+| “Keep B but try a different layout” | [Branch](references/rounds.md) from B. For “B’s lettering on A’s image”, show one [mixed draft](references/mix.md). Preserve both sources. |
+| “Closer, but the spacing still feels off” | [Tune](references/tune.md) the unresolved values live. Infer [bounds, steps and units](references/tune.md#choose-useful-ranges). |
+| “Let me retry that failure” | [Recreate the state](references/states.md) one action before the problem. |
+| “Find a visual direction” or “Match this” | [Research](references/research.md) an open direction, [extract](references/extract.md) rules or [match](references/match.md) a specific target at the same size and state. |
+| “Make more like this” or “Export this for the app” | [Generate](references/generate.md) reproducible variations or [convert](references/convert.md) existing material into the required format. |
+| “Mark this issue” or “Which runs faster?” | [Capture feedback](references/evidence.md) or [benchmark](references/benchmark.md) comparable implementations. |
 
-For a canvas study, add the [Canvas and Preview switch](references/canvas.md#switch-between-canvas-and-preview) to the floating meta controls. Keep one mounted study on the same development-only `/lab/<slug>` page. Preserve drafts, current step, pan and zoom. A simple single-screen preview needs no canvas or switch.
+## Try and compare
 
-## Time to first usable experiment
+Default to full-size Preview. Keep the subject visible while adjusting it, including on phones. Test with real, difficult content. Switch directions instantly at the same state and size. Give each equal care, a name, a distinct tradeoff and an independent draft. Match replays when comparing motion. Make edits reversible. Add [editing tools](references/editing.md) and [history](references/history.md) when useful.
 
-Reuse the project’s renderer, controls and fixtures. Start with one representative state. Let someone try the main action, see the result and get back to the start before adding tools. A working preview can be enough.
+Honor explicit canvas requests. “Show the full journey on a canvas” or “Map the entire flow” opens the [journey](references/journeys.md) with `expanded: true`. Show all reachable branches and recovery paths. Flag gaps and unverified transitions. For the happy path alone, verify the main success route. Group supported [component states](references/components.md) or arrange [independent drafts](references/canvas.md) when requested.
 
-Leave room for play. A sketch can reveal a question. Push the type until the poster becomes a pattern, or try a checkout with all optional steps removed in a simulation. Show what the experiment taught you. A rough sketch can be useful even if no one would ship it.
+On canvas studies, put [Canvas and Preview](references/canvas.md#switch-between-canvas-and-preview) in the floating panel. Preview starts at the selected screen. Keep the study mounted, preserving drafts, step, pan and zoom.
 
-## When the designer asks for options
+## Tune motion
 
-Start at the [level still open](references/explore.md). A **concept** changes the organizing idea. An **execution** gives the same idea a different form. A **parameter variation** adjusts values within that form. Enter at any level. Skip settled decisions and honor the requested count.
+For **every animation**, including a [single fade](assets/timing-example.html), show **Duration, Easing and Start time** by default. A linked effect uses a signed offset from its event. Groups also get **Stagger** between starts. Keep zero editable. Apply this to every variant and effect even if only one value was mentioned.
 
-When choosing between real contenders, give each a fair chance. Hold the brief and constraints fixed. Name the tradeoff and give each version the same care. If your new options make the same case, combine them or try a different idea. Preserve supplied comparisons. Color alone can be the question in a palette study.
+For [two-way motion](references/tune.md#tune-enter-and-exit), always show **Enter and Exit** together. Focus the requested direction without hiding the other or changing its values. A [menu](assets/menu-example.html) has independent opening and closing controls in either state. Use the real defaults, sliders with live ms values, easing selector, blur in px where supported, replay and reset per direction. Test the real trigger and interruptions. Add a [shared timeline](references/timeline.md) for coordinating effects or scrubbing.
 
-When someone likes a direction, [branch from it](references/rounds.md). Preserve its defining qualities and earlier choices. When only values remain open, offer direct controls. Keep a single edit simple.
+## Keep the lab separate
 
-If the designer likes B but can't say why, isolate a difference. Try B’s type on A’s image. Compare at the same size and show how the emphasis changes.
-
-## Configure motion
-
-**Always provide Duration, Easing and Start time or Stagger for every animation.** This applies to every direction, variant and timeline effect, including a [single fade](assets/timing-example.html). Show these controls by default even when the designer mentions only one value. Use a start time relative to the trigger or a signed offset from a named event. For grouped items, also show stagger between starts. Zero is a valid starting value.
-
-For two-way motion, always show [Enter and Exit](references/tune.md#tune-enter-and-exit). A menu has **Opening** and **Closing**. Give each its own sliders with live values in ms, easing selector, replay and reset. Include blur in px and other effects the preview supports. Start from the actual animation. Keep the directions independently editable in either state. Offer [custom curves](references/timeline.md#edit-easing-in-the-inspector) for finer adjustments and a [scrubbable timeline](references/timeline.md) when coordinating effects.
-
-## Choose the smallest useful experiment
-
-“Set the fade to 180 ms” can be one edit. “Tune the menu animation” calls for [both directions](assets/menu-example.html). “Tune it after a failed upload” may need a repeatable failure first.
-
-Keep edits reversible with undo or reset. Add [history](references/history.md) or other [editing tools](references/editing.md) when a change is hard to recreate or compare.
-
-Start with the guide that answers the question. Combine guides only when useful. No canvas, fixed number of variants, theme pair or review phase is required.
-
-If a new experiment needs a project page, use `/lab/<slug>` and list it once in the [`/lab` index](references/index.md). Reserve `/proto` for existing work and old links. Inline experiments and standalone HTML need no new route.
-
-| Question | Start here |
-| --- | --- |
-| Workspace, index or old `/proto` page | [Workspace](references/workspace.md) and [index](references/index.md) |
-| UI or graphic concepts, executions or rounds | [Explore](references/explore.md) and [rounds](references/rounds.md) |
-| Visual direction, rules or a target match | [Research](references/research.md), [extract](references/extract.md) or [match](references/match.md) |
-| Repeatable artwork or asset conversion | [Generate](references/generate.md) or [convert](references/convert.md) |
-| Enter and exit animations, coordinated motion or a hard state | [Tune](references/tune.md), [timeline](references/timeline.md) or [recreate](references/states.md) |
-| Compare, mix or arrange live work | [Compare](references/compare.md), [mix](references/mix.md) or [canvas](references/canvas.md) |
-| Components, journeys or feedback | [Components](references/components.md), [journeys](references/journeys.md) or [evidence](references/evidence.md) |
-| History, decisions, export or application | [History](references/history.md), [decisions](references/decisions.md) or [save and apply](references/save-and-apply.md) |
-| Implementation evidence | [Benchmark](references/benchmark.md) |
-
-## Keep experiments separate from the product
-
-Prefer native controls or existing project tools. If needed, copy only the relevant [browser tools](references/tooling.md). Inline them for a portable HTML file. No package installation is required.
-
-Keep experiments, editors and writers development-only. Isolate real submissions, analytics, downloads and external navigation. Use permitted material and protect private references. Keep drafts, view state, evidence and saved settings separate. Previewing leaves product defaults unchanged. Write or integrate only as requested.
+- Reuse the [workspace](references/workspace.md). List new `/lab/<slug>` pages once in the [index](references/index.md). Keep old `/proto` links working. Standalone HTML needs no route. Use native inputs or only the [browser tools](references/tooling.md) needed.
+- Keep product actions in the preview. Distinguish viewer actions from designer settings. Keep tools grayscale and artwork, swatches and thumbnails in color.
+- Group `/lab` meta controls in a [draggable panel](references/tooling.md#move-floating-controls). Support minimize, hide and visible reopen. Show the active shortcut (**Shift+H** by default). Let builders remap or disable it. Preserve position, minimized state and edits when hidden. Retain existing inline and docked layouts.
+- Keep studies, editors and writers development-only. Protect private references, use permitted material and isolate real submissions, analytics, downloads and navigation.
 
 ## Verify and hand off
 
-Use the [quality checks](references/quality.md) that match the study. Hold conditions constant across candidates. A screenshot shows appearance. Exercise behavior before claiming it works.
+[Check](references/quality.md) the result at its intended size. Try real interactions and reset. A screenshot only verifies appearance. Give the result, how to try it, what persists and any unverified limits.
 
-Give the result, how to use or repeat it, what persists and what remains unverified. Get approval before adopting a broader rule. Retain reusable studies unless asked to remove them.
+The designer chooses unless they delegate. Offer Soul for creative critique when available and useful. Distinguish preference from evidence and get approval before recording [reasons or broader rules](references/decisions.md). Preview leaves product defaults alone. [Save, export or apply](references/save-and-apply.md) only as requested, using exact selected values. Keep reusable studies unless asked to remove them.

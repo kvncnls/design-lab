@@ -1,6 +1,6 @@
 # Check every direction fairly
 
-Try the first meaningful action from a fresh start. Can someone see the effect and try again without configuring unrelated tools? Remove avoidable setup. Test only the [editing features](editing.md) used by this study.
+Try the first meaningful action from a fresh start. Can someone see the effect and try again without configuring unrelated tools? Remove avoidable setup. At phone width, check that the subject is visible on arrival and while adjusting it. Test only the [editing features](editing.md) used by this study.
 
 Apply the same relevant checks to the baseline, each actual candidate and any hybrid. Use the project's materials and existing quality tools. A throwaway discovery sketch can answer a limit question with a lighter check. Fix a broken candidate before judging it. If the baseline has an existing defect, identify it and preserve the original for comparison.
 
@@ -15,7 +15,7 @@ Apply the same relevant checks to the baseline, each actual candidate and any hy
 | Content and layout | Use the same long, short, empty or crowded fixtures. Check the actual target width, zoom and any critical breakpoint. |
 | Graphic design | Check the first read, silhouette, spacing, essential copy, crop and contrast in the intended placement. Open the exported file independently at its intended dimensions. Inspect edge cases such as the longest event name or densest generated field. |
 | Every animation | Verify editable duration, easing and start time or linked offset, including one-way reveals. Check the frame before the start, during motion and at completion. For groups, vary stagger independently, including zero, and verify the last item’s start and end. |
-| Enter and exit | Check both directions are available whether open or closed. Edit with pointer and keyboard. Verify blur and item order. Replay and reset each side separately, then switch variants and back. Check independent values, zero settings and focus after dismissal. |
+| Enter and exit | Check both directions are available whether open or closed. Edit with pointer and keyboard. Verify blur and item order. Replay and reset each side separately, then switch variants and back. Check independent values, zero settings and focus after dismissal. If comparing replays, match rate and starting state. Verify that watching the original preserves the draft and that copying changes excludes playback speed. |
 | Motion and performance | Try reduced motion, rapid reversals and leaving mid-animation. Look for layout jumps, blocked input and work left running. Measure only when it affects the decision. |
 
 ## Check the finished alternatives
@@ -30,7 +30,7 @@ For a tunable value, compare the initial display, actual input value and rendere
 
 For each study that adds draft history, check [undo and redo](history.md#undo-and-redo) by button and keyboard. For a simple preview, check the native undo or property reset that the study exposes. Reverse a whole drag or trim in one step. Confirm text fields keep native undo and replay leaves the draft usable.
 
-For a [multi-effect timeline](timeline.md#check-the-timeline-against-the-preview), check every effect, including visible lead-ins and tails. Verify inline timing, keyboard and pointer trims, linked markers and a fixed paused playhead. Check easing in the selected inspector with the original behavior, named presets and a custom curve. Confirm the curve drives scrubbing and playback. On wide and narrow screens, select and reorder effects. Check that the inspector follows the selection and that neither action changes playback, draft history or exported motion. Recall a saved curve when the study supports it and reload to check the layout. Verify only the settings intended to persist survive reload.
+For a [multi-effect timeline](timeline.md#check-the-timeline-against-the-preview), check every effect, including visible lead-ins and tails. Verify inline timing, keyboard and pointer trims, linked markers and a fixed paused playhead. For instantaneous events, seek to the millisecond before, at and after the boundary, then reverse. The earlier state must return without triggering external actions. Check easing in the selected inspector with the original behavior, named presets and a custom curve. Confirm the curve drives scrubbing and playback. On wide and narrow screens, select and reorder effects. Check that the inspector follows the selection and that neither action changes playback, draft history or exported motion. Recall a saved curve when the study supports it and reload to check the layout. Verify only the settings intended to persist survive reload.
 
 For the [lab index](index.md#exercise-the-index), check combined filters, grouping, sorting and return navigation.
 

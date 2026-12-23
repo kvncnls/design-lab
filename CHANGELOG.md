@@ -1,7 +1,13 @@
 # Changelog
 
-## Unreleased
+## 2.0.0 · 2026-12-23
 
+- Start with the decision. Make precise edits directly, diagnose repeated misses and open only the guides needed for the task. [See examples](README.md#start-with-the-result-you-need).
+- Compare alternatives at the same state and size. Keep versions of a direction separate from Canvas and Preview.
+- Use [suggested ranges and steps](references/tune.md#choose-useful-ranges) and connect one-way or paired motion with the same helper.
+- Compare the original menu motion with a draft at 1×, ½× or ¼× and copy just the changes.
+- Keep [print artwork](assets/freeform-example.html) visible above its settings on narrow screens.
+- Place reversible state changes on the [timeline](references/timeline.md) and scrub across them in either direction.
 - Every animation exposes duration, easing and start time or a linked offset. Compare independent start times in [Print motion](assets/freeform-example.html) or delay a [confirmation fade](assets/timing-example.html).
 - Tune **Enter** and **Exit** independently. Adjust stagger separately from the initial delay, change blur and replay or reset each direction in the [palette menu](assets/menu-example.html).
 - Adjust ring stagger in the [Ripple study](assets/example.html). The gap scales with clip duration. Existing snapshots keep their original spacing.
@@ -31,7 +37,7 @@
 
 ## 1.7.0 · 2026-12-16
 
-- Prioritize [time to first usable experiment](SKILL.md#time-to-first-usable-experiment). Start with one action the designer can try and repeat. Add editing tools only when they help answer the question.
+- Prioritize [time to first usable experiment](README.md#time-to-first-usable-experiment). Start with one action the designer can try and repeat. Add editing tools only when they help answer the question.
 - Use arrow keys for [precise adjustments](references/editing.md#adjust-one-value), spot modified values and reset one property without losing other edits. Try all three in [Save confirmation](assets/timing-example.html).
 - In the [Ripple study](assets/example.html), hold to compare the original at the same playhead position. Copy just the easing, palette or duration between effects and undo a paste in one step.
 - Offer [local draft recovery](references/editing.md#recover-a-draft) for longer experiments. Restore or discard a draft for up to seven days. Named snapshots and row layouts stay separate.

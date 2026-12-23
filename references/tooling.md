@@ -2,14 +2,20 @@
 
 Start with what works in the project. A single labeled range input can update a scoped CSS variable. Use a module below when it saves work. A [reference check](match.md), [file conversion](convert.md) or [repeatable state](states.md) may need no editor at all.
 
-For a full example, open [Ripple study](../assets/example.html) locally and see [how it connects the controls](../assets/example.js). Keep the project’s design and renderer when adapting it.
+Start with the closest working example and keep the project’s renderer.
+
+- **Tune a value.** [Orbit](../assets/controls-example.html) connects a small floating panel to an SVG.
+- **Tune motion.** [Menu](../assets/menu-example.html) compares opening and closing. The [same helper](#connect-enter-and-exit) takes one direction for a single reveal.
+- **Map a flow.** [Room booking](../assets/journey-example.html) keeps Canvas and Preview on one page.
+
+For coordinated effects, see how [Ripple](../assets/example.js) connects the [timeline and inspector](../assets/example.html).
 
 ## Pick the smallest set
 
 | Decision | Files to copy into the development preview | Use |
 | --- | --- | --- |
 | Tune several values | [controls.js](../assets/controls.js) and [controls.css](../assets/controls.css) | Labeled inputs, exact numbers, optional groups and a floating panel you can drag, minimize or hide |
-| Tune opening and closing | [motion.js](../assets/motion.js) and [motion.css](../assets/motion.css) with controls.js and controls.css | [Enter and Exit](#connect-enter-and-exit) with independent sliders, easing, replay and reset |
+| Tune a reveal or both directions | [motion.js](../assets/motion.js) and [motion.css](../assets/motion.css) with controls.js and controls.css | [Enter and Exit](#connect-enter-and-exit) with independent sliders, easing, replay and reset |
 | Edit an easing or spring | [curve.js](../assets/curve.js) and [curve.css](../assets/curve.css) | Current motion, named presets, custom curves and playback marker |
 | Coordinate effects | [curve.js](../assets/curve.js) and [curve.css](../assets/curve.css) with [timeline.js](../assets/timeline.js) and [timeline.css](../assets/timeline.css) | Start or signed offset, duration and easing for each effect, event markers and a shared playhead |
 | Compare with the original | [hold-to-compare.js](../assets/hold-to-compare.js) | A temporary preview while a pointer or key is held |
@@ -82,11 +88,11 @@ const motion = DesignLab.motionControls(panel.body, {
 });
 ```
 
-Provide `saved.enter` and `saved.exit` separately. The menu uses `{duration: 270, start: 0, stagger: 50, blur: 4, easing: 'ease-out'}` on entry and `{duration: 180, start: 0, stagger: 33, blur: 4, easing: 'ease-in'}` on exit.
+For a one-way reveal, supply just `saved.enter`, for example `{enter: {duration: 180, start: 0, easing: 'ease-out'}}`. An exit-only effect can supply just `saved.exit`. Supply both for two-way motion and use the same shape for the saved and draft objects. Each direction gets its own controls. The menu uses `{duration: 270, start: 0, stagger: 50, blur: 4, easing: 'ease-out'}` on entry and `{duration: 180, start: 0, stagger: 33, blur: 4, easing: 'ease-in'}` on exit.
 
-Duration, start time and easing are always available. Older settings without `start` open at 0 ms. Include `stagger` for groups, even if it starts at zero. Delay each item by `start + rank * stagger` ms, counting from rank zero in playback order. For a single item, use `start` alone. Include `blur` in px where supported. The helper includes each direction’s original CSS easing alongside standard choices. Use the [curve editor](#connect-easing-to-the-preview) for custom curves or springs.
+Duration, start time and easing are always available. The [starting ranges](tune.md#choose-useful-ranges) expand to fit longer timings or a larger blur. Use nonnegative values in ms or px with up to three decimal places. Older settings without `start` open at 0 ms. Include `stagger` for groups, even if it starts at zero. Delay each item by `start + rank * stagger` ms, counting from rank zero in playback order. For a single item, use `start` alone. Include `blur` in px where supported. The helper includes each direction’s original CSS easing alongside standard choices. Use the [curve editor](#connect-easing-to-the-preview) for custom curves or springs.
 
-Read the latest draft on real open and close. Implement `replayMenu` to start **Enter** closed and **Exit** open, without running the opposite transition first. The controls call `onChange` during input and `onReplay` on commit, replay or reset. Keep each layout’s pair in its own draft. Call `motion.destroy()` before mounting a different pair or destroying the parent panel.
+Read the latest draft on real open and close. Implement `replayMenu` to start **Enter** closed and **Exit** open, without running the opposite transition first. The controls call `onChange` during input and `onReplay` on commit, replay or reset. For a comparison, pass `onReplayOriginal(direction, original)` to add **Original** beside **Replay**. Render the supplied settings once from the same endpoint, leaving the draft intact. Keep each layout’s pair in its own draft. Call `motion.destroy()` before mounting a different pair or destroying the parent panel.
 
 ## Move floating controls
 
@@ -132,7 +138,7 @@ Restore values and redraw in `apply(snapshot)` without recording a new edit. Use
 ## Add only the behavior needed
 
 - **Curve.** Mount `DesignLab.curve(host, {value, onChange})`. Use `{type: 'bezier', x1: 0.35, y1: 0.05, x2: 0.75, y2: 0.3}` or `{type: 'spring', stiffness: 150, damping: 14, mass: 1}`. Pass normalized time to `DesignLab.sampleCurve(value, progress)` and `editor.mark(progress)`. Keep overshoot visible. Match the product’s [motion model](tune.md) before transferring settings.
-- **Timeline.** Mount `DesignLab.timeline(host, {duration, clips, onChange, onFrame, onSelect, inspectorId, layoutKey, easingHost, nativeCurve})` with milliseconds. A clip such as `{id: 'drop', label: 'Drop', endLabel: 'Landing', start: 0, duration: 620}` can anchor `{id: 'ring', label: 'Ring', after: 'drop', offset: 30, duration: 940}`. Each parent with followers gets a marker at its end. Use `endLabel` to name that event. Give every secondary effect a separate clip and keep starts, signed offsets and durations on the timeline. Choose a duration that contains the sequence. `onChange(clips)` gets edited timing. `onFrame(ms, frames)` runs on mount and during preview. Render from the [active curve](#connect-easing-to-the-preview) and `frames.ring.active`. Use `seek(ms)`, `play()`, `pause()` or `replay()` on the same [clock](timeline.md).
+- **Timeline.** Mount `DesignLab.timeline(host, {duration, clips, onChange, onFrame, onSelect, inspectorId, layoutKey, easingHost, nativeCurve})` with milliseconds. A clip such as `{id: 'drop', label: 'Drop', endLabel: 'Landing', start: 0, duration: 620}` can anchor `{id: 'ring', label: 'Ring', after: 'drop', offset: 30, duration: 940}`. Each parent with followers gets a marker at its end. Use `endLabel` to name that event. Give every secondary effect a separate clip and keep starts, signed offsets and durations on the timeline. Choose a duration that contains the sequence. `onChange(clips)` gets edited timing. `onFrame(ms, frames)` runs on mount and during preview. Render from the [active curve](#connect-easing-to-the-preview) and `frames.ring.active`. For an [instantaneous state change](timeline.md#mark-an-instant), use `duration: 0` and render from `frames[id].started`. Validate imported tracks against the original kind so an animation cannot become a point by accident. Use `seek(ms)`, `play()`, `pause()` or `replay()` on the same [clock](timeline.md).
 - **Variations.** Mount `DesignLab.variations(host, {fields, read, apply, thumbnail})`. List just the ranges, selects and checkboxes that can change together. Keep the seed outside that list. `read()` returns a complete JSON-compatible snapshot. `apply(snapshot)` restores a draft. Call `refresh()` on the instance after external edits. An optional `thumbnail(element, snapshot)` draws a miniature using its own values. Follow the [history guide](history.md) for storage choices.
 
 ### Connect the effect inspector

@@ -36,6 +36,24 @@ Name the tracks and the event that ties them together. Store each clip’s start
 
 Give linked events a visible marker at the correct instant, labeled with the event and time. Moving or trimming an anchor updates the marker and moves its followers by the same change in its end time. Editing a follower’s offset leaves the anchor alone. Keep the preview, labels and inline fields legible while scrubbing and resizing.
 
+## Mark an instant
+
+Use `duration: 0` for a state change such as switching a menu icon. Drag the point, use arrows or edit its start or signed offset. A point has no duration to trim or easing to adjust. Keep real animations on their own tracks.
+
+Render from `started`. It becomes true at the marker and false again when seeking back across it. Progress switches between 0 and 1 and `active` is always false. Keep real actions on the product trigger so crossing the marker never submits data or fires analytics.
+
+```js
+const timeline = DesignLab.timeline(host, {
+  duration: 800,
+  clips: [{id: 'swap', label: 'Change icon', start: 300, duration: 0}],
+  onFrame(ms, frames) {
+    icon.textContent = frames.swap.started ? '×' : '+';
+  }
+});
+timeline.seek(300); // ×
+timeline.seek(299); // +
+```
+
 ## Edit clips with equivalent controls
 
 Drag a clip body to move it without changing its length. Drag an edge to resize it while holding the opposite edge fixed. Keep durations valid and make any snapping or overlap constraints visible. Support touch, focusable handles, arrow keys with a stated step and exact numeric entry. Put exact start (or signed offset for a linked clip) and duration fields directly on each row, in milliseconds. Keep labels and numeric fields usable even for very short clips. Update the same draft from every input method.

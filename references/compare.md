@@ -22,7 +22,7 @@ Choose only relevant candidates. A phone study might compare just the first two.
 
 ## Pick the right comparison
 
-Use a picker for different working designs, such as a sheet and a rail. Use [presets](history.md) for different settings of the same design, such as two entrance curves. When both matter, give each direction its own draft and restore it on return. Keep the picker and replay controls shared. A direct edit or replay is enough for a small decision.
+Use a picker for different working designs, such as a sheet and a rail. Use [presets](history.md) for different settings of the same design, such as two entrance curves. When both matter, give each direction its own draft and restore it on return. For example, Rise and Tray are directions, a faster close is a version of Tray, and Canvas and Preview are views. Keep the picker and replay controls shared. A direct edit or replay is enough for a small decision.
 
 - **Explore** distinct layouts, motion or interaction models. Respect a specific count or a request for a single direction. Skip extra variants for settled choices and familiar patterns that already solve the problem.
 - **Compare** existing candidates as they are. For a fixed target, [match the reference](match.md). For identical output with different costs, [benchmark](benchmark.md) the implementations.
@@ -30,7 +30,7 @@ Use a picker for different working designs, such as a sheet and a rail. Use [pre
 
 ## Choose a view that reveals the difference
 
-Use real components, neighbors and content. Hold the task, fixture, seed, starting state and viewport constant. Preserve each draft across switches. Select the simplest suitable presentation.
+Use real components, neighbors and content. Hold the task, fixture, seed, starting state and viewport constant. Preserve each draft across switches. If the menu is open, keep it open on the same item where possible. Switch without a decorative transition. For motion, deliberately replay each version from the same starting point and show which timings changed. Select the simplest suitable presentation.
 
 | Decision | Useful presentation |
 | --- | --- |

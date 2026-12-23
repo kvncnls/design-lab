@@ -14,6 +14,8 @@ Design Lab can work alone. When Soul is available, reuse its creative question o
 
 These levels describe what the designer is deciding. A change in palette can define a visual identity or be a small adjustment. Judge it by what the choice commits the designer to. Skip any level that adds no decision. A request for three shades deserves three shades.
 
+Judge the result in its medium. Repeat an everyday interaction after the novelty fades. On a marketing page, follow the story to the action. Check a poster or identity at its actual size and crop.
+
 ## Try something first
 
 A rough experiment can come before a brief is settled. Try a deliberately extreme type crop or a one-gesture interaction in a safe prototype. Show where the idea starts to work or falls apart. Bring the useful part into the next draft. Stop there if that answered the question.
@@ -51,6 +53,10 @@ Hide the names. Can you tell how each version guides the action or leads the eye
 Show each direction's gain and cost beside the work. Identify which predictions still need evidence. Defer the choice to the designer unless asked to recommend or decide.
 
 ## Follow the feedback
+
+When another guess would repeat the same miss, explain the obstacle and propose a way to judge it directly. Reuse a study that already exposes the decision. For a diagnosis alone, a proposal like this can be the whole answer.
+
+> We’re judging the menu from a fully open state, but the jump happens on a quick second tap. I’d add “Close halfway through opening” to the existing dock study. You could vary the interruption point and replay it. That point is only a test condition. The chosen result would be the dock’s opening and closing settings.
 
 | Feedback | Next move |
 | --- | --- |

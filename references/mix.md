@@ -1,6 +1,6 @@
 # Mix features from different directions
 
-Keep the chosen base and the originals intact. If the choice is precise, such as “pin three's art with pin two's timing,” make that draft directly. When several decisions are open, let the designer assemble a hybrid in the lab.
+Keep the chosen base and the originals intact. If the choice is precise, such as “pin three's art with pin two's timing,” show one mixed draft at full size. Leave both sources available. Skip additional controls or a canvas unless requested. When several decisions are open, let the designer assemble a hybrid in the lab.
 
 ## Build an interactive feature matrix
 

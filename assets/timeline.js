@@ -9,13 +9,15 @@
     const nodes = new Map();
     for (const clip of clips) {
       if (!clip.id || nodes.has(clip.id)) throw new Error('Each clip needs a unique id.');
+      const point = clip.duration === 0;
       nodes.set(clip.id, {
         id: clip.id,
         label: clip.label || clip.id,
-        endLabel: Object.hasOwn(clip, 'endLabel') ? clip.endLabel : undefined,
+        endLabel: !point && Object.hasOwn(clip, 'endLabel') ? clip.endLabel : undefined,
         length: clip.duration,
-        easing: clip.easing,
-        curve: lab.easingCurve?.(clip.easing),
+        point,
+        easing: point ? undefined : clip.easing,
+        curve: point ? undefined : lab.easingCurve?.(clip.easing),
         children: []
       });
     }
@@ -32,7 +34,7 @@
         node.start = node.parent.start + node.parent.length + (clip.offset ?? 0);
       } else node.start = clip.start ?? 0;
       if (!Number.isSafeInteger(node.start) || !Number.isSafeInteger(node.length) ||
-          node.start < 0 || node.length < 1 || node.start + node.length > duration) {
+          node.start < 0 || node.length < 0 || node.start + node.length > duration) {
         throw new RangeError(`Check whole milliseconds and timeline bounds for ${node.id}`);
       }
       node.ready = true;
@@ -61,6 +63,7 @@
   }
 
   function eventLabel(node) {
+    if (node.point) return node.label;
     return node.endLabel == null || node.endLabel === ''
       ? `${node.label} end`
       : String(node.endLabel);
@@ -134,7 +137,12 @@
     // Never replace raw progress. A missing override uses the original renderer.
     function sample(tracks, ms) {
       const frames = Object.create(null);
-      for (const {id, start, length, curve} of tracks) {
+      for (const {id, start, length, curve, point} of tracks) {
+        if (point) {
+          const started = ms >= start;
+          frames[id] = {start, end: start, point: true, started, active: false, progress: started ? 1 : 0};
+          continue;
+        }
         const end = start + length;
         const progress = clamp((ms - start) / length, 0, 1);
         const value = frames[id] = {start, end, progress, active: ms >= start && ms < end};
@@ -152,7 +160,7 @@
       scrub.setAttribute('aria-valuetext', ms + ' ms');
       for (const node of nodes) node.head.style.left = percent(ms);
       const frames = sample(nodes, ms);
-      if (editor) editor.mark(frames[selectedId].progress);
+      if (editor && frames[selectedId]) editor.mark(frames[selectedId].progress);
       onFrame(ms, frames);
     }
     function pause() {
@@ -199,10 +207,14 @@
         item.name.setAttribute('aria-pressed', String(active));
       }
       onSelect?.(selectedId);
-      if (effect === node || !lab.easing || !easingPanel) return;
+      if (effect === node) return;
       editor?.destroy();
       effect = node;
-      editor = node && lab.easing(easingPanel, {
+      if (!node || node.point || !lab.easing || !easingPanel) {
+        editor = null;
+        return;
+      }
+      editor = lab.easing(easingPanel, {
         value: node.easing,
         baseline: originals.has(node.id) ? originals.get(node.id).easing ?? null : undefined,
         nativeCurve: () => nativeCurve?.(node.id),
@@ -248,7 +260,9 @@
 
     function handle(node, edge, label) {
       const middle = edge === 'move';
-      const el = add(node.clip, 'span', middle ? 'clip-text' : 'handle dl-time__handle--' + edge, middle ? node.label : '');
+      const el = add(node.clip, 'span', middle
+        ? (node.point ? 'point-hit' : 'clip-text')
+        : 'handle dl-time__handle--' + edge, middle && !node.point ? node.label : '');
       el.tabIndex = 0;
       el.setAttribute('role', 'slider');
       el.setAttribute('aria-label', label);
@@ -342,7 +356,7 @@
     }
     function lane(node) {
       const row = add(lanes, 'div', 'lane');
-      if (node.children.length) row.classList.add('has-end-marker');
+      if (node.children.length && !node.point) row.classList.add('has-end-marker');
       node.row = row;
       const heading = add(row, 'div', 'lane-heading');
       if (rows.length > 1) reorderHandle(node, heading);
@@ -357,13 +371,13 @@
       node.track = add(row, 'div', 'track');
       add(node.track, 'span', 'track-grid');
       node.head = add(node.track, 'span', 'playhead');
-      node.clip = add(node.track, 'div', 'clip');
+      node.clip = add(node.track, 'div', node.point ? 'point' : 'clip');
       node.clip.onpointerdown = event => {
         if (event.isPrimary && event.button === 0) select(node);
       };
       // Keyboard and assistive clicks do not necessarily send a pointer event.
       node.clip.onclick = event => { if (!event.detail) select(node); };
-      if (node.children.length) {
+      if (node.children.length && !node.point) {
         const marker = add(node.track, 'span', 'end-marker');
         marker.setAttribute('role', 'img');
         const markerLine = add(marker, 'span', 'end-marker-line');
@@ -372,13 +386,18 @@
         node.endMarkerLabel = add(marker, 'span', 'end-marker-label');
       }
       const inputs = add(row, 'div', 'lane-edit');
-      const updates = [
-        handle(node, 'left', 'Adjust start of ' + node.label),
-        handle(node, 'move', node.label + ' position'),
-        handle(node, 'right', 'Adjust end of ' + node.label),
-        numberField(node, inputs, node.parent ? 'Offset' : 'Start', 'move'),
-        numberField(node, inputs, 'Duration', 'right')
-      ];
+      const updates = node.point
+        ? [
+          handle(node, 'move', node.label + ' position'),
+          numberField(node, inputs, node.parent ? 'Offset' : 'Start', 'move')
+        ]
+        : [
+          handle(node, 'left', 'Adjust start of ' + node.label),
+          handle(node, 'move', node.label + ' position'),
+          handle(node, 'right', 'Adjust end of ' + node.label),
+          numberField(node, inputs, node.parent ? 'Offset' : 'Start', 'move'),
+          numberField(node, inputs, 'Duration', 'right')
+        ];
       if (inspectorId) {
         const inspect = add(inputs, 'button', 'inspect', 'Inspect');
         inspect.setAttribute('aria-label', 'Inspect ' + node.label);
@@ -391,7 +410,7 @@
       }
       node.refresh = () => {
         node.clip.style.setProperty('--clip-start', percent(node.start));
-        node.clip.style.width = percent(node.length);
+        if (!node.point) node.clip.style.width = percent(node.length);
         const offset = node.start - origin(node);
         relationAnchor.textContent = node.parent ? eventLabel(node.parent) : 'Independent';
         relationOffset.textContent = node.parent
@@ -545,7 +564,8 @@
         const updated = resolve(next, duration);
         // Keep focused handles mounted when restoring timing on the same tracks.
         if (updated.length === nodes.length && updated.every((row, i) =>
-          row.id === nodes[i].id && row.label === nodes[i].label && row.parent?.id === nodes[i].parent?.id)) {
+          row.id === nodes[i].id && row.label === nodes[i].label && row.point === nodes[i].point &&
+          row.parent?.id === nodes[i].parent?.id)) {
           if (!preservePlayback) pause();
           updated.forEach(({start, length, endLabel, easing, curve}, i) =>
             Object.assign(nodes[i], {start, length, endLabel, easing, curve}));

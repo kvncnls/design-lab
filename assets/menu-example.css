@@ -12,6 +12,73 @@ p { margin: 8px 0 20px; color: #555; }
 #settings { margin-top: 24px; }
 #settings .dl-motion { gap: 20px 36px; }
 #reduced { margin-block: 16px 0; font-size: .875rem; }
+#motion-tools {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 14px;
+  color: #555;
+  font-size: .8125rem;
+}
+.rate-control, .copy-control { display: flex; align-items: center; gap: 8px; }
+.rate-control { flex: none; }
+.tool-label { white-space: nowrap; }
+#playback-rate {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid #d4d4d4;
+  border-radius: 999px;
+  background: #ededed;
+}
+#playback-rate button {
+  min-width: 34px;
+  min-height: 28px;
+  padding: 3px 8px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: #555;
+  font: 600 .75rem/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+#playback-rate button[aria-pressed=true] {
+  border-color: #d1d1d1;
+  background: #fff;
+  color: #202020;
+  box-shadow: 0 1px 2px #00000012;
+}
+#playback-rate button:hover { color: #202020; }
+#motion-tools button:focus-visible {
+  outline: 2px solid #202020;
+  outline-offset: 2px;
+}
+.copy-control { flex: 1 1 18rem; flex-wrap: wrap; min-width: min(100%, 18rem); }
+#copy-changes {
+  min-height: 32px;
+  padding: 5px 10px;
+  border: 1px solid #d0d0d0;
+  border-radius: 8px;
+  background: #f4f4f4;
+  color: #303030;
+  font: 600 .75rem/1.2 system-ui, sans-serif;
+  cursor: pointer;
+}
+#copy-changes:hover { background: #e9e9e9; }
+#copy-preview {
+  flex: 1 1 100%;
+  width: 100%;
+  min-height: 7.2rem;
+  padding: 8px 10px;
+  border: 1px solid #d4d4d4;
+  border-radius: 8px;
+  background: #fff;
+  color: #333;
+  font: .75rem/1.45 ui-monospace, SFMono-Regular, Menlo, monospace;
+  resize: vertical;
+}
+#copy-status { flex: 1 1 auto; margin: 0; color: #555; font-size: .75rem; }
 
 [data-palette=dawn] {
   --sky: #f79572; --light: #ffe1a5; --sun: #fff6d4; --water: #fc9162;
@@ -86,4 +153,11 @@ p { margin: 8px 0 20px; color: #555; }
 @media (max-width: 720px) and (min-height: 530px) {
   #preview { position: sticky; top: 0; z-index: 1; height: 244px; box-shadow: 0 0 0 10px #fafafa; }
   html { scroll-padding-top: 260px; }
+}
+@media (max-width: 430px) {
+  .copy-control { flex-basis: 100%; min-width: 100%; }
+  #copy-preview { min-height: 8.5rem; }
+}
+@media (pointer: coarse) {
+  #playback-rate button, #copy-changes { min-width: 44px; min-height: 44px; }
 }

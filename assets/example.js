@@ -218,7 +218,9 @@
     }
     for (const [i, clip] of value.clips.entries()) {
       const original = defaults.clips[i];
-      if (!clip || Object.keys(clip).some(key => key !== 'easing' && !Object.hasOwn(original, key))) return false;
+      // The three Ripple tracks are animations. An imported preset cannot turn one into a point.
+      if (!clip || clip.duration === 0 ||
+          Object.keys(clip).some(key => key !== 'easing' && !Object.hasOwn(original, key))) return false;
       for (const key of Object.keys(original)) {
         if (['start', 'duration', 'offset'].includes(key)) {
           if (!Number.isSafeInteger(clip[key])) return false;
