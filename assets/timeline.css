@@ -283,6 +283,10 @@
   box-shadow: 0 0 0 2px var(--dl-surface, white), 0 0 0 4px var(--dl-accent, #303030);
 }
 
+.dl-time__lane.is-selected .dl-time__point::after {
+  box-shadow: 0 0 0 2px var(--dl-surface, white), 0 0 0 4px var(--dl-accent, #303030);
+}
+
 .dl-time .dl-time__inspect {
   margin-left: auto;
   font-size: .83rem;
@@ -440,6 +444,61 @@
 
 .dl-time__clip:active {
   cursor: grabbing;
+}
+
+.dl-time__point {
+  position: absolute;
+  inset: 5px 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.dl-time__point::before {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  left: calc(var(--clip-start) - 1px);
+  width: 2px;
+  content: "";
+  background: var(--dl-accent, #303030);
+  border-radius: 2px;
+  opacity: .8;
+}
+
+.dl-time__point::after {
+  position: absolute;
+  top: 50%;
+  left: var(--clip-start);
+  width: 11px;
+  height: 11px;
+  content: "";
+  background: var(--dl-accent, #303030);
+  border: 2px solid var(--dl-surface, #fff);
+  border-radius: 50%;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .2);
+  transform: translate(-50%, -50%);
+}
+
+/* Keep the full drag target inside the track while the dot marks the precise time. */
+.dl-time__point-hit {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: clamp(22px, var(--clip-start), 100% - 22px);
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  border-radius: 5px;
+  pointer-events: auto;
+  touch-action: none;
+  cursor: grab;
+}
+
+.dl-time__point-hit:active { cursor: grabbing; }
+
+.dl-time__point-hit:focus-visible {
+  outline: 2px solid var(--dl-accent, #303030);
+  outline-offset: 2px;
 }
 
 .dl-time__clip-text {

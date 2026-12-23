@@ -14,7 +14,7 @@
 <body>
 <main>
   <h1>Menu motion</h1>
-  <p>The menu opens from the bottom and closes from the top. Edit either direction to replay it.</p>
+  <p>The menu opens from the bottom and closes from the top. Compare Original with Replay after an edit.</p>
   <section id="preview" aria-label="Palette preview" data-palette="dawn">
     <svg aria-hidden="true" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice">
       <defs>
@@ -51,6 +51,21 @@
       </div>
     </div>
   </section>
+  <div id="motion-tools" role="group" aria-label="Motion preview tools">
+    <div class="rate-control">
+      <span class="tool-label" id="rate-label">Playback rate</span>
+      <div id="playback-rate" role="group" aria-labelledby="rate-label">
+        <button type="button" data-rate="1" aria-pressed="true">1×</button>
+        <button type="button" data-rate=".5" aria-pressed="false">½×</button>
+        <button type="button" data-rate=".25" aria-pressed="false">¼×</button>
+      </div>
+    </div>
+    <div class="copy-control">
+      <button type="button" id="copy-changes">Copy changes</button>
+      <textarea id="copy-preview" aria-label="Preview-only prompt" rows="5" readonly hidden></textarea>
+      <p id="copy-status" role="status" aria-live="polite"></p>
+    </div>
+  </div>
   <div id="settings"></div>
   <p id="reduced" hidden>Reduced motion is on. Replay shows the final state immediately.</p>
 </main>

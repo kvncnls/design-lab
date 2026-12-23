@@ -2,11 +2,18 @@
   'use strict';
   const lab = window.DesignLab ??= {};
 
+  function fitsStep(value, step) {
+    const steps = value / step;
+    return Math.abs(steps - Math.round(steps)) <= 1e-7;
+  }
+
   // Keep playback out of the draft. The host renders both replay and real interactions.
-  lab.motionControls = function motionControls(host, {values, baseline = values, onChange, onReplay}) {
+  lab.motionControls = function motionControls(host, {values, baseline = values, onChange, onReplay, onReplayOriginal}) {
     const root = document.createElement('div');
     root.className = 'dl-motion';
-    const panels = ['enter', 'exit'].map(direction => {
+    const directions = ['enter', 'exit'].filter(key => Object.hasOwn(values, key));
+    if (!directions.length) throw new Error('Provide enter or exit motion settings.');
+    const panels = directions.map(direction => {
       const title = direction === 'enter' ? 'Enter' : 'Exit';
       const original = {start: 0, ...baseline[direction]};
       const current = {start: original.start, ...values[direction]};
@@ -20,6 +27,16 @@
           'ease-out', 'ease-in', 'ease-in-out', 'ease', 'linear', original.easing, current.easing
         ])]}
       ].filter(({key}) => !['stagger', 'blur'].includes(key) || Object.hasOwn(original, key));
+      // Never clamp a real project value to the example's bounds or precision.
+      for (const field of fields) {
+        if (field.type !== 'range') continue;
+        const pair = [original[field.key], current[field.key]];
+        field.max = Math.max(field.max, ...pair);
+        field.step ??= 1;
+        while (field.step > .001 && pair.some(value => !fitsStep(value, field.step))) {
+          field.step /= 10;
+        }
+      }
       const bar = document.createElement('div');
       bar.className = 'dl-motion-bar';
       const label = document.createElement('strong');
@@ -46,6 +63,10 @@
         change({...original});
         replay();
       });
+      if (onReplayOriginal) {
+        const compare = action('Original', () => onReplayOriginal(direction, {...original}));
+        compare.title = 'Replay the original ' + direction + ' motion without changing the draft';
+      }
       const play = action('Replay', replay);
       function mark(next) {
         reset.disabled = fields.every(({key}) => next[key] === original[key]);

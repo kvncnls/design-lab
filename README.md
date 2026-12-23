@@ -2,11 +2,24 @@
 
 **Make ideas tangible. Make exploration effortless.**
 
-Design Lab helps you decide how something should look or work without requiring design vocabulary. Explore UI prototypes, marketing pages, graphic design, illustration and visual identity. Try different executions of a favorite, tune a specific detail, reproduce a rare state, prepare a file for your project or build a reusable experiment. A preview can run as a standalone HTML file or inside your project’s development-only `/lab`.
+Describe the result you want or the part you’re stuck on. Design Lab can make a precise edit, put alternatives in front of you or turn a hard-to-judge detail into something you can adjust live. Try it in a standalone HTML file or your project’s development-only `/lab`.
 
 > Explore generously. Select deliberately. Refine relentlessly. Ship what belongs.
 
 Keep the `design-lab` folder together, including `assets/`, `references/` and `agents/`. Start a new chat and use `$design-lab`.
+
+## Start with the result you need
+
+| Ask in your own words | What to expect |
+| --- | --- |
+| “Set the fade to 180 ms.” | A direct change. |
+| “We’ve tried three durations. It still jumps when I tap twice. Diagnose it first.” | An explanation of what to reproduce and a proposal for testing that moment. No edits. |
+| “Let me tune how this opens and closes.” | The real interaction with its current settings, independent controls and replay. |
+| “Show me different ways to pick a session.” | Working alternatives at full size, with the same difficult content in each. |
+| “Keep B’s layout and try a faster close.” | A separate draft of B with the original available for comparison. |
+| “Export the poster I picked as SVG.” | The selected artwork in the requested format. The lab stays available. |
+
+Try the [menu](assets/menu-example.html), the [session picker](assets/schedule-example.html) or the [journey canvas](assets/journey-example.html) locally. See [all examples](#try-it-offline).
 
 ## Choose the right ambition
 
@@ -50,7 +63,7 @@ Every animation has **Duration**, **Easing** and **Start time**. A linked clip s
 
 Try **Enter** and **Exit** in the [palette menu](assets/menu-example.html). Give opening a longer stagger and closing a shorter duration. Adjust blur and easing separately. Each edit replays the direction you changed. **Replay** works from either state and **Reset** leaves the other direction alone.
 
-Use the menu itself to try a quick reversal. Your edits last until reload. For a one-way animation, such as the arrival of a saved message, you’ll see just the direction it uses.
+Use **Original** and **Replay** to compare the original and your draft from the same starting state. Slow playback to ½× or ¼× for a closer look, then check at 1×. **Copy changes** prepares a prompt with the changed settings. Playback speed stays in the preview. Use the menu itself to try a quick reversal. Your edits last until reload. For a one-way animation, such as the arrival of a saved message, you’ll see just the direction it uses.
 
 ## Try it offline
 
@@ -59,7 +72,7 @@ Open any example in a browser with its neighboring files in place. No packages o
 | Try | What to look for |
 | --- | --- |
 | [Lab index](assets/index-example.html) | Browse the examples. Try filtering, grouping and sorting, then open a study and go back. |
-| [Menu motion](assets/menu-example.html) | Tune opening and closing independently. Change the palette, then replay either direction. |
+| [Menu motion](assets/menu-example.html) | Change the palette. Compare your opening and closing edits with the original at normal or reduced speed. |
 | [Orbit study](assets/controls-example.html) | Minimize Settings, drag the title bar and press Shift+H twice to bring it back in place. Tap the title to switch sides or use the arrow keys and Home. |
 | [Session picker](assets/schedule-example.html) | Try choosing a festival session by schedule or interest. Compare two executions of either idea and tune a layout. |
 | [Festival poster](assets/poster-example.html) | Explore three art directions. Try another composition, vary the seed and export the chosen SVG. |
@@ -87,9 +100,7 @@ In either festival example, choose a concept, select **Explore executions** and 
 
 **Export JSON** saves the design settings and related rounds to a file. Use **Open JSON** in the same example to return to your selection. Trial interactions, recent seeds and undo history stay in the current page. Export before leaving. The [two walkthroughs](references/rounds.md#try-the-studies) take you from an open brief to a design you can reproduce.
 
-## Start with the result you need
-
-Tell Design Lab where the result will go and what is hard to judge. If you already know a fade should last 180 ms, it can change the value directly. If the fade appears only after a failure, it can make that failure easy to replay. For an artwork you want to reopen, save the favorite and what you need to reproduce it. A procedural illustration may need its seed, renderer version and original dimensions.
+For artwork you want to reopen, keep what you need to reproduce it. A procedural illustration may need its seed, renderer version and original dimensions.
 
 If an interaction or architecture would be costly to change and has no reliable precedent, Design Lab usually compares two or three approaches. Each one tests a specific prediction. A familiar pattern or a choice you’ve already made can go straight to verification.
 
@@ -137,6 +148,8 @@ When a study has several meaningful edits, use **Undo** and **Redo** with the to
 
 Use one [scrubbable timeline](references/timeline.md) when coordinating several effects. Drag a clip horizontally to move it, trim either edge or type exact times on the track. Choose its easing in the inspector. Paused edits keep the playhead fixed.
 
+For an instant change such as swapping a menu icon, place a [point on the timeline](references/timeline.md#mark-an-instant). Move it to choose when the icon changes. Scrub backward over it to restore the earlier icon.
+
 Drag the grip beside a name up or down with a mouse or touch. You can also focus it and press **↑** or **↓**, **Home** or **End**. The study remembers your arrangement separately from the motion. Changing a time leaves the rows in place, and moving a row leaves playback and undo history intact.
 
 **Easing** starts with the current motion. Choose a preset or use **Custom** in the curve editor to drag handles or enter exact values. Scrubbing and playback use the same curve.
@@ -181,6 +194,7 @@ These are shortcuts for requests. Use any one independently.
 
 | Ask | Result |
 | --- | --- |
+| `diagnose` | Identify what makes the result hard to judge. Propose a direct fix or a focused experiment and stop before building. |
 | `research` | Visual vocabulary, sources and proposed constraints. Stop before building for research alone. |
 | `explore` or `compare` | New concepts or executions with a gain and cost for each, or a fair comparison of existing options. |
 | `branch` | A new round from a chosen draft with a way back to its source and earlier alternatives. |

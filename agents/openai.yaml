@@ -1,4 +1,4 @@
 interface:
   display_name: "Design Lab"
-  short_description: "Make UI, marketing and graphic design ideas tangible"
-  default_prompt: "Use $design-lab to explore different ways to pick a festival session, then let me branch from a favorite and tune the layout."
+  short_description: "Explore design options and tune working prototypes"
+  default_prompt: "Use $design-lab to compare two ways to open this menu and let me tune how each opens and closes."

@@ -19,12 +19,16 @@ Give timing sliders live values in milliseconds and support precise input. Wire 
 
 ## Tune Enter and Exit
 
-Keep **Enter** and **Exit** visible together, or use a persistent **Opening / Closing** switch in a compact inspector. The designer should be able to tune closing while the menu is closed. A one-way reveal gets the same timing controls for its entrance.
+Show **Enter** and **Exit** together. On narrow screens, stack the sections or keep a persistent **Opening / Closing** switch with both directions visible and editable in either menu state. The designer should be able to tune closing while the menu is closed. A one-way reveal gets the same timing controls for its entrance.
 
 - Start each direction from its own project settings. Keep a separate pair per variant. Even when exit currently reverses enter, allow independent edits. Switching layout, opening the menu or hiding the inspector must preserve the draft.
 - Add **Blur** (px), travel, scale or ordering where the effect supports them. Keep these independent of timing.
 - Update the draft while dragging. On release or keyboard commit, replay just that direction from a known start. **Replay Exit** starts open even if the menu is closed. Keep focus in the controls. **Reset** restores only that direction for this variant.
 - Try the actual trigger too. Reverse a transition mid-flight, keep closing items visible until the exit finishes and remove them from keyboard navigation as closing starts. Respect reduced motion while leaving both sets of settings available.
+
+Compare the original and draft from the same endpoint, with the same item order and playback rate. Offer 1×, ½× and ¼× to inspect a fast transition. Scale the entire sequence together, including delays. Export the unscaled values. Always judge the result at normal speed too.
+
+If a quick second tap feels wrong, reproduce the interruption with the real trigger before adjusting timing. A replay from fully open can miss a reversal bug entirely.
 
 Try the [palette menu](../assets/menu-example.html) or [connect the paired controls](tooling.md#connect-enter-and-exit) to a real component.
 
@@ -36,6 +40,23 @@ For several timed effects, use the [shared timeline](timeline.md#select-and-orde
 - **A floating panel** can keep the preview at full size. Let the designer [drag, minimize or hide it](tooling.md#move-floating-controls). Give it a visible trigger, keyboard movement, focus return and a configurable hide and show shortcut. On narrow screens, keep the grip visible above scrolling fields or use inline controls when the panel would cover the work.
 
 Use a two-axis pad or path editor only when position or trajectory is easier to judge spatially. Label axes and selected points. Provide keyboard nudging and numeric fields for precision.
+
+## Choose useful ranges
+
+Read the renderer and any project tokens first. Start at the exact value in use. Infer the units and a useful range on either side where valid. For a token scale, offer its named steps. For a continuous value, these are starting points.
+
+| Property | Example bounds | Arrow key | Fine step |
+| --- | --- | --- | --- |
+| Duration | 0–1,500 ms | 10 ms | 1 ms |
+| Start from trigger | 0–2,000 ms | 10 ms | 1 ms |
+| Stagger | 0–250 ms | 5 ms | 1 ms |
+| Blur | 0–24 px | 0.5 px | 0.1 px |
+| Opacity | 0–100% | 5% | 1% |
+| Scale | 0.5–1.5× | 0.05 | 0.01 |
+| Rotation | −180–180° | 5° | 1° |
+| Gap or padding | 0–64 px | 4 px | 1 px |
+
+Adapt the bounds and precision to include original and saved values without rounding. Keep linked offsets signed. Show percentages in the inspector even when the renderer consumes a fraction. Test each end, one fine adjustment and reset against the live result. See [keyboard adjustments](editing.md#adjust-one-value).
 
 ## Choose what to expose
 

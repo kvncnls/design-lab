@@ -43,6 +43,18 @@
     .workspace:has(details[open]) { display:grid; grid-template-columns:minmax(0,1fr) minmax(300px,28%); gap:24px }
     #easing-settings[open] { grid-column:2; grid-row:1 }
   }
+  @media (max-width:959px) {
+    header, .actions { gap:10px }
+    header { margin-bottom:14px }
+    .workspace { display:flex; flex-direction:column; gap:13px }
+    #prints { order:-1; height:clamp(350px,50svh,560px) }
+    #prints:has(.dl-board--solo) { height:clamp(390px,76svh,640px) }
+    #easing-settings { margin-bottom:0 }
+  }
+  @media (max-width:959px) and (min-height:700px) {
+    #prints { position:sticky; top:8px; z-index:1 }
+    #easing-settings { position:relative; z-index:2; padding:10px 12px; background:#fafafa; border:1px solid #dedede; border-radius:12px }
+  }
 </style>
 <link rel="stylesheet" href="draft-history.css">
 </head>

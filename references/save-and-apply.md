@@ -37,6 +37,8 @@ Use preview wording unless integration was requested. For an apply request, name
 
 For **apply** or **harvest**, read the selected preset, file or exported configuration directly. Do not guess values from a screenshot or assume the latest variation won. If the chosen artifact is ambiguous, resolve it before editing. A request to harvest an SVG ends with the export. For product integration, preserve the [decision and its rationale](decisions.md).
 
+For motion, trace the actual trigger, composed properties, timing offsets and any state changes at markers. Preserve each in the product’s own animation system. Check with no lab code loaded. Test a real interaction, its reversal and the states on either side of a marker. Leave preview playback rates, scrub position and test triggers in the study.
+
 Keep reusable product code and its settings together. Let both the product and lab read them. For fixed artwork, a static export may be sufficient. Keep the experiment, inspector, history and unused variants isolated. Translate preview timing into the project’s animation system. Verify the chosen output with real content at normal speed and with reduced motion, then reopen the lab at the saved defaults. Document where to return for the next edit.
 
 ## Test without changing real settings
