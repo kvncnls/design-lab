@@ -111,12 +111,18 @@
       };
     }
     rates.lastElementChild.click();
-    const clock = add(toolbar, 'span', 'readout');
     const scrubber = add(root, 'div', 'scrubber');
-    const label = add(scrubber, 'label', 'scrub-label', 'Playhead');
+    const label = add(scrubber, 'div', 'scrub-label');
+    add(label, 'span', 'scrub-title', 'Playhead');
     const scrub = add(label, 'input', 'scrub');
     Object.assign(scrub, {type: 'range', min: 0, max: duration, step: 1});
     scrub.setAttribute('aria-label', 'Timeline playhead');
+    const exact = add(label, 'label', 'playhead-exact');
+    const clock = add(exact, 'input', 'readout');
+    Object.assign(clock, {type: 'number', min: 0, max: duration, step: 1, inputMode: 'numeric'});
+    clock.setAttribute('aria-label', 'Playhead time in ms');
+    clock.title = 'Exact playhead time in milliseconds';
+    add(exact, 'span', 'playhead-unit', 'ms');
     const axis = add(root, 'div', 'axis');
     add(axis, 'span', 'axis-title', 'Clips');
     const scale = add(axis, 'div', 'axis-scale');
@@ -155,9 +161,13 @@
     }
     function draw() {
       const ms = Math.round(time);
-      clock.textContent = ms + ' ms';
+      // Leave unfinished input alone until the user commits or cancels it.
+      if (document.activeElement !== clock || (clock.value && clock.validity.valid)) {
+        if (clock.valueAsNumber !== ms) clock.value = ms;
+      }
       scrub.value = ms;
       scrub.setAttribute('aria-valuetext', ms + ' ms');
+      clock.setAttribute('aria-valuetext', ms + ' ms');
       for (const node of nodes) node.head.style.left = percent(ms);
       const frames = sample(nodes, ms);
       if (editor && frames[selectedId]) editor.mark(frames[selectedId].progress);
@@ -197,6 +207,27 @@
     toggle.onclick = () => frame ? pause() : play();
     restart.onclick = replay;
     scrub.oninput = () => seek(scrub.valueAsNumber);
+    function commitPlayhead() {
+      const value = clock.valueAsNumber;
+      if (Number.isInteger(value) && value !== Math.round(time)) seek(value);
+      clock.value = Math.round(time);
+    }
+    clock.oninput = () => {
+      if (clock.value && clock.validity.valid) seek(clock.valueAsNumber);
+    };
+    clock.onchange = commitPlayhead;
+    clock.onblur = commitPlayhead;
+    clock.onkeydown = event => {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        commitPlayhead();
+        return;
+      }
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        clock.value = Math.round(time);
+      }
+    };
 
     // The selected effect belongs to the view. It never enters a timing snapshot.
     function select(node) {

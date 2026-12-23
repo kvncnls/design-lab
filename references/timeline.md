@@ -64,7 +64,7 @@ When the timeline has several meaningful edits, give it [Undo and Redo](history.
 
 Related views and tracks read one shared clock. Playback, replay, pause, scrubbing and slow playback update that clock. Keep the playhead fixed while editing a paused frame. Apply the edit at that frame and let the designer resume deliberately. At 0.25×, a 200 ms transition takes 800 ms to view and still saves as 200 ms.
 
-For a browser-only editor, a range input can set time directly. Use the project’s seek function or compute each clip’s progress from the same timestamp. A chain of timers cannot reliably seek. Check the frame just before a clip starts, during it and after it ends. Scrub backward and verify the same frames appear. Render sampled values directly so a second transition cannot lag behind the playhead.
+Pair the playhead slider with an editable time in milliseconds. Typing and scrubbing seek to the same frame. Update both during playback. Use the project’s seek function or compute each clip’s progress from the same timestamp. A chain of timers cannot reliably seek. Check the frame just before a clip starts, during it and after it ends. Scrub backward and verify the same frames appear. Render sampled values directly so a second transition cannot lag behind the playhead.
 
 Simulate one-shot actions. Repeated scrubbing must never trigger real submissions or analytics. Exclude playback speed and playhead position from product defaults.
 

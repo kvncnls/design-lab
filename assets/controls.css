@@ -113,14 +113,14 @@
   gap: .5rem;
 }
 .dl-controls-row, .dl-controls-label { min-width: 0; overflow-wrap: anywhere; }
-.dl-controls :is(input, select, button) {
+.dl-controls :is(input, select, button), .dl-controls-exact input {
   font: inherit;
   min-width: 0;
   color: inherit;
   margin: 0;
 }
 .dl-controls :is(input[type=text], select, input[type=color], button), .dl-controls-exact {
-  border: 1px solid var(--border);
+  border: 1px solid var(--border, #c3c3c3);
   border-radius: 8px;
   background: var(--dl-surface, #fff);
   min-height: 34px;
@@ -145,7 +145,7 @@
 .dl-controls-reset:disabled { visibility: hidden; }
 .dl-controls-numeric .dl-controls-reset { align-self: end; }
 .dl-controls input[type=range] { width: 100%; cursor: ew-resize; height: 24px; }
-.dl-controls-exact { align-self: end; padding: 3px 8px; gap: .2rem; font-variant-numeric: tabular-nums; }
+.dl-controls-exact { align-self: end; cursor: text; padding: 3px 8px; gap: .2rem; font-variant-numeric: tabular-nums; }
 .dl-controls-exact input { width: 5.4ch; border: none; background: transparent; padding: 0; text-align: end; appearance: textfield; }
 .dl-controls-exact input::-webkit-inner-spin-button { appearance: none; }
 .dl-controls-exact span { color: var(--dl-muted, #606060); font-size: .8rem; }
@@ -187,10 +187,11 @@
   background: var(--text);
   border-color: var(--text);
 }
-.dl-controls :focus-visible { outline: 2px solid var(--dl-accent, #303030); outline-offset: 3px; }
+.dl-controls :focus-visible, .dl-controls-exact:focus-within { outline: 2px solid var(--dl-accent, #303030); outline-offset: 3px; }
+.dl-controls-exact input:focus { outline: none; }
 @media (pointer: coarse) {
-  .dl-controls :is(input, select) { font-size: 1rem; }
-  .dl-controls :is(button, select, summary, .dl-controls-label, .dl-controls-exact),
+  .dl-controls :is(input, select), .dl-controls-exact input { font-size: 1rem; }
+  .dl-controls :is(button, select, summary, .dl-controls-label), .dl-controls-exact,
   .dl-controls button:is(.dl-controls-button, .dl-controls-handle) { min-height: 44px; }
   .dl-controls input[type=range] { height: 36px; }
   .dl-controls .dl-controls-minimize { min-width: 44px; }

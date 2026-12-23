@@ -37,6 +37,8 @@ Read only the relevant guides. Combine them when needed. Follow intent even when
 
 Default to full-size Preview. Keep the subject visible while adjusting it, including on phones. Test with real, difficult content. Switch directions instantly at the same state and size. Give each equal care, a name, a distinct tradeoff and an independent draft. Match replays when comparing motion. Make edits reversible. Add [editing tools](references/editing.md) and [history](references/history.md) when useful.
 
+**Pair every slider with a visible, labeled number input**, including custom sliders and timeline playheads. Keep both together on phones. Share units, bounds, step and draft. Dragging or typing updates both controls and the preview. Keep them in sync through reset, undo and preset changes.
+
 Honor explicit canvas requests. “Show the full journey on a canvas” or “Map the entire flow” opens the [journey](references/journeys.md) with `expanded: true`. Show all reachable branches and recovery paths. Flag gaps and unverified transitions. For the happy path alone, verify the main success route. Group supported [component states](references/components.md) or arrange [independent drafts](references/canvas.md) when requested.
 
 On canvas studies, put [Canvas and Preview](references/canvas.md#switch-between-canvas-and-preview) in the floating panel. Preview starts at the selected screen. Keep the study mounted, preserving drafts, step, pan and zoom.

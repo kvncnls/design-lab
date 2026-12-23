@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Measured light · Design Lab</title>
+<link rel="stylesheet" href="controls.css">
 <link rel="stylesheet" href="measure-example.css">
 <link rel="stylesheet" href="draft-history.css">
 </head>
@@ -11,7 +12,7 @@
 <header class="topbar">
   <div>
     <h1>Sample a color</h1>
-    <p class="lede">Pick a point in the image to see its color. Use the sliders for precise adjustments.</p>
+    <p class="lede">Pick a point in the image to see its color. Drag the sliders or type exact percentages.</p>
   </div>
   <span class="badge">Local only</span>
 </header>
@@ -33,14 +34,20 @@
       </div>
     </div>
     <div class="controls" aria-label="Sampling controls">
-      <label class="field" for="point-x">
-        <span class="field-label"><span>X position</span><output id="point-x-value">52%</output></span>
+      <div class="field">
+        <div class="field-label">
+          <label for="point-x">X position</label>
+          <label class="dl-controls-exact"><input type="number" id="point-x-value" aria-label="X position, exact value in percent"><span>%</span></label>
+        </div>
         <input id="point-x" type="range" min="0" max="100" step="1" value="52">
-      </label>
-      <label class="field" for="point-y">
-        <span class="field-label"><span>Y position</span><output id="point-y-value">46%</output></span>
+      </div>
+      <div class="field">
+        <div class="field-label">
+          <label for="point-y">Y position</label>
+          <label class="dl-controls-exact"><input type="number" id="point-y-value" aria-label="Y position, exact value in percent"><span>%</span></label>
+        </div>
         <input id="point-y" type="range" min="0" max="100" step="1" value="46">
-      </label>
+      </div>
       <div class="actions">
         <button class="primary" id="emphasis" type="button" aria-pressed="false">Emphasize card</button>
         <button class="secondary" id="reset" type="button">Reset point</button>
@@ -90,6 +97,7 @@
 </main>
 
 <footer>Original content · no network requests · use permitted references in real studies</footer>
+<script src="controls.js"></script>
 <script src="measure.js"></script>
 <script src="draft-history.js"></script>
 <script src="measure-example.js"></script>

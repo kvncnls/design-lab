@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Save confirmation timing</title>
+<link rel="stylesheet" href="controls.css">
 <link rel="stylesheet" href="curve.css">
 <link rel="stylesheet" href="draft-history.css">
 <style>
@@ -15,14 +16,13 @@
   .preview { min-height:180px; margin-bottom:28px; background:#e2ecdf; border-radius:18px; display:grid; place-items:center }
   strong { font-size:15px; font-weight:550; padding:14px 20px; color:#fff; background:#204c37; display:flex; align-items:center; gap:10px; border-radius:12px }
   .duration { display:flex; align-items:center; gap:8px }
-  .duration label { margin-right:auto }
+  .duration label[for] { margin-right:auto }
   .duration button { font-size:14px; padding:6px 10px; color:#303030 }
   .duration button:disabled { visibility:hidden }
-  .duration output { min-width:6.7ch; text-align:right }
+  .duration .dl-controls-exact { align-self:center }
   .duration [role=status] { color:#606060; font-size:13px }
   @media (max-width: 369px) { .duration [role=status] { position:absolute; clip-path:inset(50%); } }
   input[type="range"] { display:block; margin:8px 0 16px; width:100%; min-height:34px; accent-color:#303030 }
-  output { font-variant-numeric:tabular-nums }
   .duration-hint { display:block; margin:-6px 0 20px; color:#606060; font-size:13px }
   .toolbar { display:flex; flex-wrap:wrap; gap:8px; align-items:center }
   button { background:transparent; color:inherit; border:1px solid #898989; border-radius:10px; padding:12px 18px; font:inherit; font-weight:550; cursor:pointer }
@@ -41,14 +41,14 @@
     <label for="duration">Fade duration</label>
     <span id="duration-status" role="status"></span>
     <button type="button" id="reset-duration" aria-label="Reset duration to 180 ms" title="Reset duration to 180 ms" disabled>Reset</button>
-    <output id="duration-value" for="duration">180 ms</output>
+    <label class="dl-controls-exact"><input type="number" id="duration-value" aria-label="Fade duration, exact value in ms"><span>ms</span></label>
   </div>
   <input type="range" id="duration" min="0" max="600" step="1" value="180" aria-describedby="duration-hint" aria-keyshortcuts="ArrowLeft ArrowRight Shift+ArrowLeft Shift+ArrowRight Alt+ArrowLeft Alt+ArrowRight">
   <div class="duration">
     <label for="start">Start time</label>
     <span id="start-status" role="status"></span>
     <button type="button" id="reset-start" aria-label="Reset start time to 0 ms" title="Reset start time to 0 ms" disabled>Reset</button>
-    <output id="start-value" for="start">0 ms</output>
+    <label class="dl-controls-exact"><input type="number" id="start-value" aria-label="Start time, exact value in ms"><span>ms</span></label>
   </div>
   <input type="range" id="start" min="0" max="2000" step="1" value="0" aria-describedby="duration-hint">
   <small class="duration-hint" id="duration-hint">Arrow keys change 10 ms. Hold Shift for 100 ms. Hold Alt or Option for 1 ms.</small>
@@ -61,12 +61,14 @@
     </div>
   </div>
 </main>
+<script src="controls.js"></script>
 <script src="curve.js"></script>
 <script src="draft-history.js"></script>
 <script>
   const $ = selector => document.querySelector(selector);
   const message = $('.preview strong');
   const sliders = [$('#duration'), $('#start')];
+  const setTime = {};
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let draft = {duration: $('#duration').valueAsNumber, start: $('#start').valueAsNumber, easing: {mode: 'native'}};
   let frame = 0;
@@ -100,10 +102,9 @@
   function render() {
     for (const slider of sliders) {
       const key = slider.id;
-      slider.value = draft[key];
+      setTime[key](draft[key]);
       const time = draft[key] + ' ms';
       const modified = draft[key] !== Number(slider.defaultValue);
-      $('#' + key + '-value').value = time;
       slider.setAttribute('aria-valuetext', time);
       $('#' + key + '-status').textContent = modified ? 'Modified' : '';
       $('#reset-' + key).disabled = !modified;
@@ -133,7 +134,10 @@
       edits.edit(() => { draft[key] = next; });
       render();
     }
-    slider.onkeydown = event => {
+    const exact = $('#' + key + '-value');
+    setTime[key] = DesignLab.pairRange(slider, exact, change);
+    slider.onkeydown = exact.onkeydown = event => {
+      if (event.target === exact && (!exact.validity.valid || ['ArrowLeft', 'ArrowRight'].includes(event.key))) return;
       if (event.metaKey || event.ctrlKey || !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) return;
       event.preventDefault();
       const direction = event.key === 'ArrowLeft' || event.key === 'ArrowDown' ? -1 : 1;
@@ -141,12 +145,11 @@
       slider.stepUp(direction * step);
       change(slider.valueAsNumber);
     };
-    slider.oninput = () => change(slider.valueAsNumber);
     $('#reset-' + key).onclick = () => {
       slider.focus({preventScroll: true});
       change(Number(slider.defaultValue));
     };
-    slider.setAttribute('aria-valuetext', $('#' + key + '-value').value);
+    slider.setAttribute('aria-valuetext', slider.value + ' ms');
   }
   $('#replay').onclick = replay;
   reduced.addEventListener('change', stop);

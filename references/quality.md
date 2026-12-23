@@ -26,7 +26,7 @@ For a [branching study](rounds.md), return to an earlier round and try another c
 
 ## Keep evidence proportionate
 
-For a tunable value, compare the initial display, actual input value and renderer at load, after reset and after recalling a preset. A slider can silently round a default that falls between steps. Check that unrelated values survive the edit.
+Check every slider on desktop and mobile. Can you see and type into its labeled number field? Drag, type a precise value, then try reset, undo and preset recall where available. Verify the slider, number and preview agree each time. Check fractional steps and both limits. A slider can silently round a default that falls between steps. Check that unrelated values survive the edit.
 
 For each study that adds draft history, check [undo and redo](history.md#undo-and-redo) by button and keyboard. For a simple preview, check the native undo or property reset that the study exposes. Reverse a whole drag or trim in one step. Confirm text fields keep native undo and replay leaves the draft usable.
 

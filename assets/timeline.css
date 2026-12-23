@@ -63,6 +63,7 @@
 .dl-time__speed-button:focus-visible,
 .dl-time__reset:focus-visible,
 .dl-time__number:focus-visible,
+.dl-time__readout:focus-visible,
 .dl-time__scrub:focus-visible,
 .dl-time__clip:focus-within {
   outline: 2px solid var(--dl-accent, #303030);
@@ -102,12 +103,7 @@
   font-weight: 600;
 }
 
-.dl-time__readout {
-  min-width: 74px;
-  color: var(--dl-muted, #606060);
-  font-variant-numeric: tabular-nums;
-  text-align: right;
-}
+.dl-time__readout { text-align: right; }
 
 .dl-time__scrubber {
   padding: 11px 14px 3px;
@@ -115,7 +111,7 @@
 
 .dl-time__scrub-label {
   display: grid;
-  grid-template-columns: 68px minmax(0, 1fr);
+  grid-template-columns: 68px minmax(0, 1fr) auto;
   align-items: center;
   gap: 12px;
   color: var(--dl-muted, #606060);
@@ -123,11 +119,27 @@
   letter-spacing: 0.01em;
 }
 
+.dl-time__scrub-title {
+  min-width: 0;
+}
+
 .dl-time__scrub {
+  min-width: 0;
   width: 100%;
   margin: 0;
   accent-color: var(--dl-accent, #303030);
   cursor: ew-resize;
+}
+
+.dl-time__playhead-exact {
+  display: inline-flex;
+  cursor: text;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  color: var(--dl-muted, #606060);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .dl-time__axis {
@@ -587,7 +599,7 @@
   font-size: 0.8125rem;
 }
 
-.dl-time__number {
+.dl-time__number, .dl-time__readout {
   width: 70px;
   min-height: 32px;
   min-width: 0;
@@ -619,11 +631,6 @@
     flex-direction: column;
   }
 
-  .dl-time__readout {
-    align-self: flex-end;
-    margin-top: 0;
-  }
-
   .dl-time__axis,
   .dl-time__lane {
     grid-template-columns: minmax(7rem, 9rem) minmax(0, 1fr);
@@ -650,8 +657,12 @@
   }
 
   .dl-time__scrub-label {
-    grid-template-columns: 1fr;
-    gap: 4px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 8px;
+  }
+
+  .dl-time__scrub-title {
+    grid-column: 1 / -1;
   }
 
   .dl-time__axis,
@@ -692,7 +703,7 @@
   .dl-time__reorder { flex-basis: 44px; }
   .dl-time__track { min-height: 48px; }
   .dl-time__clip-text { line-height: 26px; }
-  .dl-time__number { min-height: 38px; font-size: 1rem; }
+  .dl-time__number, .dl-time__readout { min-height: 38px; font-size: 1rem; }
   .dl-time__scrub, .dl-time__button, .dl-time__speed-button { min-height: 42px; }
 }
 

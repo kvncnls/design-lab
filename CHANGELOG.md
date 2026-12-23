@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Type exact values beside every slider, including fade timing, sampling coordinates, print angles and the timeline playhead. Dragging and typing update the same preview.
+
 ## 2.0.0 · 2026-12-23
 
 - Start with the decision. Make precise edits directly, diagnose repeated misses and open only the guides needed for the task. [See examples](README.md#start-with-the-result-you-need).
