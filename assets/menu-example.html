@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menu motion · Design Lab</title>
+  <link rel="stylesheet" href="controls.css">
+  <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="menu-example.css">
+  <script defer src="controls.js"></script>
+  <script defer src="motion.js"></script>
+  <script defer src="menu-example.js"></script>
+</head>
+<body>
+<main>
+  <h1>Menu motion</h1>
+  <p>The menu opens from the bottom and closes from the top. Edit either direction to replay it.</p>
+  <section id="preview" aria-label="Palette preview" data-palette="dawn">
+    <svg aria-hidden="true" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="sky" x2="0" y2="1">
+          <stop stop-color="var(--sky)"/>
+          <stop offset=".68" stop-color="var(--light)"/>
+        </linearGradient>
+        <linearGradient id="lake" x2="0" y2="1">
+          <stop stop-color="var(--light)"/>
+          <stop offset="1" stop-color="var(--water)"/>
+        </linearGradient>
+      </defs>
+      <path fill="url(#sky)" d="M0 0H800V320H0Z"/>
+      <circle cx="287" cy="107" r="51" fill="var(--sun)"/>
+      <path fill="var(--far)" d="M0 113 75 77 102 90 158 68 222 109 247 115 275 138 340 118 423 155 555 95 602 113 652 74 800 36V218H0Z"/>
+      <path fill="var(--mid)" d="M0 55 103 112 146 116 222 151 314 173 413 156 451 158 524 133 599 130 733 83 800 105V216H0Z"/>
+      <path fill="var(--near)" d="M0 111 94 135 127 150 188 162 269 194 346 208 438 206 575 159 623 151 683 123 800 108V221H0Z"/>
+      <path fill="url(#lake)" d="M0 211H800V320H0Z"/>
+      <path fill="var(--sun)" opacity=".84" d="M238 213h98l-46 3 26 2-72 2 36-4Zm21 12 58-1-24 3 21 2h-50l21-2Zm-17 10h59l-13 3 42 2-64 1 13-4Zm24 12h44l-19 2 27 1-58 1 20-2Z"/>
+      <path fill="var(--ink)" d="M0 156Q55 164 119 201L217 219 72 224 247 246 39 278 0 282ZM800 122 718 152 693 176 657 183 567 223 744 227 641 257 800 277Z"/>
+      <path fill="var(--ink)" d="M0 265 85 253 206 277 259 299 545 314 800 235V320H0Z"/>
+    </svg>
+    <div class="picker">
+      <button type="button" id="toggle" aria-controls="choices" aria-expanded="true">
+        <span>Daybreak</span>
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16">
+          <path d="m4 10 4-4 4 4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/>
+        </svg>
+      </button>
+      <div id="choices" role="group" aria-label="Palette">
+        <button type="button" data-palette="dawn" aria-pressed="true">Daybreak</button>
+        <button type="button" data-palette="noon" aria-pressed="false">High noon</button>
+        <button type="button" data-palette="dusk" aria-pressed="false">Twilight</button>
+      </div>
+    </div>
+  </section>
+  <div id="settings"></div>
+  <p id="reduced" hidden>Reduced motion is on. Replay shows the final state immediately.</p>
+</main>
+</body>
+</html>

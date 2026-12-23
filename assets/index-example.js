@@ -4,6 +4,8 @@
   // These are the dates the examples joined the collection. Keep them fixed across edits.
   const added = '2026-12-15T18:20:44-05:00';
   const studies = [
+    { name: 'Menu motion', path: 'menu-example.html', type: 'tool', category: 'Motion', createdAt: '2026-12-23T12:52:17-08:00',
+      description: 'Tune start time, stagger, duration, easing and blur independently for opening and closing.' },
     { name: 'Orbit study', path: 'controls-example.html', type: 'tool', category: 'Visual design', createdAt: '2026-12-23T00:43:18-08:00',
       description: 'Adjust a rosette and drag the floating settings panel clear of the artwork.' },
     { name: 'Festival poster', path: 'poster-example.html', type: 'tool', category: 'Visual design', createdAt: '2026-12-20T09:45:51-08:00',
@@ -11,11 +13,11 @@
     { name: 'Session picker', path: 'schedule-example.html', type: 'prototype', category: 'Scheduling', createdAt: '2026-12-20T09:45:51-08:00',
       description: 'Find a festival session by schedule or interest, then refine a layout.' },
     { name: 'Save confirmation', path: 'timing-example.html', type: 'tool', category: 'Motion', createdAt: added,
-      description: 'Adjust the fade duration and replay a saved message.' },
+      description: 'Set the start time, duration and easing of a confirmation fade.' },
     { name: 'Reference measurement', path: 'measure-example.html', type: 'tool', category: 'Visual design', createdAt: added,
       description: 'Sample a color and inspect the styles of a rendered element.' },
     { name: 'Print motion', path: 'freeform-example.html', type: 'tool', category: 'Motion', createdAt: added,
-      description: 'Branch a poster, adjust its angle and replay both versions.' },
+      description: 'Give each print its own start time, duration and easing, then replay them together.' },
     { name: 'Notice tones', path: 'components-example.html', type: 'prototype', category: 'Feedback', createdAt: added,
       description: 'Compare four notices and open their details with the keyboard.' },
     { name: 'Room booking', path: 'journey-example.html', type: 'prototype', category: 'Scheduling', createdAt: added,

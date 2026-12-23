@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Every animation exposes duration, easing and start time or a linked offset. Compare independent start times in [Print motion](assets/freeform-example.html) or delay a [confirmation fade](assets/timing-example.html).
+- Tune **Enter** and **Exit** independently. Adjust stagger separately from the initial delay, change blur and replay or reset each direction in the [palette menu](assets/menu-example.html).
+- Adjust ring stagger in the [Ripple study](assets/example.html). The gap scales with clip duration. Existing snapshots keep their original spacing.
 - Minimize floating Design Lab controls to a draggable title bar or hide and show them with **Shift+H** on `/lab` pages. Builders can [remap or disable the shortcut](references/tooling.md#move-floating-controls).
 - Extend the grayscale interface to the lab index, feedback pins, selection highlights and journey controls. Previews and swatches retain their colors.
 - Move floating controls by dragging the title, tapping to switch sides or using the keyboard. Try the [Orbit study](assets/controls-example.html). Inline and docked controls keep their layout.

@@ -1,19 +1,39 @@
 # Tune a component
 
-Start with the real component at its intended size. For a [specific reference](match.md), align the views before exposing controls. Reuse the project’s inspector where possible. For one duration, use a labeled range input, a live value in milliseconds and replay. Add a property reset or [Undo and Redo toolbar](history.md#undo-and-redo) when recovery would help. Keep each slider drag to one edit. Reuse any existing replay button.
+Start with the real component at its intended size. For a [specific reference](match.md), align the views before exposing controls. Reuse the project’s inspector where possible. Keep each slider drag to one edit. Reuse existing replay and [history](history.md#undo-and-redo) controls.
 
 Start by checking that a change visibly affects the real preview and that you can reverse it. Use [precision steps, modified indicators and individual reset](editing.md#adjust-one-value) where they help. Stop here when this answers the question.
 
 Keep the controls visually separate from the work. Use a [neutral palette](tooling.md#style-the-tuning-tools) for the inspector, sliders, timeline, curve editor and presets. Preserve the preview’s colors when switching themes or comparing variants.
 
+## Motion controls for every animation
+
+Always show **Duration**, **Easing** and **Start time**. For repeated items, also show **Stagger**. Keep the controls editable even when the current timing starts immediately or all items move together. This applies to one-way effects, both directions of a transition and each variant.
+
+- **Duration** sets how long the motion lasts. Label whether it applies to one item or the whole clip.
+- **Easing** starts with the actual curve. Provide a selector with named choices. Keep custom curve editing secondary. For springs, show the project’s spring parameters.
+- **Start time** is the wait from the trigger to the first item. On a linked timeline, use a signed **Offset** from a named event. Let a designer move the start independently of the duration.
+- **Stagger** is the gap between successive starts. Show the item order. For a menu with 100 ms start time and 30 ms stagger, the first three items begin at 100, 130 and 160 ms. Setting stagger to zero starts them together at 100 ms.
+
+Give timing sliders live values in milliseconds and support precise input. Wire every setting to the real preview. A replay button or speed selector cannot substitute for any timing control.
+
+## Tune Enter and Exit
+
+Keep **Enter** and **Exit** visible together, or use a persistent **Opening / Closing** switch in a compact inspector. The designer should be able to tune closing while the menu is closed. A one-way reveal gets the same timing controls for its entrance.
+
+- Start each direction from its own project settings. Keep a separate pair per variant. Even when exit currently reverses enter, allow independent edits. Switching layout, opening the menu or hiding the inspector must preserve the draft.
+- Add **Blur** (px), travel, scale or ordering where the effect supports them. Keep these independent of timing.
+- Update the draft while dragging. On release or keyboard commit, replay just that direction from a known start. **Replay Exit** starts open even if the menu is closed. Keep focus in the controls. **Reset** restores only that direction for this variant.
+- Try the actual trigger too. Reverse a transition mid-flight, keep closing items visible until the exit finishes and remove them from keyboard navigation as closing starts. Respect reduced motion while leaving both sets of settings available.
+
+Try the [palette menu](../assets/menu-example.html) or [connect the paired controls](tooling.md#connect-enter-and-exit) to a real component.
+
 ## Choose a control surface
 
-For several timed effects, use the [shared timeline](timeline.md#select-and-order-effects) when their timing relationship is part of the question. Keep placement, offset and duration fields with their clips and let designers arrange rows independently of timing. Show the selected effect’s visual and behavior controls in the inspector. Add easing controls when the curve is open. For independent inputs, use only the [controls](tooling.md) the preview needs.
+For several timed effects, use the [shared timeline](timeline.md#select-and-order-effects) when their timing relationship is part of the question. Keep placement, offset and duration fields with their clips and let designers arrange rows independently of timing. Show the selected effect’s easing and visual controls in the inspector. Keep both directions accessible when a sequence opens and closes.
 
 - **Inline controls** work well for a few values. Pair a slider with a number input for precision. Use a select or radio group for named choices and a checkbox for an independent switch.
 - **A floating panel** can keep the preview at full size. Let the designer [drag, minimize or hide it](tooling.md#move-floating-controls). Give it a visible trigger, keyboard movement, focus return and a configurable hide and show shortcut. On narrow screens, keep the grip visible above scrolling fields or use inline controls when the panel would cover the work.
-
-For every timed or triggered effect, start with the project’s current motion. Offer [named presets and a custom curve](timeline.md#edit-easing-in-the-inspector) only when the curve or spring is still being decided. For one duration, keep the motion control to the value and replay until easing becomes the question.
 
 Use a two-axis pad or path editor only when position or trajectory is easier to judge spatially. Label axes and selected points. Provide keyboard nudging and numeric fields for precision.
 
@@ -26,7 +46,7 @@ Keep fixed constraints in code. Group the values still being decided by what the
 | Type and spacing | Type scale, line height, line length, gaps | Same text, long headings, real wrapping and narrow widths |
 | Color and states | Palette, contrast, theme, held hover or focus | Real background and text at rest, focused, selected and disabled |
 | Layout or data display | Container width, density, data fixture | Sparse, full and overflowing content with the same records |
-| Motion | One duration with direct edit and replay, or a shared timeline when effects must be coordinated | Scrub and replay the same transition from the same state when timing is part of the question |
+| Motion | Duration, easing and start time for each direction, plus stagger for groups | Replay each direction from its starting state and try a rapid reversal |
 
 Allow the designer to hold transient states, then release them to try real input. If setup is the obstacle, [recreate the state](states.md). Separate preview conditions such as viewport width, test data, selected example and playback speed from settings intended for the product.
 

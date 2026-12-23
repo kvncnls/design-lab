@@ -4,7 +4,7 @@ Aim for the shortest time to a usable experiment. Start with a meaningful action
 
 ## Adjust one value
 
-The [Save confirmation example](../assets/timing-example.html) needs one slider and replay. Its easing editor stays closed. Add a reset or [draft history](history.md#undo-and-redo) when recovery is part of the question. Three small conveniences fit beside the value.
+The [Save confirmation example](../assets/timing-example.html) isolates a one-way fade. Even here, show duration, easing and start time. Include stagger for groups. For two-way motion, show [Enter and Exit](tune.md#tune-enter-and-exit) together. Add a reset or [draft history](history.md#undo-and-redo) when recovery is part of the question. Three small conveniences fit beside the value.
 
 - **Precision.** Use a practical arrow-key step. Shift moves ten ordinary steps. Alt/Option moves by the smallest legal step. For a 10 ms nudge and a 1 ms minimum step, those are 100 ms and 1 ms. Respect limits and precision. Preserve text navigation and offer exact numeric input when useful.
 - **Modified indicator.** Compare against an independent original captured at the start. Show a word or reset symbol and expose the change to assistive technology. Avoid layout shifts. Keep the original stable across selection, preset recall, undo and redo. A separate saved version can change without moving this baseline.

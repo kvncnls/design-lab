@@ -9,15 +9,16 @@ For a full example, open [Ripple study](../assets/example.html) locally and see 
 | Decision | Files to copy into the development preview | Use |
 | --- | --- | --- |
 | Tune several values | [controls.js](../assets/controls.js) and [controls.css](../assets/controls.css) | Labeled inputs, exact numbers, optional groups and a floating panel you can drag, minimize or hide |
-| Edit an easing or spring when the curve is open | [curve.js](../assets/curve.js) and [curve.css](../assets/curve.css) | Current motion, named presets, custom curves and playback marker |
-| Coordinate effects | [timeline.js](../assets/timeline.js) and [timeline.css](../assets/timeline.css) | One labeled clip per coordinated effect, signed offsets, durations, event markers and a shared playhead |
+| Tune opening and closing | [motion.js](../assets/motion.js) and [motion.css](../assets/motion.css) with controls.js and controls.css | [Enter and Exit](#connect-enter-and-exit) with independent sliders, easing, replay and reset |
+| Edit an easing or spring | [curve.js](../assets/curve.js) and [curve.css](../assets/curve.css) | Current motion, named presets, custom curves and playback marker |
+| Coordinate effects | [curve.js](../assets/curve.js) and [curve.css](../assets/curve.css) with [timeline.js](../assets/timeline.js) and [timeline.css](../assets/timeline.css) | Start or signed offset, duration and easing for each effect, event markers and a shared playhead |
 | Compare with the original | [hold-to-compare.js](../assets/hold-to-compare.js) | A temporary preview while a pointer or key is held |
 | Recover a complex draft | [draft-recovery.js](../assets/draft-recovery.js) | An optional restore or discard choice on return |
 | Transfer selected settings | [property-transfer.js](../assets/property-transfer.js) | A validated, in-memory copy between compatible targets |
 | Keep and revisit alternatives | [variations.js](../assets/variations.js) and [variations.css](../assets/variations.css) | Locks, selected changes, named snapshots and optional thumbnails |
 | Branch from a favorite | [rounds.js](../assets/rounds.js) | [Rounds](rounds.md) with protected source choices, independent drafts and validated import |
 
-Load each chosen script and its stylesheet, if provided, before mounting. For timing alone, the timeline works without the curve module. Load the curve module when editing easing or rendering saved curve overrides. If it is already loaded and curves are settled, pass `easingHost: false` to keep the editor hidden while preserving playback. For a single offline HTML file, inline their contents in `<style>` and `<script>`. In an app, use the existing development-only path and mount after the host exists. Avoid imports from the installation path. Call each instance’s `destroy()` when its view unmounts.
+Load each chosen script and its stylesheet, if provided, before mounting. Load the curve module before the timeline so every clip has editable easing. Keep the [standard motion controls](tune.md#motion-controls-for-every-animation) visible in all motion studies. For a single offline HTML file, inline the files in `<style>` and `<script>`. In an app, use the existing development-only path and mount after the host exists. Avoid imports from the installation path. Call each instance’s `destroy()` when its view unmounts.
 
 ## Inspect, arrange or review
 
@@ -29,7 +30,7 @@ Load each chosen script and its stylesheet, if provided, before mounting. For ti
 | Where can a user go next? | [Journey data](journeys.md) works as an outline. For the interactive map, load the canvas plus [journey.js](../assets/journey.js) and [journey.css](../assets/journey.css). |
 | Where did a reviewer see an issue? | [Feedback and evidence](evidence.md) with [feedback.js](../assets/feedback.js) and [feedback.css](../assets/feedback.css) |
 
-Load only the relevant scripts. For example, measuring a color needs no canvas. Use the surrounding project’s controls when they already answer the question. The [one-slider example](../assets/timing-example.html) uses just the curve and draft history helpers.
+Load only the relevant scripts. For example, measuring a color needs no canvas. Use the surrounding project’s controls when they already answer the question. The [one-way fade](../assets/timing-example.html) pairs native start time and duration sliders with the curve and draft history helpers.
 
 ## Connect a draft
 
@@ -40,9 +41,11 @@ Load only the relevant scripts. For example, measuring a color needs no canvas. 
 <script>
   const fields = [
     {key: 'duration', label: 'Duration', type: 'range',
-     min: 100, max: 600, step: 10, unit: 'ms', value: 220},
-    {key: 'direction', label: 'Direction', type: 'select',
-     options: ['Up', 'Down'], value: 'Up'}
+     min: 0, max: 600, step: 1, nudge: 10, unit: 'ms', value: 220},
+    {key: 'start', label: 'Start time', type: 'range',
+     min: 0, max: 2000, step: 1, nudge: 10, unit: 'ms', value: 0},
+    {key: 'easing', label: 'Easing', type: 'select',
+     options: ['ease-out', 'ease-in', 'ease-in-out', 'linear'], value: 'ease-out'}
   ];
   const panel = DesignLab.controls(document.querySelector('#inspector'), {
     fields,
@@ -60,6 +63,30 @@ Provide the project’s `draft` and `render`. Each field has a unique key, label
 Pass a stable `baseline` object to enable [individual reset and modified indicators](editing.md#adjust-one-value). Set `step` to the smallest legal interval and optionally set `nudge` to a positive multiple for ordinary arrow keys. The [Ripple study](../assets/example.js) uses a 5% nudge and a 1% step for brightness. The timeline accepts a baseline clip array, matched by ID.
 
 Keep one plain draft. When recalling a preset, update the draft, call `panel.set(draft)`, `editor.set(draft.curve)` or `timeline.setClips(draft.clips)` for the mounted tools, then refresh the preview. These setters do not emit edits. Apply the same validation to restored data as to any [import](history.md#share-an-experiment).
+
+## Connect Enter and Exit
+
+Load controls.js before motion.js and include both stylesheets. Mount in an inline inspector or in the existing [floating panel](#move-floating-controls). Start with the component’s own values. The [menu example](../assets/menu-example.js) uses the same renderer for manual toggles and replay.
+
+```js
+const draft = structuredClone(saved);
+const motion = DesignLab.motionControls(panel.body, {
+  values: draft,
+  baseline: saved,
+  onChange(direction, settings) {
+    draft[direction] = settings;
+  },
+  onReplay(direction) {
+    replayMenu(direction, draft[direction]);
+  }
+});
+```
+
+Provide `saved.enter` and `saved.exit` separately. The menu uses `{duration: 270, start: 0, stagger: 50, blur: 4, easing: 'ease-out'}` on entry and `{duration: 180, start: 0, stagger: 33, blur: 4, easing: 'ease-in'}` on exit.
+
+Duration, start time and easing are always available. Older settings without `start` open at 0 ms. Include `stagger` for groups, even if it starts at zero. Delay each item by `start + rank * stagger` ms, counting from rank zero in playback order. For a single item, use `start` alone. Include `blur` in px where supported. The helper includes each direction’s original CSS easing alongside standard choices. Use the [curve editor](#connect-easing-to-the-preview) for custom curves or springs.
+
+Read the latest draft on real open and close. Implement `replayMenu` to start **Enter** closed and **Exit** open, without running the opposite transition first. The controls call `onChange` during input and `onReplay` on commit, replay or reset. Keep each layout’s pair in its own draft. Call `motion.destroy()` before mounting a different pair or destroying the parent panel.
 
 ## Move floating controls
 
@@ -110,7 +137,7 @@ Restore values and redraw in `apply(snapshot)` without recording a new edit. Use
 
 ### Connect the effect inspector
 
-Keep a stable ID for each clip. The timeline highlights a label and its clip together and calls `onSelect(id)` on mount and activation. Use that ID to display the effect’s visual and behavior controls, adding easing only when the curve is open. Handle an empty timeline with no selection (`null`). The [ripple example](../assets/example.js) reads the current draft when switching effects. It keeps selection separate from `onChange` and saved presets.
+Keep a stable ID for each clip. The timeline highlights a label and its clip together and calls `onSelect(id)` on mount and activation. Use that ID to display the effect’s easing, visual and behavior controls. Handle an empty timeline with no selection (`null`). The [ripple example](../assets/example.js) reads the current draft when switching effects. It keeps selection separate from `onChange` and saved presets.
 
 Pass the ID of a focusable inspector region as `inspectorId` to show **Inspect** on the active row. Use `tabindex="-1"` on the region if needed. Offer a way back to the active row. **Enter** or **Space** selects a focused label or clip. Arrow keys still edit timing.
 
@@ -118,7 +145,7 @@ Use unique clip IDs and whole milliseconds. A linked clip can precede its anchor
 
 ### Connect easing to the preview
 
-When the curve is an open question, load the curve module and pass an element as `easingHost` in the selected effect’s inspector. The timeline otherwise uses the region named by `inspectorId` or an inline editor. Pass `nativeCurve(id)` when an exact starting curve is known. A standalone effect can use `DesignLab.easing(host, {value, nativeCurve, onChange})` with a concrete starting curve. Its `set(value)`, `mark(progress)` and `destroy()` methods work like the curve editor’s.
+For a timeline, load the curve module and pass an element as `easingHost` in the selected effect’s inspector. The timeline otherwise uses the region named by `inspectorId` or an inline editor. Pass `nativeCurve(id)` when an exact starting curve is known. A standalone effect can use `DesignLab.easing(host, {value, nativeCurve, onChange})` with a concrete starting curve. Its `set(value)`, `mark(progress)` and `destroy()` methods work like the curve editor’s.
 
 Keep raw time in `frame.progress`. With **Current motion** or an older clip, run the original renderer. A preset or custom override supplies `frame.eased` and `frame.curve`. For one property use `frame.eased ?? original(frame.progress)`. For staggered children, sample `frame.curve` at each child’s local progress. Applying it to an already eased value changes the motion twice.
 

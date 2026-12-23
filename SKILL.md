@@ -1,6 +1,6 @@
 ---
 name: design-lab
-description: Explore UI prototypes, marketing pages, graphic design, illustration and visual identity, try different executions of a favorite, or fine-tune reproducible variations. Use for art direction, visual research, reference matching, asset conversion, UI states, motion timing and easing, component or journey comparisons, and implementation benchmarks. Use for “Show the full journey on a canvas”, mapping flows and recovery paths, arranging live drafts, or switching between Canvas and Preview. Organize development-only experiments in a searchable /lab or use standalone HTML.
+description: Explore UI prototypes, marketing pages, graphic design, illustration and visual identity, try different executions of a favorite, or fine-tune reproducible variations. Use for art direction, visual research, reference matching, asset conversion, UI states, tuning enter and exit animations, motion timing and easing, component or journey comparisons, and implementation benchmarks. Use for “Show the full journey on a canvas”, mapping flows and recovery paths, arranging live drafts, or switching between Canvas and Preview. Organize development-only experiments in a searchable /lab or use standalone HTML.
 metadata:
   version: "1.9.0"
 ---
@@ -55,11 +55,17 @@ When someone likes a direction, [branch from it](references/rounds.md). Preserve
 
 If the designer likes B but can't say why, isolate a difference. Try B’s type on A’s image. Compare at the same size and show how the emphasis changes.
 
+## Configure motion
+
+**Always provide Duration, Easing and Start time or Stagger for every animation.** This applies to every direction, variant and timeline effect, including a [single fade](assets/timing-example.html). Show these controls by default even when the designer mentions only one value. Use a start time relative to the trigger or a signed offset from a named event. For grouped items, also show stagger between starts. Zero is a valid starting value.
+
+For two-way motion, always show [Enter and Exit](references/tune.md#tune-enter-and-exit). A menu has **Opening** and **Closing**. Give each its own sliders with live values in ms, easing selector, replay and reset. Include blur in px and other effects the preview supports. Start from the actual animation. Keep the directions independently editable in either state. Offer [custom curves](references/timeline.md#edit-easing-in-the-inspector) for finer adjustments and a [scrubbable timeline](references/timeline.md) when coordinating effects.
+
 ## Choose the smallest useful experiment
 
-“Set the fade to 180 ms” can be one edit. “Find the right fade” may need one slider and replay. “Tune it after a failed upload” may need a repeatable failure first.
+“Set the fade to 180 ms” can be one edit. “Tune the menu animation” calls for [both directions](assets/menu-example.html). “Tune it after a failed upload” may need a repeatable failure first.
 
-Several effects with settled timing may only need replay. Use a [scrubbable timeline](references/timeline.md) when coordinating them. Expose [Easing](references/timeline.md#edit-easing-in-the-inspector) only when the curve is open. Keep edits reversible with undo or reset. Add [history](references/history.md) or other [editing tools](references/editing.md) when a change is hard to recreate or compare.
+Keep edits reversible with undo or reset. Add [history](references/history.md) or other [editing tools](references/editing.md) when a change is hard to recreate or compare.
 
 Start with the guide that answers the question. Combine guides only when useful. No canvas, fixed number of variants, theme pair or review phase is required.
 
@@ -71,7 +77,7 @@ If a new experiment needs a project page, use `/lab/<slug>` and list it once in 
 | UI or graphic concepts, executions or rounds | [Explore](references/explore.md) and [rounds](references/rounds.md) |
 | Visual direction, rules or a target match | [Research](references/research.md), [extract](references/extract.md) or [match](references/match.md) |
 | Repeatable artwork or asset conversion | [Generate](references/generate.md) or [convert](references/convert.md) |
-| One value, coordinated motion or a hard state | [Tune](references/tune.md), [timeline](references/timeline.md) or [recreate](references/states.md) |
+| Enter and exit animations, coordinated motion or a hard state | [Tune](references/tune.md), [timeline](references/timeline.md) or [recreate](references/states.md) |
 | Compare, mix or arrange live work | [Compare](references/compare.md), [mix](references/mix.md) or [canvas](references/canvas.md) |
 | Components, journeys or feedback | [Components](references/components.md), [journeys](references/journeys.md) or [evidence](references/evidence.md) |
 | History, decisions, export or application | [History](references/history.md), [decisions](references/decisions.md) or [save and apply](references/save-and-apply.md) |

@@ -22,7 +22,9 @@
     ripple: [
       colors('rippleColor', 'Ripple palette'),
       {key: 'width', label: 'Ripple radius', type: 'range', min: 140, max: 335, step: 5, nudge: 10, unit: 'px', value: 300},
-      {key: 'count', label: 'Rings', type: 'range', min: 1, max: 6, step: 1, value: 4}
+      {key: 'count', label: 'Rings', type: 'range', min: 1, max: 6, step: 1, value: 4},
+      // Even the sixth ring must start before the end of a trimmed clip.
+      {key: 'ringStagger', label: 'Ring stagger', type: 'range', min: 0, max: 19.5, step: .5, unit: '%', value: 7.5}
     ]
   };
   const fields = Object.values(properties).flat();
@@ -38,6 +40,8 @@
   };
 
   let draft = structuredClone(defaults);
+  // Earlier drafts and presets spaced rings by a fixed 7.5% of the clip.
+  const withStagger = snapshot => ({ringStagger: defaults.ringStagger, ...snapshot});
 
   // The stage and preset previews use the same renderer with independent inputs.
   let sceneId = 0;
@@ -94,7 +98,8 @@
       ball.setAttribute('cy', -radius - gap);
       rings.forEach((ring, index) => {
         // Stagger first. Replace the native expansion once per ring.
-        const t = (ripple.progress - .075 * index) / (1 - .075 * index);
+        const delay = design.ringStagger * index / 100;
+        const t = Math.max(0, (ripple.progress - delay) / (1 - delay));
         const expansion = ripple.curve ? DesignLab.sampleCurve(ripple.curve, t) : 1 - (1 - t) ** 3;
         const size = width * (1 - index * .093) * expansion;
         ring.setAttribute('opacity', index >= count || t <= 0 || t >= 1 ? 0 : .86 * (1 - t));
@@ -113,9 +118,10 @@
     else paint(draft, frame);
   }
   function restore(snapshot) {
-    draft = snapshot;
+    draft = withStagger(snapshot);
     panel.set(draft);
     timeline.setClips(draft.clips, {preservePlayback: true});
+    showStagger();
   }
   const edits = DesignLab.draftHistory(document, {
     undo: $('#undo'), redo: $('#redo'), read: () => draft, apply: restore,
@@ -123,6 +129,7 @@
   });
   function change(values) {
     edits.edit(() => { draft = {...draft, ...values}; });
+    showStagger();
   }
   function style(values) {
     timeline.pause();
@@ -144,6 +151,14 @@
     if (id === 'ripple') return {type: 'bezier', x1: .333333, y1: 1, x2: .666667, y2: 1};
   }
   let selected, panel, source;
+  const staggerHint = $('#stagger-hint');
+  function showStagger() {
+    staggerHint.hidden = selected !== 'ripple';
+    if (staggerHint.hidden) return;
+    const gap = clipFor(draft, 'ripple').duration * draft.ringStagger / 100;
+    staggerHint.textContent = draft.count === 1 ? 'Add another ring to see stagger.' :
+      Number(gap.toFixed(3)) + ' ms between ring starts. All rings finish together.';
+  }
   const options = $('#paste-options');
   function chosen() {
     return [...options.querySelectorAll(':checked')].map(input => input.value);
@@ -160,6 +175,7 @@
     if (selected === id) return;
     selected = id;
     updateTransfer();
+    showStagger();
     const title = clipFor(draft, id).label + ' settings';
     $('#effect-title').textContent = title;
     panel?.destroy();
@@ -188,7 +204,8 @@
   });
 
   // Named snapshots, recovery and property transfer share the same validation.
-  function validPreset(value) {
+  function validPreset(snapshot) {
+    const value = withStagger(snapshot);
     if (Object.keys(value).length !== Object.keys(defaults).length ||
         !DesignLab.validEasing({mode: 'custom', custom: value.curve}) ||
         !Array.isArray(value.clips) || value.clips.length !== defaults.clips.length) return false;
@@ -269,7 +286,7 @@
       timeline.pause();
       applyDraft(snapshot);
     },
-    thumbnail(host, snapshot) { scene(host)(snapshot, timeline.sample(snapshot.clips, 1000)); }
+    thumbnail(host, snapshot) { scene(host)(withStagger(snapshot), timeline.sample(snapshot.clips, 1000)); }
   });
 
   $('#reset').addEventListener('click', () => {
@@ -294,7 +311,7 @@
     const prompt = [
       'Preview this design in the Ripple study. Keep the project defaults unchanged.',
       'Use a 760 × 420 scene. Sizes are in pixels. Clip times are in milliseconds.',
-      'Glow and ripple offsets are relative to landing at the end of the drop. Use each clip’s easing when set. Current motion uses the original drop curve, glow envelope and staggered cubic-out rings.',
+      'Glow and ripple offsets are relative to landing at the end of the drop. Ring stagger is a percentage of the ripple duration between starts. All rings finish together. Use each clip’s easing when set. Current motion uses the original drop curve, glow envelope and cubic-out rings.',
       JSON.stringify(draft, null, 2),
       'Replay at normal speed and check the landing and the reduced-motion end state.'
     ].join('\n');

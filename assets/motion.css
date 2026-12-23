@@ -1,0 +1,18 @@
+.dl-motion {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1.5rem;
+  min-width: 0;
+}
+.dl-motion .dl-controls-panel { gap: .5rem; }
+.dl-motion-bar { display: flex; gap: .5rem; align-items: center; margin-bottom: .25rem; }
+.dl-motion-bar strong { margin-inline-end: auto; font-size: 1rem; }
+.dl-motion-bar button:disabled { opacity: .45; cursor: default; }
+.dl-motion-bar button:enabled:hover { background: var(--dl-soft, #f5f5f5); }
+.dl-motion .dl-controls-numeric { align-items: center; gap: .65rem; }
+.dl-motion .dl-controls-numeric .dl-controls-label {
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  align-items: center;
+}
+.dl-motion .dl-controls-exact { align-self: center; }
+.dl-motion .dl-controls-label select { width: calc(100% - 4.875rem); }
