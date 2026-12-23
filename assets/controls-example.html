@@ -21,7 +21,7 @@
   <main>
     <header><h1>Orbit study</h1><div id="settings"></div></header>
     <svg viewBox="-250 -250 500 500" fill="none" role="img" aria-label="A rosette of overlapping elliptical orbits"></svg>
-    <p>Drag the Settings title to uncover the artwork. Click it to switch sides, or focus it and use the arrow keys. Home resets its position.</p>
+    <p>Drag Settings or tap its title to switch sides. Use the minus button to minimize it. Select Settings<span id="shortcut"> or press <kbd></kbd></span> to hide or show the panel.</p>
   </main>
   <script src="controls.js"></script>
   <script>
@@ -39,8 +39,11 @@
         return ring;
       }));
     }
+    const shortcut = 'Shift+H';
+    document.querySelector('#shortcut').hidden = !shortcut;
+    document.querySelector('#shortcut kbd').textContent = shortcut;
     DesignLab.controls(host, {
-      title: 'Settings', placement: 'floating', baseline, onChange: draw,
+      title: 'Settings', placement: 'floating', shortcut, baseline, onChange: draw,
       fields: [
         {key: 'count', label: 'Orbits', type: 'range', min: 4, max: 96, value: baseline.count},
         {key: 'width', label: 'Radius', type: 'range', min: 12, max: 110, value: baseline.width},

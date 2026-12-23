@@ -5,11 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Room booking journey</title>
 <link rel="stylesheet" href="canvas.css">
+<link rel="stylesheet" href="controls.css">
 <link rel="stylesheet" href="journey.css">
 <style>
   * { box-sizing:border-box }
   body { margin:0; padding:clamp(14px,3vw,48px); background:#fafaf7; color:#202628; font:15px/1.5 system-ui,sans-serif }
   main { max-width:1280px; margin:auto }
+  header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px }
   h1 { font-weight:665; font-size:clamp(28px,4vw,40px); letter-spacing:-.045em; margin:0; line-height:1.15 }
   main > p { max-width:76ch; color:#535b61; margin:12px 0 24px }
   #map { height:clamp(632px,72svh,860px) }
@@ -31,10 +33,10 @@
 </head>
 <body>
 <main>
-  <h1>Room booking journey</h1>
-  <p>Change the time and follow the booking. Choose 11:00 to try a conflict, then return to the same draft. No room is actually reserved.</p>
+  <header><h1>Room booking journey</h1><div id="settings"></div></header>
+  <p>Open Design Lab to switch between Canvas and Preview. Try 11:00 to see how a booking conflict works. No room is actually reserved.</p>
   <div id="map"></div>
-  <p class="legend">Open a step to inspect it. Blue action labels jump to a mapped destination. Counts describe the evidence for each action. Following a link does not verify the transition.</p>
+  <p class="legend">Use the form to try a booking. Action links below each screen jump to a step without testing the transition.</p>
 </main>
 <!-- This data can also drive an outline, a test plan or a different viewer. -->
 <script type="application/json" id="booking">
@@ -59,6 +61,7 @@
 }
 </script>
 <script src="canvas.js"></script>
+<script src="controls.js"></script>
 <script src="journey.js"></script>
 <script>
   const draft = { time:'10:00', title:'Studio review' };
@@ -71,7 +74,7 @@
     }
   }
   const viewer = DesignLab.journey(document.getElementById('map'),{
-    id:'room-booking', flow, height:218,
+    id:'room-booking', flow, height:218, expanded:true,
     render(step,follow) {
       const el = document.createElement('section');
       el.className = 'room';
@@ -106,8 +109,15 @@
       return el;
     }
   });
+  const panel = DesignLab.controls(document.getElementById('settings'), {
+    title:'Design Lab', placement:'floating', canvas:viewer.board, shortcut:'Shift+H'
+  });
   refresh();
-  window.addEventListener('pagehide',e => { if (!e.persisted) viewer.destroy(); });
+  window.addEventListener('pagehide',e => {
+    if (e.persisted) return;
+    panel.destroy();
+    viewer.destroy();
+  });
 </script>
 </body>
 </html>

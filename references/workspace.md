@@ -4,7 +4,9 @@ Read local instructions and any guide such as `docs/LAB.md`. Look for an existin
 
 Use an existing test, component preview or [state fixture](states.md) when it already exposes the decision. A one-off [conversion](convert.md) can end with a verified file. Create a new page only when the request or interaction needs one.
 
-Use a [canvas](canvas.md) only when moving between related views aids the decision. An inline control, a single preview or an outline may be enough.
+Use a [canvas](canvas.md) when requested or when moving between related views helps the designer decide. An inline control, a single preview or an outline may be enough for a smaller question.
+
+For a canvas study, put the [Canvas and Preview switch](canvas.md#switch-between-canvas-and-preview) in the floating Design Lab controls. Keep both views on one development-only study page with one index entry. Switching views reuses the mounted screens and changes neither the URL nor the draft. Apply the same [development gate](#development-only) to both views and their assets.
 
 ## New project pages
 

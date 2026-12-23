@@ -11,7 +11,7 @@ Keep the controls visually separate from the work. Use a [neutral palette](tooli
 For several timed effects, use the [shared timeline](timeline.md#select-and-order-effects) when their timing relationship is part of the question. Keep placement, offset and duration fields with their clips and let designers arrange rows independently of timing. Show the selected effect’s visual and behavior controls in the inspector. Add easing controls when the curve is open. For independent inputs, use only the [controls](tooling.md) the preview needs.
 
 - **Inline controls** work well for a few values. Pair a slider with a number input for precision. Use a select or radio group for named choices and a checkbox for an independent switch.
-- **A floating panel** can keep the preview at full size. Make its [title bar draggable](tooling.md#move-floating-controls) so the designer can uncover the work. Give it a visible trigger, keyboard movement, dismissal and focus return. On narrow screens, keep the grip visible above scrolling fields or use inline controls when the panel would cover the work.
+- **A floating panel** can keep the preview at full size. Let the designer [drag, minimize or hide it](tooling.md#move-floating-controls). Give it a visible trigger, keyboard movement, focus return and a configurable hide and show shortcut. On narrow screens, keep the grip visible above scrolling fields or use inline controls when the panel would cover the work.
 
 For every timed or triggered effect, start with the project’s current motion. Offer [named presets and a custom curve](timeline.md#edit-easing-in-the-inspector) only when the curve or spring is still being decided. For one duration, keep the motion control to the value and replay until easing becomes the question.
 

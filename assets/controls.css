@@ -40,6 +40,11 @@
   margin: -5px;
   padding: 5px;
 }
+.dl-controls-body[hidden] { display: none; }
+.dl-controls-panel[popover]:has(> .dl-controls-body[hidden]) {
+  grid-template-rows: auto;
+  padding-block: .5rem;
+}
 .dl-controls .dl-controls-bar .dl-controls-handle {
   display: flex;
   flex: 1;
@@ -56,7 +61,41 @@
   user-select: none;
   -webkit-user-select: none;
 }
-.dl-controls-bar .dl-controls-button { flex: none; }
+.dl-controls-handle span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dl-controls .dl-controls-button {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+}
+.dl-controls button { -webkit-tap-highlight-color: #80808030; }
+.dl-controls-button kbd {
+  color: var(--dl-muted, #606060);
+  font: inherit;
+  font-size: .75rem;
+  max-width: 16ch;
+  overflow-wrap: anywhere;
+}
+.dl-controls .dl-controls-minimize {
+  min-width: 34px;
+  padding: 0;
+}
+.dl-controls-minimize::before {
+  content: "";
+  width: 12px;
+  border-bottom: 1.5px solid;
+}
+.dl-controls-minimize[aria-expanded=false]::before {
+  height: 10px;
+  border: 1.5px solid;
+  border-radius: 2px;
+}
+.dl-controls .dl-controls-button:hover { background: var(--dl-soft, #f5f5f5); }
 .dl-controls-handle::before {
   content: "";
   flex: none;
@@ -110,11 +149,55 @@
 .dl-controls-exact input { width: 5.4ch; border: none; background: transparent; padding: 0; text-align: end; appearance: textfield; }
 .dl-controls-exact input::-webkit-inner-spin-button { appearance: none; }
 .dl-controls-exact span { color: var(--dl-muted, #606060); font-size: .8rem; }
+.dl-controls-view {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--dl-soft, #efefef);
+}
+.dl-controls .dl-controls-view button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: var(--dl-muted, #606060);
+  font-weight: 550;
+}
+.dl-controls-view button::before { content: ""; flex: none; }
+.dl-controls-view button:first-child::before {
+  width: 5px;
+  height: 5px;
+  margin: 0 7px 7px 0;
+  border-radius: 1px;
+  background: currentColor;
+  box-shadow: 7px 0, 0 7px, 7px 7px;
+}
+.dl-controls-view button:last-child::before {
+  border-block: 6px solid transparent;
+  border-left: 10px solid currentColor;
+}
+.dl-controls .dl-controls-view button:hover { color: var(--text); }
+.dl-controls .dl-controls-view button[aria-pressed=true] {
+  color: var(--dl-surface, #fff);
+  background: var(--text);
+  border-color: var(--text);
+}
 .dl-controls :focus-visible { outline: 2px solid var(--dl-accent, #303030); outline-offset: 3px; }
 @media (pointer: coarse) {
   .dl-controls :is(input, select) { font-size: 1rem; }
-  .dl-controls :is(button, select, summary, .dl-controls-label, .dl-controls-exact) { min-height: 44px; }
+  .dl-controls :is(button, select, summary, .dl-controls-label, .dl-controls-exact),
+  .dl-controls button:is(.dl-controls-button, .dl-controls-handle) { min-height: 44px; }
   .dl-controls input[type=range] { height: 36px; }
+  .dl-controls .dl-controls-minimize { min-width: 44px; }
+  .dl-controls .dl-controls-view button { min-height: 44px; }
+}
+@media (max-width: 359px), (pointer: coarse) {
+  .dl-controls-button kbd { display: none; }
 }
 @media (max-width: 520px) {
   .dl-controls-panel[popover] { inset: auto 12px 16px; max-height: 70dvh; margin-inline: auto; }

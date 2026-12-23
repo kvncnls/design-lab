@@ -89,6 +89,10 @@
   box-shadow: 0 0 0 1px #0000001f, 0 4px 14px #00000009;
 }
 .dl-board__item:focus-within { z-index: 1; }
+.dl-board:not(.dl-board--solo) .dl-board__item[data-current] {
+  outline: 2px solid var(--dl-map-accent);
+  outline-offset: 3px;
+}
 .dl-board__head {
   height: 48px;
   padding: 6px;
@@ -104,7 +108,7 @@
   outline: 3px solid var(--dl-map-accent);
   outline-offset: -2px;
 }
-.dl-board__content { display: flow-root; }
+.dl-board__content { display: flow-root; height: var(--dl-item-height); }
 .dl-board--solo .dl-board__stage { overflow: auto; overscroll-behavior: contain; }
 .dl-board--solo .dl-board__plane {
   position: static;

@@ -8,7 +8,8 @@ Apply the same relevant checks to the baseline, each actual candidate and any hy
 | --- | --- |
 | Typography, color and surfaces | Real fonts, wrapping, hierarchy, contrast, layering, focus visibility and clipping on the actual background. |
 | Interaction and forms | Complete the main task. Try keyboard, touch, interruption, dismissal, error and retry with simulated actions. Check names, reading order and focus return. |
-| Floating settings | Drag the grip with mouse and touch, tap to switch sides, then use arrows and Home. Resize and reopen the panel. Check that the grip and Close stay reachable, fields still scroll and edit, and movement leaves the draft and undo history alone. |
+| Floating settings | Drag with mouse and touch, tap to switch sides, then use arrows and Home. Minimize, drag, hide and reopen from the trigger. Restore at a narrow width. Check position, focus, scrolling and edits. Keep the draft and undo history unchanged. |
+| Panel shortcut | Toggle twice with Shift+H, then remap and disable it. Check the displayed binding and leave the old keys free. Try typing, composition, a held key, a dialog and a shortcut handled by the preview. Leave the study and confirm the shortcut is gone. |
 | Nested experiences | Before activation, can someone tell whose controls these are and what each affects? Try the same task with the lab tools hidden. Check that the intended experience still works and that a change of view or state keeps those distinctions clear. |
 | Content and layout | Use the same long, short, empty or crowded fixtures. Check the actual target width, zoom and any critical breakpoint. |
 | Graphic design | Check the first read, silhouette, spacing, essential copy, crop and contrast in the intended placement. Open the exported file independently at its intended dimensions. Inspect edge cases such as the longest event name or densest generated field. |
@@ -34,6 +35,8 @@ When visual differences affect the decision, take [matched captures](evidence.md
 
 For a repeatable visual regression risk or an explicit request, use the project's existing visual tests. Target a few meaningful states in a stable environment. Compare against a reviewed baseline with the same browser, fonts, viewport, pixel ratio and fixture. Inspect the difference before changing an expected image. Document intentional changes and avoid accepting unexplained drift. A one-off comparison can stop at matched captures.
 
-Check keyboard navigation, scrolling, return from full-size inspection and draft retention if the study uses a [canvas](canvas.md). Profile representative previews separately from product benchmarks.
+For a [canvas](canvas.md), pan and zoom, edit the second item and choose **Preview** from the meta controls. Confirm the same live item opens at full size. Return via **Canvas** and check the draft, selection, framing and URL. Test keyboard, touch, Open, Back, a direct link and hiding the panel. Profile representative previews separately from product benchmarks.
+
+For “Show the full journey on a canvas”, confirm the first view includes the reachable branches and marks unknown actions. In Preview, follow an error through retry to success without jumping back to the map. Switch views halfway through and check the current step and retained inputs. Repeat from the shortest path and make sure a hidden branch can still be reached.
 
 Give a short side-by-side account of what each direction gains, what it costs and any missing checks. Separate measured outcomes, predictions and designer preference. A preference can guide a choice without standing in for user evidence.

@@ -3,6 +3,7 @@
 
   var documentRef = root.document
   var host = documentRef.getElementById('component-canvas')
+  var controlsHost = documentRef.getElementById('view-controls')
   var methodButton = documentRef.getElementById('open-method')
   var methodDialog = documentRef.getElementById('method-dialog')
   var detailsDialog = documentRef.getElementById('details-dialog')
@@ -118,7 +119,7 @@
     }
   })
 
-  if (!host || !root.DesignLab || typeof root.DesignLab.canvas !== 'function') {
+  if (!host || !controlsHost || !root.DesignLab || typeof root.DesignLab.canvas !== 'function' || typeof root.DesignLab.controls !== 'function') {
     return
   }
 
@@ -127,7 +128,16 @@
     mode: 'components',
     items: items
   })
+  var controls = root.DesignLab.controls(controlsHost, {
+    title: 'Design Lab',
+    placement: 'floating',
+    canvas: board,
+    shortcut: 'Shift+H'
+  })
   root.addEventListener('pagehide', function (event) {
-    if (!event.persisted) board.destroy()
+    if (!event.persisted) {
+      controls.destroy()
+      board.destroy()
+    }
   })
 })(window)

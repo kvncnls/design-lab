@@ -46,7 +46,7 @@
     const key = remember ? 'design-lab:view:' + mode + ':' + id : null;
     const prior = readView(key);
     const records = new Map(), groups = new Map(), pointers = new Map();
-    const moved = new Set();
+    const moved = new Set(), viewListeners = new Set();
     const scope = new AbortController();
     const listen = (el, type, fn, opt) => el.addEventListener(type, fn, { ...opt, signal: scope.signal });
     const root = node('section');
@@ -73,7 +73,7 @@
     fallback.hidden = true;
     fallback.setAttribute('aria-label', 'Select and copy manually');
     const controls = node('div', 'tools');
-    let solo = null, origin = null, drag = null, pinch = null, bounds, frame = 0, pending = 0;
+    let active = null, solo = null, origin = null, drag = null, pinch = null, bounds, frame = 0, pending = 0;
     let width = 0, height = 0, fitMode = true, disposed = false;
     let view = { x: 0, y: 0, z: 1 };
     const button = (text, title, fn, cls) => {
@@ -159,11 +159,12 @@
       camera(22 - b.left, 22 - b.top, 1);
     }
     function resize() {
+      // Preview can hide a whole toolbar. Keep the last canvas dimensions for the return trip.
+      if (solo) return;
       const w = stage.clientWidth, h = stage.clientHeight;
       if (w === width && h === height) return;
       const dx = w - width, dy = h - height;
       width = w; height = h;
-      if (solo) return;
       if (fitMode) fit();
       else camera(view.x + dx / 2, view.y + dy / 2, view.z);
     }
@@ -245,18 +246,31 @@
       if (!r?.shown) throw new RangeError('Unknown or hidden preview.');
       return r;
     }
+    function activate(r) {
+      if (!r?.shown || active === r) return;
+      active?.card.removeAttribute('data-current');
+      active = r;
+      r.card.setAttribute('data-current', '');
+      if (!solo) viewChanged();
+    }
+    function viewChanged() {
+      viewListeners.forEach(update => update(solo ? 'preview' : 'canvas', active.id));
+    }
     function goTo(itemId) {
       const r = current(itemId);
       if (solo) leave(false);
+      activate(r);
       const z = clamp(Math.min((width - 28) / r.w, (height - 28) / r.h), minZoom, 1);
       camera((width - r.w*z)/2 - r.x*z, (height - r.h*z)/2 - r.y*z, z);
       r.open.focus({ preventScroll: true });
     }
     function inspect(itemId, from = document.activeElement) {
       const r = current(itemId);
-      if (solo) return;
-      origin = from instanceof HTMLElement && from !== document.body ? from : r.open;
+      if (solo === r) return;
+      // Only the first step owns the return to Canvas. A journey can continue in Preview.
+      if (!solo) origin = from instanceof HTMLElement && from !== document.body ? from : r.open;
       solo = r;
+      activate(r);
       drag = pinch = null;
       pointers.clear();
       root.classList.add('dl-board--solo');
@@ -270,6 +284,7 @@
       back.focus({ preventScroll: true });
       refresh();
       onInspect?.(r.id);
+      viewChanged();
     }
     function leave(returnFocus = true) {
       if (!solo) return;
@@ -284,19 +299,27 @@
       status.textContent = '';
       cancelAnimationFrame(frame);
       paint();
-      if (returnFocus) (origin?.isConnected ? origin : r.open).focus({ preventScroll: true });
+      if (returnFocus) {
+        const source = origin?.closest('.dl-board__item');
+        const restore = origin?.getClientRects().length && (!source || source === r.card);
+        (restore ? origin : r.open).focus({ preventScroll: true });
+      }
       refresh();
       onInspect?.(null);
+      viewChanged();
+      resize();
     }
     function visibleIds(ids) {
       if (mode !== 'journey') throw new Error('Filtering is for journey steps.');
       const chosen = new Set(ids);
       if (!chosen.size || [...chosen].some(k => !records.has(k))) throw new RangeError('Invalid journey path.');
-      if (solo) leave(false);
+      if (solo && !chosen.has(solo.id)) leave(false);
       for (const r of records.values()) {
         r.shown = chosen.has(r.id);
-        r.card.hidden = r.option.hidden = r.option.disabled = !r.shown;
+        r.option.hidden = r.option.disabled = !r.shown;
+        r.card.hidden = !r.shown || (!!solo && r !== solo);
       }
+      if (!active?.shown) activate(records.get(chosen.values().next().value));
       bounds = null;
       refresh();
       fit();
@@ -341,7 +364,7 @@
       card.dataset.item = itemId;
       card.style.width = w + 'px';
       const top = node('div','head'), content = node('div','content');
-      content.style.height = h + 'px';
+      content.style.setProperty('--dl-item-height', h + 'px');
       const r = { id: itemId, name, w, h: h + header, card, element, session, shown: true,
         onVisible: item.onVisible, intersects: !observer, cleanup: item.cleanup };
       const option = node('option','',name);
@@ -459,6 +482,9 @@
       drag = left ? { ...left, ox:view.x, oy:view.y } : null;
     }
     listen(pad,'pointerdown',e => begin(e,null));
+    listen(stage,'pointerdown',e => {
+      if (!solo) activate(records.get(e.target.closest('.dl-board__item')?.dataset.item));
+    }, {capture:true});
     listen(stage,'pointermove',move);
     for (const event of ['pointerup','pointercancel','lostpointercapture']) listen(stage,event,end);
     listen(pad,'wheel',e => {
@@ -490,6 +516,7 @@
       if (solo || e.target === pad) return;
       const r = records.get(e.target.closest('.dl-board__item')?.dataset.item);
       if (!r) return;
+      activate(r);
       visibility(r);
       if (frame || !e.target.matches(':focus-visible') || e.target.closest('dialog,[popover]')) return;
       const rect = e.target.getBoundingClientRect(), box = stage.getBoundingClientRect();
@@ -523,6 +550,7 @@
       }
       root.remove();
       records.clear();
+      viewListeners.clear();
       groups.clear();
       moved.clear();
       pointers.clear();
@@ -532,6 +560,7 @@
       width = stage.clientWidth;
       height = stage.clientHeight;
       for (const item of items) insert(item,null,false);
+      activate(records.get(items[0].id));
       if (mode === 'components') groupRows();
       // Place saved and explicitly positioned items first, even after source reordering.
       else {
@@ -557,6 +586,13 @@
       throw error;
     }
     return { add, rename, fit, reset, goTo, inspect, back: leave, visibleIds,
+      select: itemId => solo ? inspect(itemId) : activate(current(itemId)),
+      preview: trigger => inspect(active.id, trigger),
+      onViewChange(update) {
+        update(solo ? 'preview' : 'canvas', active.id);
+        viewListeners.add(update);
+        return () => viewListeners.delete(update);
+      },
       destroy: () => destroy(), getView: () => ({ ...view, solo: solo?.id ?? null }),
       positionOf: itemId => {
         const r = current(itemId);

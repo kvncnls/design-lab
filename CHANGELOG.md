@@ -2,7 +2,10 @@
 
 ## Unreleased
 
+- Minimize floating Design Lab controls to a draggable title bar or hide and show them with **Shift+H** on `/lab` pages. Builders can [remap or disable the shortcut](references/tooling.md#move-floating-controls).
 - Move floating controls by dragging the title, tapping to switch sides or using the keyboard. Try the [Orbit study](assets/controls-example.html). Inline and docked controls keep their layout.
+- Switch between Canvas and Preview in the floating controls. Try the current screen at full size, follow a journey and return to the same canvas with your edits intact.
+- Ask “Show the full journey on a canvas” to open all reachable branches, including recovery. Try the [room booking example](assets/journey-example.html).
 
 ## 1.9.0 · 2026-12-21
 

@@ -2,10 +2,50 @@
   'use strict';
   const lab = window.DesignLab ??= {};
 
-  // Placement belongs to this view, never to the draft or its undo history.
-  function movablePanel(panel, handle) {
-    const controller = new AbortController();
-    const listen = (target, type, fn) => target.addEventListener(type, fn, {signal: controller.signal});
+  function make(tag, className, text) {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text != null) el.textContent = text;
+    return el;
+  }
+
+  function panelShortcut(shortcut) {
+    const onLabPage = () => location.pathname.split('/').includes('lab');
+    const mountedInLab = onLabPage();
+    if (shortcut === undefined) shortcut = mountedInLab ? 'Shift+H' : false;
+    if (shortcut === false) return null;
+    const modifiers = ['Control', 'Alt', 'Shift', 'Meta'];
+    const parts = typeof shortcut === 'string' ? shortcut.toLowerCase().split('+').map(part => part.trim()) : [];
+    const key = parts.pop()?.toUpperCase();
+    const required = parts.map(part => {
+      if (part === 'ctrl') return 'Control';
+      if (part === 'cmd') return 'Meta';
+      return modifiers.find(name => name.toLowerCase() === part);
+    });
+    if (!key || !/^[A-Z0-9]$/.test(key) || required.includes(undefined) ||
+        new Set(required).size !== required.length) {
+      throw new Error('Use a shortcut like Shift+H or Control+Shift+K, or false to disable it.');
+    }
+    const code = (/^[0-9]$/.test(key) ? 'Digit' : 'Key') + key;
+    return {
+      label: [...required, key].join('+'),
+      matches(event) {
+        if (event.defaultPrevented || event.repeat || event.isComposing || event.getModifierState('AltGraph')) return false;
+        if (mountedInLab && !onLabPage()) return false;
+        if (modifiers.some(name => event.getModifierState(name) !== required.includes(name))) return false;
+        // Option and Shift can turn a letter or digit into a symbol.
+        const symbol = event.key.length === 1 && !/^[a-z0-9]$/i.test(event.key);
+        if (symbol ? event.code !== code : event.key.toUpperCase() !== key) return false;
+        const target = event.composedPath()[0];
+        return !target.isContentEditable && !target.closest?.(
+          'textarea, select, input:not([type=range],[type=checkbox],[type=radio],[type=button]), ' +
+          '[role=textbox], [role=searchbox], [role=combobox], [role=spinbutton], dialog, [role=dialog]'
+        );
+      }
+    };
+  }
+
+  function movablePanel(panel, handle, listen) {
     let drag = null, moved = false;
 
     function place(x, y) {
@@ -89,43 +129,102 @@
     return () => {
       finish();
       observer.disconnect();
+    };
+  }
+
+  // Visibility, size and position belong to the view, never to the draft.
+  function floatingPanel(root, panel, body, title, shortcut) {
+    const binding = panelShortcut(shortcut);
+    const controller = new AbortController();
+    const listen = (target, type, fn) => target.addEventListener(type, fn, {signal: controller.signal});
+    const bar = make('div', 'dl-controls-bar');
+    const trigger = make('button', 'dl-controls-button', title);
+    const handle = make('button', 'dl-controls-handle');
+    const minimize = make('button', 'dl-controls-button dl-controls-minimize');
+    const hide = make('button', 'dl-controls-button', 'Hide');
+    trigger.type = handle.type = minimize.type = hide.type = 'button';
+    panel.popover = 'auto';
+    trigger.popoverTargetElement = hide.popoverTargetElement = panel;
+    hide.popoverTargetAction = 'hide';
+    hide.setAttribute('aria-label', `Hide ${title}`);
+    handle.append(make('span', '', title));
+    handle.setAttribute('aria-label', `Move ${title}`);
+    handle.title = 'Drag to move or click to switch sides. Use arrow keys to move, Shift for larger steps, Home to reset.';
+    handle.setAttribute('aria-description', handle.title);
+    bar.append(handle, minimize, hide);
+    panel.append(bar, body);
+    root.prepend(trigger);
+
+    function setMinimized(collapsed) {
+      body.hidden = collapsed;
+      minimize.setAttribute('aria-expanded', String(!collapsed));
+      minimize.title = (collapsed ? 'Restore ' : 'Minimize ') + title;
+      minimize.setAttribute('aria-label', minimize.title);
+    }
+    setMinimized(false);
+    listen(minimize, 'click', () => setMinimized(!body.hidden));
+
+    if (binding) {
+      trigger.setAttribute('aria-label', title);
+      trigger.title = `Toggle ${title} (${binding.label})`;
+      hide.title = `Hide ${title} (${binding.label})`;
+      for (const button of [trigger, hide]) {
+        button.setAttribute('aria-keyshortcuts', binding.label);
+        button.append(make('kbd', '', binding.label));
+      }
+      listen(window, 'keydown', event => {
+        if (!binding.matches(event) || !trigger.getClientRects().length || trigger.closest('[inert]')) return;
+        event.preventDefault();
+        if (document.activeElement === document.body) trigger.focus({preventScroll: true});
+        trigger.click();
+        if (panel.matches(':popover-open')) handle.focus({preventScroll: true});
+      });
+    }
+
+    const stopMoving = movablePanel(panel, handle, listen);
+    return () => {
+      stopMoving();
       controller.abort();
+    };
+  }
+
+  function viewSwitch(body, board) {
+    const group = make('div', 'dl-controls-view');
+    group.setAttribute('role', 'group');
+    group.setAttribute('aria-label', 'Study view');
+    const canvas = make('button', '', 'Canvas');
+    const preview = make('button', '', 'Preview');
+    canvas.type = preview.type = 'button';
+    canvas.title = 'See all visible screens together';
+    preview.title = 'Try the current screen at full size';
+    const unsubscribe = board.onViewChange(view => {
+      canvas.setAttribute('aria-pressed', String(view === 'canvas'));
+      preview.setAttribute('aria-pressed', String(view === 'preview'));
+    });
+    canvas.onclick = () => board.back(false);
+    preview.onclick = () => board.preview(preview);
+    group.append(canvas, preview);
+    body.prepend(group);
+    return () => {
+      canvas.onclick = preview.onclick = null;
+      unsubscribe();
     };
   }
 
   // Each mount owns its DOM. The caller owns the draft and any saved settings.
   lab.controls = function controls(host, {
-    fields, values = {}, baseline, onChange = () => {}, placement = 'inline', title = 'Controls'
+    fields = [], values = {}, baseline, onChange = () => {},
+    placement = 'inline', title = 'Controls', shortcut, canvas
   }) {
-    const make = (tag, className, text) => {
-      const el = document.createElement(tag);
-      if (className) el.className = className;
-      if (text != null) el.textContent = text;
-      return el;
-    };
+    if (canvas && !['onViewChange', 'back', 'preview'].every(name => typeof canvas[name] === 'function')) {
+      throw new TypeError('Pass the canvas board or the journey’s viewer.board to the view switch.');
+    }
     const root = make('div', 'dl-controls');
     const panel = make('div', 'dl-controls-panel');
     panel.setAttribute('role', 'group');
     panel.setAttribute('aria-label', title);
-    let body = panel, handle;
-    if (placement === 'floating' && 'showPopover' in panel) {
-      panel.popover = 'auto';
-      const trigger = make('button', 'dl-controls-button', title);
-      const close = make('button', 'dl-controls-button', 'Close');
-      const bar = make('div', 'dl-controls-bar');
-      trigger.type = close.type = 'button';
-      trigger.popoverTargetElement = close.popoverTargetElement = panel;
-      close.popoverTargetAction = 'hide';
-      handle = make('button', 'dl-controls-handle', title);
-      handle.type = 'button';
-      handle.setAttribute('aria-label', `Move ${title}`);
-      handle.title = 'Drag to move or click to switch sides. Use arrow keys to move, Shift for larger steps, Home to reset.';
-      handle.setAttribute('aria-description', handle.title);
-      bar.append(handle, close);
-      body = make('div', 'dl-controls-body');
-      panel.append(bar, body);
-      root.append(trigger);
-    }
+    const floating = placement === 'floating' && 'showPopover' in panel;
+    const body = floating ? make('div', 'dl-controls-body') : panel;
     root.append(panel);
 
     const state = Object.create(null);
@@ -270,9 +369,11 @@
       sync(initial);
       bindings.set(key, {check, sync});
     }
+    const unmountPanel = floating ? floatingPanel(root, panel, body, title, shortcut) : null;
+    const unmountSwitch = canvas ? viewSwitch(body, canvas) : null;
     host.append(root);
-    const stopMoving = handle && movablePanel(panel, handle);
     return {
+      body,
       set(next) {
         // Validate every field first so a bad preset cannot partially update the view.
         const keys = Object.keys(next).filter(key => bindings.has(key));
@@ -280,7 +381,8 @@
         for (const key of keys) bindings.get(key).sync(next[key]);
       },
       destroy() {
-        stopMoving?.();
+        unmountSwitch?.();
+        unmountPanel?.();
         root.remove();
         bindings.clear();
         groups.clear();

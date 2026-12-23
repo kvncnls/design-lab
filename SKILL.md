@@ -1,6 +1,6 @@
 ---
 name: design-lab
-description: Explore UI prototypes, marketing pages, graphic design, illustration and visual identity, try different executions of a favorite, or fine-tune reproducible variations. Use for art direction, visual research, reference matching, asset conversion, UI states, motion timing and easing, component or journey comparisons, and implementation benchmarks. Organize development-only experiments in a searchable /lab or use standalone HTML.
+description: Explore UI prototypes, marketing pages, graphic design, illustration and visual identity, try different executions of a favorite, or fine-tune reproducible variations. Use for art direction, visual research, reference matching, asset conversion, UI states, motion timing and easing, component or journey comparisons, and implementation benchmarks. Use for “Show the full journey on a canvas”, mapping flows and recovery paths, arranging live drafts, or switching between Canvas and Preview. Organize development-only experiments in a searchable /lab or use standalone HTML.
 metadata:
   version: "1.9.0"
 ---
@@ -21,9 +21,23 @@ Make the difference easy to see and explain in ordinary language. In an everyday
 
 Keep the work visible. Expose only choices that are open, show changes immediately and favor direct manipulation when it clarifies a relationship. Make edits reversible. Preserve drafts across views. Add complexity only when it helps the designer decide. See [tooling](references/tooling.md#style-the-tuning-tools) for neutral editor surfaces and visible selection.
 
-Make floating Design Lab controls and settings draggable by the title bar by default. Give the title a visible grip, a tap alternative and keyboard movement. Keep the whole panel reachable as the viewport changes. Moving tools changes only the view. Leave inline controls and docked inspectors in place. See [floating controls](references/tooling.md#move-floating-controls).
+On `/lab` study pages, group Design Lab meta controls in a [floating panel](references/tooling.md#move-floating-controls) that designers can drag, minimize to its title bar or hide. Use **Shift+H** to hide and show it. Let the builder change or disable the shortcut and show the active binding. Keep a visible way to reopen it without a keyboard. Preserve the draft, position and minimized state when hiding. Keep product actions in the preview and existing inline or docked layouts in place.
 
 When one experience contains another, separate what the designer adjusts, what a demo viewer explores and what a product user can do. Before placing a control, ask who would have it in the finished experience and what it affects. Keep actions close to their targets. Use grouping, labels or a distinct overlay to make ownership clear, including during direct manipulation. A simulated product action can stay in the product UI.
+
+## Canvas and Preview
+
+Follow the intent even when the wording differs. An explicit canvas request takes precedence over a simpler default.
+
+| Request | Initial view |
+| --- | --- |
+| “Show the full journey on a canvas” or “Map the entire flow” | [Journey canvas](references/journeys.md) with `expanded: true`. Show all reachable steps, branches and recovery paths. Flag unverified transitions and gaps. |
+| “Show just the happy path” | Show the verified main success route. Check that the shortest path represents it. |
+| “Put these designs on a canvas” | [Freeform canvas](references/canvas.md) with independent live drafts. |
+| “Show every state of this component” | [Component canvas](references/components.md) with the supported states grouped for comparison. |
+| “Let me try it from here” | Preview the current screen at full size and follow its actions. |
+
+For a canvas study, add the [Canvas and Preview switch](references/canvas.md#switch-between-canvas-and-preview) to the floating meta controls. Keep one mounted study on the same development-only `/lab/<slug>` page. Preserve drafts, current step, pan and zoom. A simple single-screen preview needs no canvas or switch.
 
 ## Time to first usable experiment
 
