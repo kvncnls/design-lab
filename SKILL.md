@@ -21,6 +21,8 @@ Make the difference easy to see and explain in ordinary language. In an everyday
 
 Keep the work visible. Expose only choices that are open, show changes immediately and favor direct manipulation when it clarifies a relationship. Make edits reversible. Preserve drafts across views. Add complexity only when it helps the designer decide. See [tooling](references/tooling.md#style-the-tuning-tools) for neutral editor surfaces and visible selection.
 
+Make floating Design Lab controls and settings draggable by the title bar by default. Give the title a visible grip, a tap alternative and keyboard movement. Keep the whole panel reachable as the viewport changes. Moving tools changes only the view. Leave inline controls and docked inspectors in place. See [floating controls](references/tooling.md#move-floating-controls).
+
 When one experience contains another, separate what the designer adjusts, what a demo viewer explores and what a product user can do. Before placing a control, ask who would have it in the finished experience and what it affects. Keep actions close to their targets. Use grouping, labels or a distinct overlay to make ownership clear, including during direct manipulation. A simulated product action can stay in the product UI.
 
 ## Time to first usable experiment

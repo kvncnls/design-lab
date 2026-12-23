@@ -8,6 +8,7 @@ Apply the same relevant checks to the baseline, each actual candidate and any hy
 | --- | --- |
 | Typography, color and surfaces | Real fonts, wrapping, hierarchy, contrast, layering, focus visibility and clipping on the actual background. |
 | Interaction and forms | Complete the main task. Try keyboard, touch, interruption, dismissal, error and retry with simulated actions. Check names, reading order and focus return. |
+| Floating settings | Drag the grip with mouse and touch, tap to switch sides, then use arrows and Home. Resize and reopen the panel. Check that the grip and Close stay reachable, fields still scroll and edit, and movement leaves the draft and undo history alone. |
 | Nested experiences | Before activation, can someone tell whose controls these are and what each affects? Try the same task with the lab tools hidden. Check that the intended experience still works and that a change of view or state keeps those distinctions clear. |
 | Content and layout | Use the same long, short, empty or crowded fixtures. Check the actual target width, zoom and any critical breakpoint. |
 | Graphic design | Check the first read, silhouette, spacing, essential copy, crop and contrast in the intended placement. Open the exported file independently at its intended dimensions. Inspect edge cases such as the longest event name or densest generated field. |

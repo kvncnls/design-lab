@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orbit study · Design Lab</title>
+  <link rel="stylesheet" href="controls.css">
+  <style>
+    body { margin: 0; color: #272521; background: #f9f7f1; font: 15px/1.5 system-ui, sans-serif; }
+    main { min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto;
+      gap: 1rem; padding: clamp(16px, 4vw, 40px); box-sizing: border-box; }
+    h1, p { margin: 0; }
+    h1 { font-size: 1.25rem; letter-spacing: -.04em; }
+    header { display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+    svg { display: block; width: min(100%, 74dvh); margin: auto; }
+    p { color: #625e57; font-size: .875rem; max-width: 54ch; text-wrap: pretty; }
+    @media (max-width: 520px) { header { align-items: start; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header><h1>Orbit study</h1><div id="settings"></div></header>
+    <svg viewBox="-250 -250 500 500" fill="none" role="img" aria-label="A rosette of overlapping elliptical orbits"></svg>
+    <p>Drag the Settings title to uncover the artwork. Click it to switch sides, or focus it and use the arrow keys. Home resets its position.</p>
+  </main>
+  <script src="controls.js"></script>
+  <script>
+    const host = document.querySelector('#settings');
+    const art = document.querySelector('svg');
+    const baseline = {count: 56, width: 62, offset: 61, ink: '#c83c20'};
+    function draw({count, width, offset, ink}) {
+      art.setAttribute('stroke', ink);
+      art.replaceChildren(...Array.from({length: count}, (_, i) => {
+        const ring = document.createElementNS(art.namespaceURI, 'ellipse');
+        ring.setAttribute('cx', offset);
+        ring.setAttribute('rx', width);
+        ring.setAttribute('ry', 190);
+        ring.setAttribute('transform', 'rotate(' + (360 * i / count) + ')');
+        return ring;
+      }));
+    }
+    DesignLab.controls(host, {
+      title: 'Settings', placement: 'floating', baseline, onChange: draw,
+      fields: [
+        {key: 'count', label: 'Orbits', type: 'range', min: 4, max: 96, value: baseline.count},
+        {key: 'width', label: 'Radius', type: 'range', min: 12, max: 110, value: baseline.width},
+        {key: 'offset', label: 'Offset', type: 'range', min: 0, max: 105, value: baseline.offset},
+        {key: 'ink', label: 'Ink', type: 'color', value: baseline.ink}
+      ]
+    });
+    draw(baseline);
+    if (matchMedia('(min-width: 800px)').matches) host.querySelector('.dl-controls-button')?.click();
+  </script>
+</body>
+</html>

@@ -28,13 +28,16 @@ Try a rough sketch just to see what happens. Push it until it breaks, then bring
 
 The [tuning controls](references/tooling.md#style-the-tuning-tools) use neutral grays. Outlines and labels show which effect you selected, where the keyboard focus is and which values you changed. The preview and its swatches keep the colors you chose.
 
+If a floating settings panel gets in the way, drag its title to move it. It stays there when you reopen it in the same study. The position resets on reload and stays separate from your design settings.
+
 ## Try it offline
 
 Open any example in a browser with its neighboring files in place. No packages or server are required. Each example is a separate starting point. A direct question may need no example at all.
 
 | Try | What to look for |
 | --- | --- |
-| [Lab index](assets/index-example.html) | Browse the nine examples. Try filtering, grouping and sorting, then open a study and go back. |
+| [Lab index](assets/index-example.html) | Browse the ten examples. Try filtering, grouping and sorting, then open a study and go back. |
+| [Orbit study](assets/controls-example.html) | Drag Settings by its title, tap it to switch sides or focus it and use the arrow keys. Home restores the starting position. |
 | [Session picker](assets/schedule-example.html) | Try choosing a festival session by schedule or interest. Compare two executions of either idea and tune a layout. |
 | [Festival poster](assets/poster-example.html) | Explore three art directions. Try another composition, vary the seed and export the chosen SVG. |
 | [Save confirmation](assets/timing-example.html) | Drag one slider and replay. Use Shift for larger steps or Alt/Option for finer ones. Reset just the duration. |

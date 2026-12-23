@@ -23,11 +23,49 @@
   border-radius: 16px;
   width: min(21rem, 100% - 24px);
   max-height: calc(100dvh - 32px);
-  overflow: auto;
+  position: fixed;
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
   inset: 16px 12px auto auto;
   margin: 0;
   box-shadow: 0 10px 40px #00000019, 0 2px 6px #0000000c;
 }
+.dl-controls-body {
+  display: grid;
+  gap: 1.1rem;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  margin: -5px;
+  padding: 5px;
+}
+.dl-controls .dl-controls-bar .dl-controls-handle {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: .6rem;
+  text-align: start;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  background: transparent;
+  padding-inline: 0;
+  border: 0;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.dl-controls-bar .dl-controls-button { flex: none; }
+.dl-controls-handle::before {
+  content: "";
+  flex: none;
+  width: 12px;
+  height: 18px;
+  background: radial-gradient(circle, currentColor 1.25px, transparent 1.5px) 0 0 / 6px 6px;
+  color: var(--dl-muted, #606060);
+}
+.dl-controls-bar .dl-controls-handle.is-dragging { cursor: grabbing; }
 .dl-controls-panel summary { cursor: pointer; font-weight: 600; }
 .dl-controls-bar, .dl-controls-label, .dl-controls-exact {
   display: flex;
