@@ -1,6 +1,6 @@
 # Built-in browser tools
 
-Start with what works in the project. A single labeled range input can update a scoped CSS variable. Use a module below when it saves work. A [reference check](match.md), [file conversion](convert.md) or [repeatable state](states.md) may need no editor at all.
+Start with what works in the project. A slider and its number field can update one scoped CSS variable. Use a module below when it saves work. A [reference check](match.md), [file conversion](convert.md) or [repeatable state](states.md) may need no editor at all.
 
 Start with the closest working example and keep the project’s renderer.
 
@@ -36,7 +36,7 @@ Load each chosen script and its stylesheet, if provided, before mounting. Load t
 | Where can a user go next? | [Journey data](journeys.md) works as an outline. For the interactive map, load the canvas plus [journey.js](../assets/journey.js) and [journey.css](../assets/journey.css). |
 | Where did a reviewer see an issue? | [Feedback and evidence](evidence.md) with [feedback.js](../assets/feedback.js) and [feedback.css](../assets/feedback.css) |
 
-Load only the relevant scripts. For example, measuring a color needs no canvas. Use the surrounding project’s controls when they already answer the question. The [one-way fade](../assets/timing-example.html) pairs native start time and duration sliders with the curve and draft history helpers.
+Load only the relevant scripts. For example, measuring a color needs no canvas. Use the surrounding project’s controls when they already answer the question. For native controls, see the [one-way fade](../assets/timing-example.html). Its `DesignLab.pairRange(slider, numberInput, onChange)` helper in [controls.js](../assets/controls.js) copies the range’s bounds and step to the number input and sends edits from either control to the same callback. Use the returned setter to update both silently on reset or undo.
 
 ## Connect a draft
 
@@ -64,7 +64,7 @@ Load only the relevant scripts. For example, measuring a color needs no canvas. 
 </script>
 ```
 
-Provide the project’s `draft` and `render`. Each field has a unique key, label, type and default `value`. For a range, choose bounds and a step that represent the exact default and saved values. The panel rejects off-step settings. A select uses strings. A checkbox uses a boolean. Text and color take strings. Add `group` to a field for a collapsible section. Set `placement: 'floating'` and `title` on the panel when inline controls would crowd the preview. The panel falls back to inline placement if necessary.
+Provide the project’s `draft` and `render`. Each field has a unique key, label, type and default `value`. Each range automatically includes a labeled number input. Choose bounds and a step that represent the exact default and saved values. The panel rejects off-step settings. A select uses strings. A checkbox uses a boolean. Text and color take strings. Add `group` to a field for a collapsible section. Set `placement: 'floating'` and `title` on the panel when inline controls would crowd the preview. The panel falls back to inline placement if necessary.
 
 Pass a stable `baseline` object to enable [individual reset and modified indicators](editing.md#adjust-one-value). Set `step` to the smallest legal interval and optionally set `nudge` to a positive multiple for ordinary arrow keys. The [Ripple study](../assets/example.js) uses a 5% nudge and a 1% step for brightness. The timeline accepts a baseline clip array, matched by ID.
 

@@ -29,10 +29,11 @@
   .poster b { display:block; font-size:43px; line-height:1.05; letter-spacing:-.06em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
   .poster span { position:absolute; bottom:14px; font: bold 13px ui-monospace,monospace }
   .poster span:last-child { right:20px }
-  .editor label { display:grid; grid-template-columns:1fr auto; gap:4px; align-items:center; font-weight:550 }
-  .editor input { grid-column:1/-1; width:100%; margin:0; height:28px }
+  .editor .property { display:grid; grid-template-columns:1fr auto; gap:4px; align-items:center; font-weight:550 }
+  .editor .property input { grid-column:1/-1; width:100%; margin:0; height:28px }
   .editor input[type=text] { font:inherit; font-weight:400; padding:8px 10px; border:1px solid #c3c3c3; border-radius:6px; height:37px }
-  .editor output { font-variant-numeric:tabular-nums }
+  .angle { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:12px; align-items:end }
+  .angle .dl-controls-exact input { width:3ch }
   .hint { font-size:14px; max-width:none }
   #easing-settings { margin-bottom:14px; max-width:420px }
   #duration-settings { margin-bottom:12px }

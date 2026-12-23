@@ -36,7 +36,7 @@ Use real components, neighbors and content. Hold the task, fixture, seed, starti
 | --- | --- |
 | Does a flow feel right? | A compact, labeled picker switches instantly at full size. Keep it clear of the work and indicate the active choice. |
 | What reads first in the artwork? | Use the same message and output size. Inspect the full design and the real placement, such as a cropped social feed or a printed badge. |
-| Do details line up? | A before-and-after slider clips aligned layers at the same scale. Provide a labeled range input and a way to inspect either original. Use separate views for different layouts. |
+| Do details line up? | A before-and-after slider clips aligned layers at the same scale. Pair the slider with an editable percentage and provide a way to inspect either original. Use separate views for different layouts. |
 | How does coordinated motion differ? | Synchronize playback and scrubbing on [one clock](timeline.md). Keep [timing and easing controls](tune.md#motion-controls-for-every-animation) independent for each variant. |
 | Where does the layout break? | Switch between phone, tablet and desktop widths from the project. Try values around breakpoints and the longest real content. Compare side by side only when both fit at actual size. |
 

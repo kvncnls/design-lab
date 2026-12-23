@@ -15,7 +15,7 @@ Always show **Duration**, **Easing** and **Start time**. For repeated items, als
 - **Start time** is the wait from the trigger to the first item. On a linked timeline, use a signed **Offset** from a named event. Let a designer move the start independently of the duration.
 - **Stagger** is the gap between successive starts. Show the item order. For a menu with 100 ms start time and 30 ms stagger, the first three items begin at 100, 130 and 160 ms. Setting stagger to zero starts them together at 100 ms.
 
-Give timing sliders live values in milliseconds and support precise input. Wire every setting to the real preview. A replay button or speed selector cannot substitute for any timing control.
+Pair every timing slider with an editable millisecond field. Show blur in pixels. Wire every setting to the real preview. A replay button or speed selector cannot substitute for any timing control.
 
 ## Tune Enter and Exit
 
@@ -36,7 +36,7 @@ Try the [palette menu](../assets/menu-example.html) or [connect the paired contr
 
 For several timed effects, use the [shared timeline](timeline.md#select-and-order-effects) when their timing relationship is part of the question. Keep placement, offset and duration fields with their clips and let designers arrange rows independently of timing. Show the selected effect’s easing and visual controls in the inspector. Keep both directions accessible when a sequence opens and closes.
 
-- **Inline controls** work well for a few values. Pair a slider with a number input for precision. Use a select or radio group for named choices and a checkbox for an independent switch.
+- **Inline controls** work well for a few values. Keep a visible number input beside every slider, including in compact panels. Use a select or radio group for named choices and a checkbox for an independent switch.
 - **A floating panel** can keep the preview at full size. Let the designer [drag, minimize or hide it](tooling.md#move-floating-controls). Give it a visible trigger, keyboard movement, focus return and a configurable hide and show shortcut. On narrow screens, keep the grip visible above scrolling fields or use inline controls when the panel would cover the work.
 
 Use a two-axis pad or path editor only when position or trajectory is easier to judge spatially. Label axes and selected points. Provide keyboard nudging and numeric fields for precision.

@@ -29,13 +29,16 @@
     el.className = 'editor';
     el.innerHTML = `<div class="poster"><b></b><svg viewBox="0 0 292 316" aria-hidden="true"></svg>
       <span>Form &amp; Field</span><span>16 – 18 May</span></div>
-      <label>Title<input type="text" maxlength="20"></label>
-      <label>Fan angle<output></output><input type="range" min="5" max="80" step="1"></label>`;
-    const [text,slider] = el.querySelectorAll('input');
+      <label class="property">Title<input type="text" maxlength="20"></label>
+      <div class="angle">
+        <label class="property">Fan angle<input type="range" min="5" max="80" step="1"></label>
+        <label class="dl-controls-exact"><input type="number" aria-label="Fan angle, exact value in degrees"><span>°</span></label>
+      </div>`;
+    const [text, slider, exact] = el.querySelectorAll('input');
     const [paper,ink] = inks[draft.tone];
     el.style.setProperty('--paper',paper);
     el.style.setProperty('--ink',ink);
-    const title = el.querySelector('b'), output = el.querySelector('output');
+    const title = el.querySelector('b');
     text.value = title.textContent = draft.title;
     const blades = Array.from({length:13},() => {
       const oval = document.createElementNS('http://www.w3.org/2000/svg','ellipse');
@@ -71,21 +74,19 @@
     }
     function update(angle) {
       draft.angle = angle;
-      slider.value = angle;
-      output.value = angle + '°';
+      setAngle(angle);
       slider.setAttribute('aria-valuetext',angle+' degrees');
       draw(frame ? progress(performance.now()) : 1);
     }
-    update(draft.angle);
-    text.oninput = () => { title.textContent = draft.title = text.value; };
-    slider.oninput = () => {
+    const setAngle = DesignLab.pairRange(slider, exact, value => {
       stop();
-      const value = slider.valueAsNumber;
       edits.edit(() => {
         if (link.checked) previews.forEach(p => p.update(value));
         else update(value);
       });
-    };
+    });
+    update(draft.angle);
+    text.oninput = () => { title.textContent = draft.title = text.value; };
     printSelect.add(new Option(name, id));
     previews.set(id, {update, draw, progress, restore, setEasing,
       setTiming({duration, start}) { Object.assign(draft, {duration, start}); },
@@ -99,7 +100,7 @@
         awake = isVisible;
         if (awake) draw(frame ? progress(performance.now()) : 1);
       },
-      cleanup() { previews.delete(id); text.oninput = slider.oninput = null; }
+      cleanup() { previews.delete(id); text.oninput = null; }
     };
   }
   function stop() {

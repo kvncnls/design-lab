@@ -140,7 +140,7 @@ Existing `/proto` pages can stay in place while you finish a comparison. If you 
 
 > Use $design-lab to tune when the confirmation appears in /lab/receipt. Keep our existing replay button.
 
-In [Save confirmation](assets/timing-example.html), focus either slider. Arrow keys move by 10 ms, **Shift** by 100 ms and **Alt/Option** by 1 ms. A modified value reveals **Reset**. Resetting duration to 180 ms leaves your start time and easing intact.
+Every slider has a number field beside it. Drag for a quick comparison or type an exact value. In [Save confirmation](assets/timing-example.html), type **183** in the duration field for a 183 ms fade, then focus the slider. Arrow keys move by 10 ms, **Shift** by 100 ms and **Alt/Option** by 1 ms. A modified value reveals **Reset**. Resetting duration to 180 ms leaves your start time and easing intact.
 
 When a study has several meaningful edits, use **Undo** and **Redo** with the toolbar or **⌘Z** on Mac and **Ctrl+Z** on Windows and Linux. Add **Shift** to redo. A drag or trim takes one step to reverse. A simple preview can use native undo or a property reset without a history toolbar. Scrubbing and replay leave edit history intact. Text fields keep their native shortcuts.
 

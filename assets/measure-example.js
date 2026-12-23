@@ -44,8 +44,8 @@
   function showPoint(value) {
     $('#marker').style.left = `${value.x}%`;
     $('#marker').style.top = `${value.y}%`;
-    setText('#point-x-value', `${value.x}%`);
-    setText('#point-y-value', `${value.y}%`);
+    xInput.setAttribute('aria-valuetext', `${value.x}%`);
+    yInput.setAttribute('aria-valuetext', `${value.y}%`);
     setText('#point-readout', `${value.x}% by ${value.y}%`);
   }
 
@@ -101,8 +101,8 @@
   let sample = point();
   function apply(value) {
     sample = value;
-    xInput.value = sample.x;
-    yInput.value = sample.y;
+    setX(sample.x);
+    setY(sample.y);
     safeRender();
   }
   const edits = DesignLab.draftHistory(document, {
@@ -113,7 +113,8 @@
     changePoint(defaults);
     xInput.focus();
   });
-  for (const input of [xInput, yInput]) input.addEventListener('input', () => changePoint(point()));
+  const setX = DesignLab.pairRange(xInput, $('#point-x-value'), () => changePoint(point()));
+  const setY = DesignLab.pairRange(yInput, $('#point-y-value'), () => changePoint(point()));
   window.addEventListener('resize', safeRender, {passive: true});
   image.addEventListener('click', event => {
     const rect = image.getBoundingClientRect();

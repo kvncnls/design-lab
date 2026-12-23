@@ -9,6 +9,45 @@
     return el;
   }
 
+  // Hand-authored sliders and generated panels use the same precision editing rules.
+  lab.pairRange = function pairRange(slider, exact, onChange) {
+    exact.min = slider.min || '0';
+    exact.max = slider.max || '100';
+    exact.step = slider.step || '1';
+    if (!exact.inputMode && Number(exact.min) >= 0) {
+      exact.inputMode = [exact.min, exact.step].every(v => Number.isInteger(Number(v))) ? 'numeric' : 'decimal';
+    }
+
+    function set(value) {
+      slider.value = value;
+      // Preserve a trailing decimal and the caret during a live edit.
+      if (exact.valueAsNumber !== slider.valueAsNumber) exact.value = slider.value;
+    }
+    function commit() {
+      const previous = slider.value;
+      // A native range clamps and snaps to the closest legal step.
+      if (Number.isFinite(exact.valueAsNumber)) slider.value = exact.value;
+      exact.value = slider.value;
+      if (previous !== slider.value) onChange(slider.valueAsNumber);
+    }
+    slider.addEventListener('input', () => {
+      exact.value = slider.value;
+      onChange(slider.valueAsNumber);
+    });
+    exact.addEventListener('input', () => {
+      if (!exact.validity.valid || !Number.isFinite(exact.valueAsNumber)) return;
+      slider.value = exact.value;
+      onChange(slider.valueAsNumber);
+    });
+    exact.addEventListener('change', commit);
+    exact.addEventListener('blur', commit);
+    exact.addEventListener('keydown', event => {
+      if (event.key === 'Enter' && !event.isComposing) commit();
+    });
+    set(slider.value);
+    return set;
+  };
+
   function panelShortcut(shortcut) {
     const onLabPage = () => location.pathname.split('/').includes('lab');
     const mountedInLab = onLabPage();
@@ -271,8 +310,8 @@
         exact = make('input');
         exact.type = 'number';
         exact.setAttribute('aria-label', `${label}, exact value${unit ? ' in ' + unit : ''}`);
-        for (const el of [input, exact]) Object.assign(el, {min, max, step});
-        const box = make('div', 'dl-controls-exact');
+        Object.assign(input, {min, max, step});
+        const box = make('label', 'dl-controls-exact');
         box.append(exact);
         if (unit) box.append(make('span', '', unit));
         row.append(box);
@@ -317,14 +356,13 @@
         }
       }
 
+      const setRange = numeric ? lab.pairRange(input, exact, edit) : null;
       function sync(value) {
-        if (toggle) input.checked = Boolean(value);
-        else input.value = value;
         if (numeric) {
-          // Let the native range enforce its step and limits on commits.
-          exact.value = input.value;
+          setRange(value);
           input.setAttribute('aria-valuetext', `${input.value} ${unit}`.trim());
-        }
+        } else if (toggle) input.checked = Boolean(value);
+        else input.value = value;
         state[key] = toggle ? input.checked : numeric ? input.valueAsNumber : input.value;
         updateModified();
       }
@@ -347,22 +385,11 @@
         edit(input.valueAsNumber);
       }
 
-      input.addEventListener('input', () => edit(toggle ? input.checked : input.value));
-      if (numeric) input.addEventListener('keydown', arrowEdit);
-      if (exact) {
-        // Keep intermediate decimals and negative signs intact while typing.
-        exact.addEventListener('input', () => {
-          if (!exact.validity.valid || !Number.isFinite(exact.valueAsNumber)) return;
-          const previous = state[key];
-          input.value = exact.value;
-          state[key] = input.valueAsNumber;
-          input.setAttribute('aria-valuetext', `${input.value} ${unit}`.trim());
-          updateModified();
-          if (previous !== state[key]) onChange({...state}, key);
-        });
-        exact.addEventListener('change', () => edit(Number.isFinite(exact.valueAsNumber) ? exact.value : state[key]));
-        exact.addEventListener('blur', () => sync(state[key]));
+      if (numeric) {
+        input.addEventListener('keydown', arrowEdit);
         exact.addEventListener('keydown', arrowEdit);
+      } else {
+        input.addEventListener('input', () => edit(toggle ? input.checked : input.value));
       }
       const initial = Object.hasOwn(values, key) ? values[key] : field.value;
       check(initial);
