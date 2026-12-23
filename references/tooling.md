@@ -136,6 +136,6 @@ Snapshots stay in memory by default. The Ripple study explicitly saves named sna
 
 ## Style the tuning tools
 
-Use the host font and a neutral grayscale palette. Scope the editor’s `--dl-ink`, `--dl-muted`, `--dl-line`, `--dl-surface` and `--dl-soft` to its controls. Keep `--dl-accent` neutral too, with charcoal on light surfaces or a light gray on dark ones. Avoid inheriting a product’s brand accent for active controls, focus rings or curves.
+Use the host font and neutral grays throughout the lab, from the index and prototype badges to feedback pins and selection overlays. Scope the editor’s `--dl-ink`, `--dl-muted`, `--dl-line`, `--dl-surface` and `--dl-soft` to its controls. Keep `--dl-accent` neutral too, with charcoal on light surfaces or a light gray on dark ones. Set native control accents, links, hover states, focus rings and curves explicitly so browser defaults and product colors don’t tint the tools.
 
 Distinguish selected tracks, active handles and modified values with outlines, contrast and visible labels. Make the playhead readable across the empty track and filled clips. Preserve colors in artwork, swatches, preset thumbnails and the actual product. Check keyboard focus and narrow widths. Keep the tools outside the [production build](workspace.md).

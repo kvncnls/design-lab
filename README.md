@@ -26,7 +26,7 @@ Start with the quickest way to test the idea. For a fade, you should be able to 
 
 Try a rough sketch just to see what happens. Push it until it breaks, then bring back what worked. When choosing what to ship, give the strongest alternatives the same attention to detail.
 
-The [tuning controls](references/tooling.md#style-the-tuning-tools) use neutral grays. Outlines and labels show which effect you selected, where the keyboard focus is and which values you changed. The preview and its swatches keep the colors you chose.
+The index, [tuning controls](references/tooling.md#style-the-tuning-tools) and feedback pins use neutral grays. Outlines and labels show which effect you selected, where the keyboard focus is and which values you changed. The preview and its swatches keep the colors you chose.
 
 Drag a floating settings panel by its title or use the minus button to minimize it. Press **Shift+H** on a `/lab` study to hide or show the panel. You can also choose **Hide** and reopen it with **Settings**. It reopens where you left it, even when minimized. Reloading resets the panel. Builders can [change or disable the shortcut](references/tooling.md#move-floating-controls) if the app already uses it.
 
