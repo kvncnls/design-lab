@@ -44,14 +44,27 @@
     for (let key = goal; key != null; key = previous.get(key)) path.push(key);
     path.reverse();
     const unreachable = steps.filter(step => !previous.has(step.id)).map(s => s.id);
-    return { path, order, depth, counts, unreachable };
+    return { path, order, depth, previous, counts, unreachable };
   }
 
-  function journey(host,{ id, flow, render, width = 300, height = 190, onInspect }) {
+  // Draw the first route into each step in the gap between columns.
+  // The action list retains every alternative, including returns and cycles.
+  function connector(offset) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    const link = document.createElementNS(svg.namespaceURI, 'path');
+    svg.setAttribute('class', 'dl-route__connector');
+    svg.setAttribute('aria-hidden', 'true');
+    link.setAttribute('d', `M-41 ${offset} H-24 V0 H-7 M-14 -7 L-7 0 L-14 7`);
+    svg.append(link);
+    return svg;
+  }
+
+  function journey(host,{ id, flow, render, width = 300, height = 190, expanded = false, onInspect }) {
     const map = plan(flow);
     const steps = new Map(flow.steps.map(s => [s.id,s]));
     const extra = map.order.filter(k => !map.path.includes(k));
-    const secondaryRows = new Map();
+    const secondaryRows = new Map(), rows = new Map();
+    const rowHeight = height + 238;
     const surface = document.createElement('section');
     surface.className = 'dl-route';
     const tools = document.createElement('div');
@@ -71,7 +84,7 @@
     tools.append(toggle,path,coverage);
     surface.append(tools,panel);
 
-    let board, expanded = false;
+    let board;
     function labelToggle() {
       toggle.textContent = expanded ? 'Shortest path' : 'Show branches (' + extra.length + ')';
       toggle.setAttribute('aria-expanded',String(expanded));
@@ -84,15 +97,19 @@
     function follow(destination) {
       if (!map.order.includes(destination)) throw new RangeError('No reachable destination.');
       if (!expanded && extra.includes(destination)) expand(true);
-      board.goTo(destination);
+      if (board.getView().solo) board.inspect(destination);
+      else board.goTo(destination);
     }
     const items = [...map.path,...extra].map(key => {
       const step = steps.get(key), column = map.depth.get(key);
       const primary = map.path.indexOf(key);
       const row = primary < 0 ? (secondaryRows.get(column) || 0)+1 : 0;
       if (row) secondaryRows.set(column,row);
+      rows.set(key, row);
       const card = document.createElement('div');
       card.className = 'dl-route__step';
+      const parent = map.previous.get(key);
+      if (parent) card.append(connector((rows.get(parent) - row) * rowHeight));
       const source = document.createElement('div');
       source.className = 'dl-route__source';
       source.textContent = (row ? 'Branch' : 'Step ' + (primary+1)) + ' · ' + sources[step.kind];
@@ -122,7 +139,7 @@
       if (!step.actions.length) actions.textContent = key === flow.goal ? 'Goal reached' : 'End of branch';
       card.append(source,preview,actions);
       return { id:key, name:step.name, width, height:height+152, element:card,
-        x:column*(width+40), y:row*(height+238),
+        x:column*(width+48), y:row*rowHeight,
         onVisible:rendered.onVisible, cleanup:rendered.cleanup };
     });
 
@@ -130,11 +147,11 @@
     labelToggle();
     try {
       board = lab.canvas(panel,{ id, mode:'journey', items, onInspect(key) {
-        toggle.disabled = !!key;
+        tools.hidden = !!key;
         if (key && extra.includes(key)) { expanded = true; labelToggle(); }
         onInspect?.(key);
       }});
-      if (!board.getView().solo) expand(false);
+      if (!board.getView().solo) expand(expanded);
       else if (!expanded) {
         // A linked inspection opens directly on the complete map.
         expanded = true;

@@ -8,7 +8,7 @@ For a full example, open [Ripple study](../assets/example.html) locally and see 
 
 | Decision | Files to copy into the development preview | Use |
 | --- | --- | --- |
-| Tune several values | [controls.js](../assets/controls.js) and [controls.css](../assets/controls.css) | Labeled inputs, exact numbers, optional groups and a draggable floating panel |
+| Tune several values | [controls.js](../assets/controls.js) and [controls.css](../assets/controls.css) | Labeled inputs, exact numbers, optional groups and a floating panel you can drag, minimize or hide |
 | Edit an easing or spring when the curve is open | [curve.js](../assets/curve.js) and [curve.css](../assets/curve.css) | Current motion, named presets, custom curves and playback marker |
 | Coordinate effects | [timeline.js](../assets/timeline.js) and [timeline.css](../assets/timeline.css) | One labeled clip per coordinated effect, signed offsets, durations, event markers and a shared playhead |
 | Compare with the original | [hold-to-compare.js](../assets/hold-to-compare.js) | A temporary preview while a pointer or key is held |
@@ -24,7 +24,7 @@ Load each chosen script and its stylesheet, if provided, before mounting. For ti
 | Question | Smallest optional tool |
 | --- | --- |
 | What does the reference actually use? | [Measurement](extract.md) with [measure.js](../assets/measure.js) |
-| How do live drafts relate? | [Canvas](canvas.md) with [canvas.js](../assets/canvas.js) and [canvas.css](../assets/canvas.css) |
+| How do live drafts relate? | [Canvas](canvas.md) with [canvas.js](../assets/canvas.js) and [canvas.css](../assets/canvas.css). Pass `canvas: board` to the floating controls for the [Canvas and Preview switch](canvas.md#switch-between-canvas-and-preview). |
 | Which named component state matters? | The same canvas in [components mode](components.md) |
 | Where can a user go next? | [Journey data](journeys.md) works as an outline. For the interactive map, load the canvas plus [journey.js](../assets/journey.js) and [journey.css](../assets/journey.css). |
 | Where did a reviewer see an issue? | [Feedback and evidence](evidence.md) with [feedback.js](../assets/feedback.js) and [feedback.css](../assets/feedback.css) |
@@ -63,13 +63,34 @@ Keep one plain draft. When recalling a preset, update the draft, call `panel.set
 
 ## Move floating controls
 
-Use `placement: 'floating', title: 'Settings'` in the options above. Movement is built in. Try the [Orbit study](../assets/controls-example.html) with the panel over part of the artwork.
+Group the study’s meta controls, such as draft settings and simulated states, in one panel. Place its trigger outside the preview so it stays reachable when hidden. Try the [Orbit study](../assets/controls-example.html).
+
+```js
+const panel = DesignLab.controls(document.querySelector('#inspector'), {
+  placement: 'floating',
+  title: 'Settings',
+  shortcut: 'Control+Shift+K', // Omit for Shift+H on /lab, or use false to disable.
+  fields,
+  values: draft,
+  onChange(values) {
+    Object.assign(draft, values);
+    render(draft);
+  }
+});
+```
+
+Use one letter or digit with any combination of `Control`, `Alt`, `Shift` and `Meta` (Command). The trigger and **Hide** show the configured shortcut. Use a different combination if the app or browser already uses it. Outside a `/lab` path segment, standalone studies can opt in by passing an explicit shortcut. Inline controls never register one.
 
 - Drag the title grip with a mouse, pen or touch. Click or tap it to switch sides, or switch between top and bottom when space is tight.
-- Focus the grip and use the arrow keys to move. Hold Shift for larger steps. Home restores the starting position. Escape dismisses the panel.
-- The panel stays within the viewport and scrolls its fields separately. Closing and reopening the same panel keeps its position. Reloading or remounting restores the default. Position stays out of `onChange`, undo, presets and exports.
+- Focus the grip and use the arrow keys to move. Hold Shift for larger steps. Home restores the starting position.
+- **Minimize** leaves a draggable title bar. Use **Restore** to reveal the same fields. The panel stays in the viewport and scrolls its fields separately.
+- **Shift+H** toggles the panel. **Hide** or Escape dismisses it. Reopen it from **Settings** or with the same shortcut. Position and minimized state last until reload or remount. They stay out of `onChange`, undo, presets and exports.
 
-For a custom floating inspector, give the same behavior to its header. Capture only the initiating pointer on the grip, keep touch scrolling available elsewhere and release on cancellation or unmount. Leave fields, reset buttons and Close independent. Keep inline controls in flow and retain docked layouts where they already give the work enough room.
+For custom tools, mount them in `panel.body` and omit `fields` if you only need the floating panel. Keep preview actions outside it. Call `panel.destroy()` when leaving the study to release the shortcut and drag listeners.
+
+For a [journey](journeys.md) pass `canvas: viewer.board` in the same options. For component or freeform studies pass `canvas: board`. The **Canvas** and **Preview** buttons follow the active view without changing field values. Skip the switch for a single screen with no board.
+
+When adapting an existing inspector, keep the same keyboard and tap alternatives. Skip shortcuts while typing, composing, using a dialog, holding a key down or handling a shortcut already claimed by the app. Capture only the initiating pointer on the grip and release on cancellation or unmount. Keep fields, reset buttons and title bar actions independent. Retain inline and docked layouts where they already give the work enough room.
 
 ## Draft history
 

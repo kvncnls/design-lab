@@ -3,6 +3,7 @@
   const previews = new Map();
   const link = document.querySelector('#link');
   const replay = document.querySelector('#replay');
+  const controlsHost = document.querySelector('#view-controls');
   const printSelect = document.querySelector('#print-select');
   const easingHost = document.querySelector('#easing-editor');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -118,21 +119,22 @@
       print('ember','Red study',{title:'Overtone',tone:'Ember',angle:28,easing:{mode:'native'}})
     ]
   });
+  const controls = DesignLab.controls(controlsHost, {
+    title:'Design Lab', placement:'floating', canvas:board, shortcut:'Shift+H'
+  });
   const selected = () => previews.get(printSelect.value);
   const easingEditor = DesignLab.easing(easingHost, {
     value: selected().easing(), nativeCurve,
     onChange(value) { edits.edit(() => selected().setEasing(value)); }
   });
-  function showPrint() {
+  const stopFollowing = board.onViewChange((view, id) => {
+    printSelect.value = id;
     easingEditor.set(selected().easing());
-    for (const card of document.querySelectorAll('#prints .dl-board__item')) {
-      card.classList.toggle('is-editing', card.dataset.item === printSelect.value);
-    }
-  }
-  showPrint();
+  });
   printSelect.onchange = () => {
-    showPrint();
-    const card = document.querySelector('#prints .is-editing').getBoundingClientRect();
+    board.select(printSelect.value);
+    if (board.getView().solo) return;
+    const card = document.querySelector('#prints [data-current]').getBoundingClientRect();
     const view = document.querySelector('#prints .dl-board__stage').getBoundingClientRect();
     if (card.left < view.left || card.right > view.right || card.top < view.top || card.bottom > view.bottom) {
       board.goTo(printSelect.value);
@@ -152,9 +154,11 @@
     motion.removeEventListener('change',preference);
     replay.onclick = null;
     printSelect.onchange = null;
+    stopFollowing();
     stop();
     edits.destroy();
     easingEditor.destroy();
+    controls.destroy();
     board.destroy();
   });
 })();

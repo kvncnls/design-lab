@@ -28,7 +28,21 @@ Try a rough sketch just to see what happens. Push it until it breaks, then bring
 
 The [tuning controls](references/tooling.md#style-the-tuning-tools) use neutral grays. Outlines and labels show which effect you selected, where the keyboard focus is and which values you changed. The preview and its swatches keep the colors you chose.
 
-If a floating settings panel gets in the way, drag its title to move it. It stays there when you reopen it in the same study. The position resets on reload and stays separate from your design settings.
+Drag a floating settings panel by its title or use the minus button to minimize it. Press **Shift+H** on a `/lab` study to hide or show the panel. You can also choose **Hide** and reopen it with **Settings**. It reopens where you left it, even when minimized. Reloading resets the panel. Builders can [change or disable the shortcut](references/tooling.md#move-floating-controls) if the app already uses it.
+
+## Switch between Canvas and Preview
+
+In a canvas study, open **Design Lab** with **Shift+H**. **Canvas** shows the screens together. **Preview** opens the outlined screen at full size. Try a few steps, then return to Canvas. Your edits, current step, pan and zoom stay with you on the same study page.
+
+| Ask | What opens |
+| --- | --- |
+| “Show the full journey on a canvas.” | The main flow with all reachable branches expanded, including retries and recovery. Unknown transitions stay marked. |
+| “Show just the happy path.” | The main route to success. |
+| “Put these designs on a canvas.” | Live drafts you can arrange and edit independently. |
+| “Show every state of this component.” | Supported states grouped for comparison. |
+| “Let me try it from here.” | Preview at the current screen. |
+
+Try the [room booking journey](assets/journey-example.html). Pick 11:00 in Preview and follow the conflict back to the form. Return to Canvas to see where the journey branches.
 
 ## Try it offline
 
@@ -37,7 +51,7 @@ Open any example in a browser with its neighboring files in place. No packages o
 | Try | What to look for |
 | --- | --- |
 | [Lab index](assets/index-example.html) | Browse the ten examples. Try filtering, grouping and sorting, then open a study and go back. |
-| [Orbit study](assets/controls-example.html) | Drag Settings by its title, tap it to switch sides or focus it and use the arrow keys. Home restores the starting position. |
+| [Orbit study](assets/controls-example.html) | Minimize Settings, drag the title bar and press Shift+H twice to bring it back in place. Tap the title to switch sides or use the arrow keys and Home. |
 | [Session picker](assets/schedule-example.html) | Try choosing a festival session by schedule or interest. Compare two executions of either idea and tune a layout. |
 | [Festival poster](assets/poster-example.html) | Explore three art directions. Try another composition, vary the seed and export the chosen SVG. |
 | [Save confirmation](assets/timing-example.html) | Drag one slider and replay. Use Shift for larger steps or Alt/Option for finer ones. Reset just the duration. |
@@ -96,7 +110,7 @@ Existing `/proto` pages can stay in place while you finish a comparison. If you 
 
 **A journey**
 
-> Show the shortest booking path. Expand the conflict and retry branches. Keep my draft while I inspect a step. Mark any transition we haven’t verified.
+> Show the full journey on a canvas. Let me try the booking conflict and retry from the same draft. Mark any transitions we haven’t verified.
 
 **One value**
 
@@ -161,6 +175,8 @@ These are shortcuts for requests. Use any one independently.
 | `freeform` | [Arrange and branch live drafts](references/canvas.md) with independent or linked edits. |
 | `components` | [Compare supported variants](references/components.md) under matched conditions. |
 | `journey` | [Trace actions and outcomes](references/journeys.md) with optional recovery branches. |
+| `canvas` | Show a spatial overview of live screens and mapped branches. |
+| `preview` | Use the current screen at full size and follow the journey from the current step. |
 | `comment` or `evidence` | [Pin feedback](references/evidence.md) and explain what was checked. |
 | `match` | [Compare a specific target](references/match.md) and isolate the cause of a visible difference. |
 | `convert` | [Transform an asset or dataset](references/convert.md) for the format your project expects. |

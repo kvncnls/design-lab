@@ -5,14 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Component comparison · Design Lab</title>
 <link rel="stylesheet" href="canvas.css">
+<link rel="stylesheet" href="controls.css">
 <link rel="stylesheet" href="components-example.css">
 </head>
 <body>
 <main>
-  <h1>Notice tones</h1>
-  <p class="lead">Compare the same notice with matched content, dimensions and theme. Change tone only, then inspect hover, focus, selection and details without changing product defaults.</p>
+  <header class="page-header">
+    <div>
+      <h1>Notice tones</h1>
+      <p class="lead">Compare the same notice with matched content, dimensions and theme. Change tone only, then inspect hover, focus, selection and details without changing product defaults.</p>
+    </div>
+    <div id="view-controls" class="view-controls" aria-label="Design Lab view controls"></div>
+  </header>
   <div id="component-canvas" class="components-host" aria-label="Component comparison canvas"></div>
-  <p class="canvas-note">Choose a notice from the menu to inspect it at full size. Back returns to the comparison.</p>
+  <p class="canvas-note">Open Design Lab with Shift+H. Preview shows the outlined notice at full size. Canvas brings all four back together.</p>
   <div class="study-notes" aria-label="Study notes">
     <p><strong>Coverage</strong> Four supported tone values use the same fixture and dimensions. Hover and focus are live. Selection and details stay local to this browser tab.</p>
     <p><strong>Omissions</strong> Loading, disabled, long-copy and error recovery are outside this question. <button class="text-button" id="open-method" type="button">Read the method</button></p>
@@ -48,6 +54,7 @@
   <p class="no-script">JavaScript is needed for the live comparison.</p>
 </noscript>
 <script src="canvas.js"></script>
+<script src="controls.js"></script>
 <script src="components-example.js"></script>
 </body>
 </html>

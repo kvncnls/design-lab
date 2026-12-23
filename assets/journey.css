@@ -1,5 +1,16 @@
 .dl-route { height: 100%; display: flex; flex-direction: column; gap: 12px; }
 .dl-route__tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.dl-route__tools[hidden],
+.dl-route .dl-board--solo .dl-route__connector,
+.dl-route .dl-board--solo .dl-route__actions,
+.dl-route .dl-board--solo .dl-route__source { display: none; }
+.dl-route .dl-board--solo .dl-board__content { height: auto; }
+.dl-route .dl-board--solo .dl-board__item { max-width: calc(100cqi - 24px); overflow: clip; }
+.dl-route__connector {
+  position: absolute; left: 0; top: 50%; width: 1px; height: 1px; overflow: visible;
+  pointer-events: none; fill: none; stroke: #606060; stroke-width: 2.5;
+  stroke-linejoin: round; stroke-linecap: round;
+}
 .dl-route__path { margin: 0; font: 600 14px/1.5 system-ui,sans-serif; overflow-wrap: anywhere; }
 .dl-route__coverage { margin: 0; font: 13px/1.5 system-ui,sans-serif; color: #4c545d; }
 .dl-route__tools button, .dl-route__actions button {

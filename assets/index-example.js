@@ -19,7 +19,7 @@
     { name: 'Notice tones', path: 'components-example.html', type: 'prototype', category: 'Feedback', createdAt: added,
       description: 'Compare four notices and open their details with the keyboard.' },
     { name: 'Room booking', path: 'journey-example.html', type: 'prototype', category: 'Scheduling', createdAt: added,
-      description: 'Try a conflicting time slot and recover without losing a draft.' },
+      description: 'See the full journey on a canvas, then try a conflict and retry in Preview.' },
     { name: 'Route summary review', path: 'feedback-example.html', type: 'tool', category: 'Feedback', createdAt: added,
       description: 'Pin feedback on a route preview and copy a handoff.' },
     { name: 'Ripple study', path: 'example.html', type: 'tool', category: 'Motion', createdAt: '2026-12-15T12:41:34-05:00',
