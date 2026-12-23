@@ -8,7 +8,7 @@ For a full example, open [Ripple study](../assets/example.html) locally and see 
 
 | Decision | Files to copy into the development preview | Use |
 | --- | --- | --- |
-| Tune several values | [controls.js](../assets/controls.js) and [controls.css](../assets/controls.css) | Labeled inputs, exact numbers, optional groups and a floating panel |
+| Tune several values | [controls.js](../assets/controls.js) and [controls.css](../assets/controls.css) | Labeled inputs, exact numbers, optional groups and a draggable floating panel |
 | Edit an easing or spring when the curve is open | [curve.js](../assets/curve.js) and [curve.css](../assets/curve.css) | Current motion, named presets, custom curves and playback marker |
 | Coordinate effects | [timeline.js](../assets/timeline.js) and [timeline.css](../assets/timeline.css) | One labeled clip per coordinated effect, signed offsets, durations, event markers and a shared playhead |
 | Compare with the original | [hold-to-compare.js](../assets/hold-to-compare.js) | A temporary preview while a pointer or key is held |
@@ -60,6 +60,16 @@ Provide the project’s `draft` and `render`. Each field has a unique key, label
 Pass a stable `baseline` object to enable [individual reset and modified indicators](editing.md#adjust-one-value). Set `step` to the smallest legal interval and optionally set `nudge` to a positive multiple for ordinary arrow keys. The [Ripple study](../assets/example.js) uses a 5% nudge and a 1% step for brightness. The timeline accepts a baseline clip array, matched by ID.
 
 Keep one plain draft. When recalling a preset, update the draft, call `panel.set(draft)`, `editor.set(draft.curve)` or `timeline.setClips(draft.clips)` for the mounted tools, then refresh the preview. These setters do not emit edits. Apply the same validation to restored data as to any [import](history.md#share-an-experiment).
+
+## Move floating controls
+
+Use `placement: 'floating', title: 'Settings'` in the options above. Movement is built in. Try the [Orbit study](../assets/controls-example.html) with the panel over part of the artwork.
+
+- Drag the title grip with a mouse, pen or touch. Click or tap it to switch sides, or switch between top and bottom when space is tight.
+- Focus the grip and use the arrow keys to move. Hold Shift for larger steps. Home restores the starting position. Escape dismisses the panel.
+- The panel stays within the viewport and scrolls its fields separately. Closing and reopening the same panel keeps its position. Reloading or remounting restores the default. Position stays out of `onChange`, undo, presets and exports.
+
+For a custom floating inspector, give the same behavior to its header. Capture only the initiating pointer on the grip, keep touch scrolling available elsewhere and release on cancellation or unmount. Leave fields, reset buttons and Close independent. Keep inline controls in flow and retain docked layouts where they already give the work enough room.
 
 ## Draft history
 

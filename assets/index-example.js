@@ -4,6 +4,8 @@
   // These are the dates the examples joined the collection. Keep them fixed across edits.
   const added = '2026-12-15T18:20:44-05:00';
   const studies = [
+    { name: 'Orbit study', path: 'controls-example.html', type: 'tool', category: 'Visual design', createdAt: '2026-12-23T00:43:18-08:00',
+      description: 'Adjust a rosette and drag the floating settings panel clear of the artwork.' },
     { name: 'Festival poster', path: 'poster-example.html', type: 'tool', category: 'Visual design', createdAt: '2026-12-20T09:45:51-08:00',
       description: 'Compare three art directions, branch from a favorite and export the artwork.' },
     { name: 'Session picker', path: 'schedule-example.html', type: 'prototype', category: 'Scheduling', createdAt: '2026-12-20T09:45:51-08:00',

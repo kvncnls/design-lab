@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Move floating controls by dragging the title, tapping to switch sides or using the keyboard. Try the [Orbit study](assets/controls-example.html). Inline and docked controls keep their layout.
+
 ## 1.9.0 · 2026-12-21
 
 - Start with a sketch or a working preview. Try an extreme idea before choosing which UI, marketing or graphic design candidates to compare.
