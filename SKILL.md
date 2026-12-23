@@ -19,7 +19,7 @@ Make the difference easy to see and explain in ordinary language. In an everyday
 
 ## Experience first
 
-Keep the work visible. Expose only choices that are open, show changes immediately and favor direct manipulation when it clarifies a relationship. Make edits reversible. Preserve drafts across views. Add complexity only when it helps the designer decide. See [tooling](references/tooling.md#style-the-tuning-tools) for neutral editor surfaces and visible selection.
+Keep the work visible. Expose only choices that are open, show changes immediately and favor direct manipulation when it clarifies a relationship. Make edits reversible. Preserve drafts across views. Add complexity only when it helps the designer decide. Keep the [lab interface](references/tooling.md#style-the-tuning-tools) grayscale, including the index, feedback pins, selections and keyboard focus. Preserve the colors of the work, swatches and thumbnails.
 
 On `/lab` study pages, group Design Lab meta controls in a [floating panel](references/tooling.md#move-floating-controls) that designers can drag, minimize to its title bar or hide. Use **Shift+H** to hide and show it. Let the builder change or disable the shortcut and show the active binding. Keep a visible way to reopen it without a keyboard. Preserve the draft, position and minimized state when hiding. Keep product actions in the preview and existing inline or docked layouts in place.
 
