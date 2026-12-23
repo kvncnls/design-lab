@@ -14,7 +14,9 @@ Apply the same relevant checks to the baseline, each actual candidate and any hy
 | Nested experiences | Before activation, can someone tell whose controls these are and what each affects? Try the same task with the lab tools hidden. Check that the intended experience still works and that a change of view or state keeps those distinctions clear. |
 | Content and layout | Use the same long, short, empty or crowded fixtures. Check the actual target width, zoom and any critical breakpoint. |
 | Graphic design | Check the first read, silhouette, spacing, essential copy, crop and contrast in the intended placement. Open the exported file independently at its intended dimensions. Inspect edge cases such as the longest event name or densest generated field. |
-| Motion and performance | When motion is part of the question, try replay, reduced motion, rapid changes and leaving mid-animation. Look for layout jumps, blocked input and work left running. Measure only when it affects the decision. |
+| Every animation | Verify editable duration, easing and start time or linked offset, including one-way reveals. Check the frame before the start, during motion and at completion. For groups, vary stagger independently, including zero, and verify the last item’s start and end. |
+| Enter and exit | Check both directions are available whether open or closed. Edit with pointer and keyboard. Verify blur and item order. Replay and reset each side separately, then switch variants and back. Check independent values, zero settings and focus after dismissal. |
+| Motion and performance | Try reduced motion, rapid reversals and leaving mid-animation. Look for layout jumps, blocked input and work left running. Measure only when it affects the decision. |
 
 ## Check the finished alternatives
 
@@ -28,7 +30,7 @@ For a tunable value, compare the initial display, actual input value and rendere
 
 For each study that adds draft history, check [undo and redo](history.md#undo-and-redo) by button and keyboard. For a simple preview, check the native undo or property reset that the study exposes. Reverse a whole drag or trim in one step. Confirm text fields keep native undo and replay leaves the draft usable.
 
-For a [multi-effect timeline](timeline.md#check-the-timeline-against-the-preview), check every effect, including visible lead-ins and tails. Verify inline timing, keyboard and pointer trims, linked markers and a fixed paused playhead. If easing is open, verify it in the selected inspector with the existing behavior, named presets and a custom curve. Confirm any curve drives scrubbing and playback. On wide and narrow screens, select and reorder effects. Check that the inspector follows the selection and that neither action changes playback, draft history or exported motion. Recall a saved curve when the study supports it and reload to check the layout. Verify only the settings intended to persist survive reload.
+For a [multi-effect timeline](timeline.md#check-the-timeline-against-the-preview), check every effect, including visible lead-ins and tails. Verify inline timing, keyboard and pointer trims, linked markers and a fixed paused playhead. Check easing in the selected inspector with the original behavior, named presets and a custom curve. Confirm the curve drives scrubbing and playback. On wide and narrow screens, select and reorder effects. Check that the inspector follows the selection and that neither action changes playback, draft history or exported motion. Recall a saved curve when the study supports it and reload to check the layout. Verify only the settings intended to persist survive reload.
 
 For the [lab index](index.md#exercise-the-index), check combined filters, grouping, sorting and return navigation.
 

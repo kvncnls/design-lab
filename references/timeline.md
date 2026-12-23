@@ -1,16 +1,16 @@
 # Edit a motion sequence
 
-For a single duration, keep [one slider and replay](tune.md), with undo or reset when recovery matters. For multiple timed effects, use one scrubbable timeline when their timing relationship needs to be seen or edited together. Independent effects can stay with their own direct controls. Use the project’s editor or the [built-in timeline](tooling.md#add-only-the-behavior-needed).
+For a menu or another two-way transition, start with [Enter and Exit controls](tune.md#tune-enter-and-exit). Add a scrubbable timeline when the relationship between effects needs to be seen or edited together. Keep the direction controls accessible and bind the timeline to that direction’s draft. Use the project’s editor or the [built-in timeline](tooling.md#add-only-the-behavior-needed).
 
-Give each coordinated timed effect its own named clip, including accents and background effects. In a reveal, **Mark**, **Glow**, **Coin pop** and **Background ripple** are four clips, even when they start together. Put delays, offsets, durations and stagger on the timeline. Keep easing in the selected effect inspector only when the curve is an open decision.
+Give each coordinated timed effect its own named clip, including accents and background effects. In a reveal, **Mark**, **Glow**, **Coin pop** and **Background ripple** are four clips, even when they start together. Put start times, offsets and durations on the timeline. For staggered children, show the stagger slider in the inspector and account for the final child in the clip’s end time.
 
 ## Edit easing in the inspector
 
-When easing itself is open, give the selected animation an **Easing** control in its inspector. Default to **Current motion**. Preserve the project’s original renderer even when it uses a spring, stagger or a formula that a preset can only approximate. Leave the inspector out when the existing curve is settled.
+Give the selected animation a visible **Easing** control in its inspector. Default to **Current motion**. Preserve the project’s original renderer even when it uses a spring, stagger or a formula that a preset can only approximate.
 
 Offer named presets and **Custom**. Let designers drag Bézier handles with a mouse or touch, nudge them with arrow keys and type precise values. For a spring, expose the actual parameters. Preserve overshoot where the property allows it. Use the [same curve](tooling.md#connect-easing-to-the-preview) for scrubbing and playback. Apply it once to each effect’s local progress, after any delay or stagger.
 
-Keep start, signed offset and duration on the timeline. Save and export each effect’s easing with its draft. Keep row layout separate. Restore older drafts with their original motion when they have no easing override. For a duration-only study, omit the curve editor.
+Keep start or signed offset and duration on the timeline. Save and export each effect’s easing with its draft. Keep row layout separate. Restore older drafts with their original motion when they have no easing override. Even a single clip needs editable easing, duration and start time.
 
 For subtle differences, [hold to compare](editing.md#compare-at-the-same-instant) at the current playhead. Reset a changed duration, offset or easing independently. Keep signed offsets relative to their events. If a reset or [selective paste](editing.md#copy-only-compatible-properties) would push a linked clip outside the sequence, explain the conflict and leave the draft intact.
 
@@ -20,7 +20,7 @@ Start in source order unless the designer has a saved arrangement. A vertical gr
 
 Keep the arrangement through timing edits, preset recall, undo and redo. Moving a row leaves the selected effect, inspector, playhead, playback and draft history intact. Remember only the [ordered effect IDs for this study](tooling.md#remember-the-row-layout), separately from motion settings and exports.
 
-Selecting the left label or the clip highlights both. Show the selected effect’s relevant visual and behavior controls in the right inspector. Add easing controls when the curve is an open question. For **Wave travel**, that might include how strongly the UI reacts, blur, sparks, brightness and easing. Keep exact timing fields inline on the timeline.
+Selecting the left label or the clip highlights both. Show the selected effect’s easing and relevant visual and behavior controls in the right inspector. For **Wave travel**, that might include how strongly the UI reacts, blur, sparks and brightness. Keep exact timing fields inline on the timeline.
 
 Support keyboard and touch selection. Provide a direct way to [reach the inspector](tooling.md#connect-the-effect-inspector) and return to the selected row on narrow screens when the study includes an inspector. Selecting alone never seeks, pauses, resumes, changes the draft or adds an undo step.
 
@@ -56,7 +56,7 @@ Scrub through every effect, including the smallest accent. Pause between two eve
 
 With Glow selected, move another row using its grip. Repeat with touch and the keyboard. Confirm the whole row moves, focus follows the grip and Glow stays selected. Move Glow’s start past another effect, then undo and redo. The order should hold throughout. Check that reordering alone preserves a pending redo, the paused frame or running playback, and the exported values.
 
-When the study includes an easing editor, test each editable curve with existing easing, a named preset and a custom curve. Drag a handle with a mouse or touch, edit its exact fields and repeat by keyboard. Compare the same frame during playback and while paused. Check the actual rendered property, timing, row order and saved curves. Switch effects and back to verify independent drafts.
+Test each clip with existing easing, a named preset and a custom curve. Drag a handle with a mouse or touch, edit its exact fields and repeat by keyboard. Compare the same frame during playback and while paused. Check the actual rendered property, timing, row order and saved curves. Switch effects and back to verify independent drafts.
 
 Reload the study and check the layout. Try adding and removing an effect, then disabling storage. Repeat at phone width.
 

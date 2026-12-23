@@ -8,7 +8,8 @@
   const easingHost = document.querySelector('#easing-editor');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const nativeCurve = {type:'bezier',x1:.333333,y1:1,x2:.666667,y2:1};
-  let next = 1, frame = 0, start = 0;
+  const originalDuration = 850;
+  let next = 1, frame = 0, playbackStart = 0;
   const inks = { Tide:['#c7e0fa','#142f89'], Ember:['#fdc9a0','#96280c'] };
 
   const edits = DesignLab.draftHistory(document, {
@@ -16,13 +17,13 @@
     read: () => Object.fromEntries([...previews].map(([id, p]) => [id, p.snapshot()])),
     apply(snapshots) {
       for (const [id, snapshot] of Object.entries(snapshots)) previews.get(id)?.restore(snapshot);
-      easingEditor.set(previews.get(printSelect.value).easing());
+      syncInspector();
     }
   });
 
   // A print owns its draft and easing. Only playback time is shared by default.
   function print(id, name, initial) {
-    const draft = structuredClone(initial);
+    const draft = {duration: originalDuration, start: 0, ...structuredClone(initial)};
     let curve = DesignLab.easingCurve(draft.easing);
     const el = document.createElement('div');
     el.className = 'editor';
@@ -50,8 +51,15 @@
       curve = DesignLab.easingCurve(value);
     }
     function restore(snapshot) {
+      draft.duration = snapshot.duration;
+      draft.start = snapshot.start ?? 0;
       setEasing(snapshot.easing);
       update(snapshot.angle);
+    }
+    function progress(time) {
+      const elapsed = time - playbackStart - draft.start;
+      if (elapsed < 0) return 0;
+      return draft.duration ? Math.min(1, elapsed / draft.duration) : 1;
     }
     function draw(raw) {
       if (!awake) return;
@@ -66,7 +74,7 @@
       slider.value = angle;
       output.value = angle + '°';
       slider.setAttribute('aria-valuetext',angle+' degrees');
-      draw(frame ? rawProgress(performance.now()) : 1);
+      draw(frame ? progress(performance.now()) : 1);
     }
     update(draft.angle);
     text.oninput = () => { title.textContent = draft.title = text.value; };
@@ -79,8 +87,9 @@
       });
     };
     printSelect.add(new Option(name, id));
-    previews.set(id, {update, draw, restore, setEasing, easing: () => draft.easing,
-      snapshot: () => ({angle: draft.angle, easing: draft.easing})});
+    previews.set(id, {update, draw, progress, restore, setEasing,
+      setTiming({duration, start}) { Object.assign(draft, {duration, start}); },
+      snapshot: () => ({angle: draft.angle, easing: draft.easing, duration: draft.duration, start: draft.start})});
     return { id, name, width:324, height:492, element:el,
       branch() {
         const n = next++;
@@ -88,12 +97,11 @@
       },
       onVisible(isVisible) {
         awake = isVisible;
-        if (awake) draw(frame ? rawProgress(performance.now()) : 1);
+        if (awake) draw(frame ? progress(performance.now()) : 1);
       },
       cleanup() { previews.delete(id); text.oninput = slider.oninput = null; }
     };
   }
-  function rawProgress(time) { return Math.min(1,Math.max(0,(time-start)/850)); }
   function stop() {
     cancelAnimationFrame(frame);
     frame = 0;
@@ -101,16 +109,20 @@
     easingEditor.mark(1);
   }
   function tick(time) {
-    const raw = rawProgress(time);
-    previews.forEach(p => p.draw(raw));
-    easingEditor.mark(raw);
-    frame = raw < 1 ? requestAnimationFrame(tick) : 0;
+    let playing = false;
+    previews.forEach(p => {
+      const raw = p.progress(time);
+      p.draw(raw);
+      if (raw < 1) playing = true;
+    });
+    easingEditor.mark(selected().progress(time));
+    frame = playing ? requestAnimationFrame(tick) : 0;
   }
   function play() {
-    stop();
     if (motion.matches) return;
-    start = performance.now();
-    frame = requestAnimationFrame(tick);
+    cancelAnimationFrame(frame);
+    playbackStart = performance.now();
+    tick(playbackStart);
   }
 
   const board = DesignLab.canvas(document.querySelector('#prints'),{
@@ -123,13 +135,31 @@
     title:'Design Lab', placement:'floating', canvas:board, shortcut:'Shift+H'
   });
   const selected = () => previews.get(printSelect.value);
+  const timing = DesignLab.controls(document.querySelector('#duration-settings'), {
+    title: 'Entrance timing', values: selected().snapshot(), baseline: {duration: originalDuration, start: 0},
+    fields: [
+      {key: 'duration', label: 'Duration', type: 'range', unit: 'ms',
+        min: 0, max: 2000, step: 1, nudge: 10},
+      {key: 'start', label: 'Start time', type: 'range', unit: 'ms',
+        min: 0, max: 2000, step: 1, nudge: 10}
+    ],
+    onChange(next) {
+      edits.edit(() => selected().setTiming(next));
+      play();
+    }
+  });
   const easingEditor = DesignLab.easing(easingHost, {
-    value: selected().easing(), nativeCurve,
+    value: selected().snapshot().easing, nativeCurve,
     onChange(value) { edits.edit(() => selected().setEasing(value)); }
   });
+  function syncInspector() {
+    const snapshot = selected().snapshot();
+    timing.set(snapshot);
+    easingEditor.set(snapshot.easing);
+  }
   const stopFollowing = board.onViewChange((view, id) => {
     printSelect.value = id;
-    easingEditor.set(selected().easing());
+    syncInspector();
   });
   printSelect.onchange = () => {
     board.select(printSelect.value);
@@ -157,6 +187,7 @@
     stopFollowing();
     stop();
     edits.destroy();
+    timing.destroy();
     easingEditor.destroy();
     controls.destroy();
     board.destroy();

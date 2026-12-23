@@ -44,23 +44,32 @@ In a canvas study, open **Design Lab** with **Shift+H**. **Canvas** shows the sc
 
 Try the [room booking journey](assets/journey-example.html). Pick 11:00 in Preview and follow the conflict back to the form. Return to Canvas to see where the journey branches.
 
+## Tune motion
+
+Every animation has **Duration**, **Easing** and **Start time**. A linked clip shows its start as an offset from an event. Groups also have **Stagger**. Start time controls when the first item moves. Stagger controls how long each following item waits after the previous one starts.
+
+Try **Enter** and **Exit** in the [palette menu](assets/menu-example.html). Give opening a longer stagger and closing a shorter duration. Adjust blur and easing separately. Each edit replays the direction you changed. **Replay** works from either state and **Reset** leaves the other direction alone.
+
+Use the menu itself to try a quick reversal. Your edits last until reload. For a one-way animation, such as the arrival of a saved message, you’ll see just the direction it uses.
+
 ## Try it offline
 
 Open any example in a browser with its neighboring files in place. No packages or server are required. Each example is a separate starting point. A direct question may need no example at all.
 
 | Try | What to look for |
 | --- | --- |
-| [Lab index](assets/index-example.html) | Browse the ten examples. Try filtering, grouping and sorting, then open a study and go back. |
+| [Lab index](assets/index-example.html) | Browse the examples. Try filtering, grouping and sorting, then open a study and go back. |
+| [Menu motion](assets/menu-example.html) | Tune opening and closing independently. Change the palette, then replay either direction. |
 | [Orbit study](assets/controls-example.html) | Minimize Settings, drag the title bar and press Shift+H twice to bring it back in place. Tap the title to switch sides or use the arrow keys and Home. |
 | [Session picker](assets/schedule-example.html) | Try choosing a festival session by schedule or interest. Compare two executions of either idea and tune a layout. |
 | [Festival poster](assets/poster-example.html) | Explore three art directions. Try another composition, vary the seed and export the chosen SVG. |
-| [Save confirmation](assets/timing-example.html) | Drag one slider and replay. Use Shift for larger steps or Alt/Option for finer ones. Reset just the duration. |
+| [Save confirmation](assets/timing-example.html) | Delay the fade, adjust its duration and choose an easing. Use Shift for larger steps or Alt/Option for finer ones. |
 | [Reference measurement](assets/measure-example.html) | Inspect a rendered source and sample local colors. Separate the measurement from your interpretation. |
-| [Print motion](assets/freeform-example.html) | Branch a print with + and compare two curves on the same clock. Only the view and original positions survive reload. |
+| [Print motion](assets/freeform-example.html) | Branch a print with + and compare different start times, durations and easing on the same clock. Only the view and original positions survive reload. |
 | [Notice tones](assets/components-example.html) | Compare public variants with matched content. Select a notice and open its dialog using the keyboard. |
 | [Room booking](assets/journey-example.html) | Try the conflicting 11:00 slot and retry. Return from full-size inspection to the same map. |
 | [Feedback](assets/feedback-example.html) | Pin a note, resolve it and copy a handoff with its context. |
-| [Ripple study](assets/example.html) | Trim the drop to move the landing marker and its followers. Reorder tracks and edit a curve without moving the playhead. |
+| [Ripple study](assets/example.html) | Set the ripple’s offset from landing, then adjust the stagger between rings. The inspector shows the gap in milliseconds as you trim the clip. |
 
 Start with the project’s own controls. The [browser tools](references/tooling.md) are optional. The examples leave product files alone. Save confirmation works entirely in memory. With browser storage available, Ripple remembers your row layout and named snapshots separately from a temporary draft. Reload after an edit to **Restore draft** or **Discard**. Recovery expires seven days after the last edit.
 
@@ -80,7 +89,7 @@ In either festival example, choose a concept, select **Explore executions** and 
 
 ## Start with the result you need
 
-Tell Design Lab where the result will go and what is hard to judge. If you already know a fade should last 180 ms, it can change the value directly. If you want to find the right timing, it can add one slider and replay. If the fade appears only after a failure, it can make that failure easy to replay. For an artwork you want to reopen, save the favorite and what you need to reproduce it. A procedural illustration may need its seed, renderer version and original dimensions.
+Tell Design Lab where the result will go and what is hard to judge. If you already know a fade should last 180 ms, it can change the value directly. If the fade appears only after a failure, it can make that failure easy to replay. For an artwork you want to reopen, save the favorite and what you need to reproduce it. A procedural illustration may need its seed, renderer version and original dimensions.
 
 If an interaction or architecture would be costly to change and has no reliable precedent, Design Lab usually compares two or three approaches. Each one tests a specific prediction. A familiar pattern or a choice you’ve already made can go straight to verification.
 
@@ -112,21 +121,25 @@ Existing `/proto` pages can stay in place while you finish a comparison. If you 
 
 > Show the full journey on a canvas. Let me try the booking conflict and retry from the same draft. Mark any transitions we haven’t verified.
 
-**One value**
+**Menu motion**
 
-> Use $design-lab to tune the entrance duration in /lab/receipt. Keep our existing replay button. Show one slider with the current value in milliseconds.
+> Let me tune how the mobile menu opens and closes. Keep each layout’s motion settings separate.
 
-In [Save confirmation](assets/timing-example.html), focus the slider. Arrow keys move by 10 ms, **Shift** by 100 ms and **Alt/Option** by 1 ms. A modified value reveals **Reset**. Resetting to 180 ms leaves your easing intact.
+**One-way animation**
+
+> Use $design-lab to tune when the confirmation appears in /lab/receipt. Keep our existing replay button.
+
+In [Save confirmation](assets/timing-example.html), focus either slider. Arrow keys move by 10 ms, **Shift** by 100 ms and **Alt/Option** by 1 ms. A modified value reveals **Reset**. Resetting duration to 180 ms leaves your start time and easing intact.
 
 When a study has several meaningful edits, use **Undo** and **Redo** with the toolbar or **⌘Z** on Mac and **Ctrl+Z** on Windows and Linux. Add **Shift** to redo. A drag or trim takes one step to reverse. A simple preview can use native undo or a property reset without a history toolbar. Scrubbing and replay leave edit history intact. Text fields keep their native shortcuts.
 
 **Several effects**
 
-Use one [scrubbable timeline](references/timeline.md) when coordinating several effects or their relationships. A single value can use direct editing and replay. Drag a clip horizontally to move it, trim either edge or type exact times on the track. Paused edits keep the playhead fixed.
+Use one [scrubbable timeline](references/timeline.md) when coordinating several effects. Drag a clip horizontally to move it, trim either edge or type exact times on the track. Choose its easing in the inspector. Paused edits keep the playhead fixed.
 
 Drag the grip beside a name up or down with a mouse or touch. You can also focus it and press **↑** or **↓**, **Home** or **End**. The study remembers your arrangement separately from the motion. Changing a time leaves the rows in place, and moving a row leaves playback and undo history intact.
 
-Expose **Easing** only when the curve is an open question or an exact curve must transfer. Preserve the current motion without an inspector when the curve is settled. When it is open, choose a preset or **Custom** to drag curve handles or enter exact values. Scrubbing and playback use the same curve.
+**Easing** starts with the current motion. Choose a preset or use **Custom** in the curve editor to drag handles or enter exact values. Scrubbing and playback use the same curve.
 
 In the [Ripple study](assets/example.html), select **Glow** by its name or clip. Both highlight, and the right inspector shows its palette, brightness, spread and easing. Use **Inspect** to reach those controls on a phone. Choose **Presets → Save snapshot** to save all three curves together. With browser storage enabled, you can recall the snapshot after reloading. **Copy prompt** includes the settings for use elsewhere.
 
@@ -183,7 +196,8 @@ These are shortcuts for requests. Use any one independently.
 | `recreate` | [Open a hard-to-reach state](references/states.md) or replay the steps leading to it. |
 | `tune` or `riff` | Adjust a value, or try a new direction around a favorite. |
 | `timeline` | Scrub coordinated effects together. Drag clips horizontally to change timing or move rows vertically to organize the view. |
-| `easing` | Open an effect’s curve when easing is still a decision, then compare current motion with a preset, custom Bézier curve or spring at the same frame. |
+| `motion` or `animation` | [Tune both directions](references/tune.md#tune-enter-and-exit) and replay each from its starting state. |
+| `easing` | Compare current motion with a preset, custom Bézier curve or spring at the same frame. |
 | `lock` or `shuffle` | Protect settled values or vary a selected group within its bounds. |
 | `mix` | Combine chosen features and preserve the originals. |
 | `generate` | Reproducible variations with a visible seed and live controls. |

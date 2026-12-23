@@ -114,6 +114,7 @@
   .switch button[aria-pressed=true] { color: var(--dl-ink); background: white; box-shadow: 0 1px 4px #00000018; }
   .hint { border-top: 1px solid var(--dl-line); margin-top: 22px; padding-top: 16px; line-height: 1.55; }
   .inspector { min-height: 315px; }
+  #stagger-hint { margin-top: 8px; font-size: .813rem; color: var(--dl-muted); }
   #easing { border-top: 1px solid var(--dl-line); margin-top: 20px; padding-top: 16px; }
   .inspector section { min-width: 0; }
   #style-panel:focus { outline: 2px solid var(--dl-accent); outline-offset: 6px; border-radius: 8px; }
@@ -205,6 +206,7 @@
         <button id="reset" type="button" class="ghost">Reset style</button>
       </div>
       <div id="style-fields"></div>
+      <p id="stagger-hint" hidden></p>
       <div id="easing"></div>
       <details id="transfer">
         <summary>Copy and paste properties</summary>
