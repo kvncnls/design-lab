@@ -1,0 +1,166 @@
+// Optional browser checks. Use an existing Playwright installation and browser binaries.
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {copyFile, mkdir, mkdtemp, readFile, rm, writeFile} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {startServer} from '../assets/serve-lab.mjs';
+
+const engine = process.argv[2] ?? 'chromium';
+const playwright = createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const temp = await mkdtemp(join(tmpdir(), 'lab-tuning-'));
+const file = join(temp, 'assets', 'menu.config.json');
+const read = async () => JSON.parse(await readFile(file, 'utf8'));
+let server, browser;
+try {
+  await mkdir(join(temp, 'assets'));
+  await copyFile(new URL('../assets/menu.config.json', import.meta.url), file);
+  const initial = await read();
+  server = await startServer({projectRoot: temp, port: 0, quiet: true});
+  browser = await playwright[engine].launch();
+  const page = await browser.newPage({viewport: {width: 960, height: 800}});
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.setDefaultTimeout(5000);
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', {value: {writeText: async text => { window.copied = text; }}});
+  });
+  const button = name => page.getByRole('button', {name, exact: true});
+  const click = name => button(name).click();
+  const duration = page.locator('#settings input[type=number]').first();
+  const edit = async value => {
+    await duration.fill(String(value));
+    await duration.blur();
+  };
+  const check = async value => assert.equal(await duration.inputValue(), String(value));
+  const notice = text => page.locator('.dl-tuning [role=status]').filter({hasText:text}).first().waitFor();
+  const saved = () => notice('Saved to assets/menu.config.json');
+  await page.goto(server.url);
+  await check(initial.enter.duration);
+  const change = initial.enter.duration === 321 ? 322 : 321;
+  const exitDuration = page.locator('#settings input[type=number]').nth(4);
+  await page.locator('#link-property').selectOption('duration');
+  await edit(change);
+  assert.equal(await exitDuration.inputValue(), String(change));
+  await click('Undo');
+  await check(initial.enter.duration);
+  assert.equal(await exitDuration.inputValue(), String(initial.exit.duration));
+  await click('Redo');
+  const exitGroup = page.getByRole('group', {name: 'Exit', exact: true});
+  if (initial.exit.duration !== change) await exitGroup.getByRole('button', {name: 'Reset Duration', exact: true}).click();
+  assert.equal(await exitDuration.inputValue(), String(initial.exit.duration));
+  await check(change);
+  await page.locator('#link-property').selectOption('');
+  await click('Reset all');
+  await edit(change);
+  await click('Show saved');
+  await check(initial.enter.duration);
+  await click('Show draft');
+  await check(change);
+  await click('View changes (1)');
+  await click('Copy differences');
+  assert((await page.evaluate(() => window.copied)).includes(change + ' ms'));
+  assert.deepEqual(await read(), initial);
+
+  await page.route('**/menu/settings', route => route.fulfill({status: 500}), {times: 1});
+  await click('Save');
+  await notice('Your draft is intact');
+  await check(change);
+  assert.deepEqual(await read(), initial);
+  await click('Save');
+  await saved();
+  assert.equal((await read()).enter.duration, change);
+  assert(await button('Save').isDisabled());
+  await click('Undo');
+  await check(initial.enter.duration);
+  await click('Reset all');
+  await check(change);
+  await page.reload();
+  await check(change);
+  assert.equal(await button('Restore draft').count(), 0);
+
+  // Another writer updates the file during the edit.
+  await edit(444);
+  const other = await read();
+  other.enter.duration = 245;
+  await writeFile(file, JSON.stringify(other));
+  await click('Save');
+  await notice('changed on disk');
+  await check(444);
+  assert.deepEqual(await read(), other);
+  await click('Review latest settings');
+  await notice('Latest settings loaded');
+  await click('Show saved');
+  await check(245);
+  await click('Show draft');
+  await check(444);
+
+  // Keep editing while a submitted snapshot is in flight.
+  let release, submitted;
+  const paused = new Promise(resolve => { release = resolve; });
+  const pending = new Promise(resolve => { submitted = resolve; });
+  await page.route('**/menu/settings', async route => {
+    submitted();
+    await paused;
+    await route.continue();
+  }, {times: 1});
+  await click('Save');
+  await pending;
+  try { await edit(555); } finally { release(); }
+  await notice('Newer edits remain unsaved');
+  await check(555);
+  assert.equal((await read()).enter.duration, 444);
+  await page.reload();
+  await check(444);
+  await click('Restore draft');
+  await check(555);
+
+  await page.locator('.dl-tuning summary').click();
+  await click('Copy link');
+  const link = await page.evaluate(() => window.copied);
+  assert(link.startsWith(server.url + '#dl='));
+  await click('Reset all');
+  await page.goto(link);
+  await check(444);
+  await click('Load shared draft');
+  await check(555);
+  await click('Undo');
+  await check(444);
+  assert.equal((await read()).enter.duration, 444);
+  await page.goto(new URL('../assets/controls-example.html', import.meta.url).href);
+  const orbits = page.locator('input[type=number]').first();
+  await orbits.fill('70');
+  await orbits.blur();
+  await click('Halo');
+  assert.equal(await orbits.inputValue(), '34');
+  await orbits.fill('44');
+  await orbits.blur();
+  await click('Bloom');
+  assert.equal(await orbits.inputValue(), '70');
+  await page.locator('.dl-tuning summary').click();
+  await page.getByPlaceholder('Preset name').fill('Double');
+  await click('Save preset');
+  const [download] = await Promise.all([page.waitForEvent('download'), click('Export JSON')]);
+  const exported = await readFile(await download.path());
+  await click('Reset all');
+  await click('Recall “Double” to draft');
+  await click('Halo');
+  assert.equal(await orbits.inputValue(), '44');
+  await click('Reset all');
+  const input = page.locator('.dl-tuning input[type=file]');
+  const upload = buffer => input.setInputFiles({name: 'study.json', mimeType: 'application/json', buffer});
+  await upload(Buffer.from('{"id":"another-study"}'));
+  await notice('Incompatible file');
+  assert.equal(await orbits.inputValue(), '34');
+  await upload(exported);
+  await notice('Imported into the draft');
+  assert.equal(await orbits.inputValue(), '44');
+  await click('Undo');
+  assert.equal(await orbits.inputValue(), '34');
+  assert.deepEqual(errors, []);
+  console.log(engine, 'passed project save, failure, stale write, in-flight edits, recovery, sharing, independent variants and presets');
+} finally {
+  await browser?.close();
+  await server?.close();
+  await rm(temp, {recursive: true, force: true});
+}

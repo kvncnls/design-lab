@@ -296,7 +296,7 @@
     function makeNumberField(group, key, labelText, min, max, step) {
       var label = createElement("label", "dl-curve__field");
       var labelTextNode = createElement("span", "dl-curve__field-label", labelText);
-      var input = createElement("input", "dl-curve__input");
+      var input = createElement("input", "dl-curve__input dl-input");
       input.type = "number";
       input.name = uid + "-" + key;
       input.id = uid + "-" + key;
@@ -766,7 +766,7 @@
   function easing(host, {value, baseline, nativeCurve, onChange}) {
     const root = createElement("div", "dl-easing");
     const label = createElement("label", "dl-easing__label", "Easing");
-    const select = createElement("select", "dl-easing__select");
+    const select = createElement("select", "dl-easing__select dl-input");
     const plot = createElement("div", "dl-easing__custom");
     for (const [id, name] of Object.entries({
       native: "Current motion", linear: "Linear", ease: "Ease", "ease-in": "Ease in",
@@ -777,7 +777,7 @@
       select.append(option);
     }
     label.append(select);
-    const reset = baseline !== undefined && createElement("button", "dl-easing__reset", "↺");
+    const reset = baseline !== undefined && createElement("button", "dl-easing__reset dl-button dl-ghost dl-icon", "↺");
     if (reset) {
       reset.type = "button";
       reset.title = "Reset easing to original";

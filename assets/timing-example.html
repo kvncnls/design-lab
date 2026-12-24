@@ -4,66 +4,74 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Save confirmation timing</title>
+<link rel="stylesheet" href="design-system.css">
 <link rel="stylesheet" href="controls.css">
 <link rel="stylesheet" href="curve.css">
 <link rel="stylesheet" href="draft-history.css">
+<link rel="stylesheet" href="variations.css">
+<link rel="stylesheet" href="tuning.css">
 <style>
   * { box-sizing: border-box }
-  body { color:#202020; background:#f8f8f8; font:16px/1.5 system-ui,sans-serif; margin:0; padding:24px; display:grid; min-height:100svh; place-items:center }
+  body { color:var(--dl-ink,#202020); background:var(--dl-page,#f8f8f8); font:16px/1.5 var(--dl-font,system-ui,sans-serif); margin:0; padding:24px; display:grid; min-height:100svh; place-items:center }
   main { width:min(100%,430px); min-width:0 }
-  h1 { font-size:clamp(24px,5vw,32px); line-height:1.15; letter-spacing:-.04em; margin:0 0 12px }
-  p { margin:0 0 24px; color:#555555 }
+  h1 { color:var(--dl-ink,#202020); font-size:clamp(24px,5vw,32px); line-height:1.15; letter-spacing:-.04em; margin:0 0 12px }
+  p { margin:0 0 24px; color:var(--dl-muted,#555555) }
   .preview { min-height:180px; margin-bottom:28px; background:#e2ecdf; border-radius:18px; display:grid; place-items:center }
-  strong { font-size:15px; font-weight:550; padding:14px 20px; color:#fff; background:#204c37; display:flex; align-items:center; gap:10px; border-radius:12px }
+  .preview strong { font-size:15px; font-weight:550; padding:14px 20px; color:#fff; background:#204c37; display:flex; align-items:center; gap:10px; border-radius:12px }
   .duration { display:flex; align-items:center; gap:8px }
   .duration label[for] { margin-right:auto }
-  .duration button { font-size:14px; padding:6px 10px; color:#303030 }
+  .duration button { font-size:14px; padding:4px 10px; color:var(--dl-ink,#303030) }
   .duration button:disabled { visibility:hidden }
   .duration .dl-controls-exact { align-self:center }
-  .duration [role=status] { color:#606060; font-size:13px }
+  .duration [role=status] { color:var(--dl-muted,#606060); font-size:13px }
   @media (max-width: 369px) { .duration [role=status] { position:absolute; clip-path:inset(50%); } }
-  input[type="range"] { display:block; margin:8px 0 16px; width:100%; min-height:34px; accent-color:#303030 }
-  .duration-hint { display:block; margin:-6px 0 20px; color:#606060; font-size:13px }
-  .toolbar { display:flex; flex-wrap:wrap; gap:8px; align-items:center }
-  button { background:transparent; color:inherit; border:1px solid #898989; border-radius:10px; padding:12px 18px; font:inherit; font-weight:550; cursor:pointer }
-  button:hover:enabled { background:#eeeeee }
-  button:disabled { color:#898989; cursor:not-allowed; opacity:.65 }
+  input[type="range"] { display:block; margin:8px 0 16px; width:100%; min-height:var(--dl-control,32px); accent-color:var(--dl-accent,#303030) }
+  .duration-hint { display:block; margin:-6px 0 20px; color:var(--dl-muted,#606060); font-size:13px }
+  .toolbar { margin-bottom: 16px; display:flex; flex-wrap:wrap; gap:8px; align-items:center }
+  button { background:var(--dl-raised,transparent); color:var(--dl-ink,inherit); border:1px solid var(--dl-line-strong,#898989); border-radius:999px; min-height:var(--dl-control,32px); padding:4px 12px; font:500 .8125rem/1.35 var(--dl-font,system-ui,sans-serif); cursor:pointer }
+  button:disabled { color:var(--dl-muted,#898989); cursor:not-allowed; opacity:.65 }
   #easing-editor { margin-bottom:22px }
-  :focus-visible { outline:3px solid #303030; outline-offset:3px }
+  :focus-visible { outline:2px solid var(--dl-focus,#303030); outline-offset:3px }
 </style>
 </head>
-<body>
+<body class="dl-ui" data-dl-page>
 <main>
   <h1>Save confirmation</h1>
   <p>Choose when the message appears and how it fades in.</p>
   <section class="preview" aria-label="Preview"><strong><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M2 9l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>Draft saved</strong></section>
+  <div id="fields">
   <div class="duration">
     <label for="duration">Fade duration</label>
     <span id="duration-status" role="status"></span>
-    <button type="button" id="reset-duration" aria-label="Reset duration to 180 ms" title="Reset duration to 180 ms" disabled>Reset</button>
+    <button class="dl-button dl-ghost" type="button" id="reset-duration" aria-label="Reset duration to 180 ms" title="Reset duration to 180 ms" disabled>Reset</button>
     <label class="dl-controls-exact"><input type="number" id="duration-value" aria-label="Fade duration, exact value in ms"><span>ms</span></label>
   </div>
   <input type="range" id="duration" min="0" max="600" step="1" value="180" aria-describedby="duration-hint" aria-keyshortcuts="ArrowLeft ArrowRight Shift+ArrowLeft Shift+ArrowRight Alt+ArrowLeft Alt+ArrowRight">
   <div class="duration">
     <label for="start">Start time</label>
     <span id="start-status" role="status"></span>
-    <button type="button" id="reset-start" aria-label="Reset start time to 0 ms" title="Reset start time to 0 ms" disabled>Reset</button>
+    <button class="dl-button dl-ghost" type="button" id="reset-start" aria-label="Reset start time to 0 ms" title="Reset start time to 0 ms" disabled>Reset</button>
     <label class="dl-controls-exact"><input type="number" id="start-value" aria-label="Start time, exact value in ms"><span>ms</span></label>
   </div>
   <input type="range" id="start" min="0" max="2000" step="1" value="0" aria-describedby="duration-hint">
   <small class="duration-hint" id="duration-hint">Arrow keys change 10 ms. Hold Shift for 100 ms. Hold Alt or Option for 1 ms.</small>
   <div id="easing-editor"></div>
+  </div>
   <div class="toolbar" role="toolbar" aria-label="Preview controls">
-    <button type="button" id="replay">Replay</button>
+    <button class="dl-button dl-primary" type="button" id="replay">Replay</button>
     <div class="dl-history" role="group" aria-label="Draft history">
       <button type="button" id="undo" aria-keyshortcuts="Meta+Z Control+Z" aria-label="Undo last change" title="Undo with Command or Control Z" disabled>Undo</button>
       <button type="button" id="redo" aria-keyshortcuts="Meta+Shift+Z Control+Shift+Z" aria-label="Redo last change" title="Redo with Shift Command or Shift Control Z" disabled>Redo</button>
     </div>
   </div>
+  <div id="tuning"></div>
 </main>
 <script src="controls.js"></script>
 <script src="curve.js"></script>
 <script src="draft-history.js"></script>
+<script src="draft-recovery.js"></script>
+<script src="variations.js"></script>
+<script src="tuning.js"></script>
 <script>
   const $ = selector => document.querySelector(selector);
   const message = $('.preview strong');
@@ -112,27 +120,17 @@
     replay();
   }
   const editor = DesignLab.easing($('#easing-editor'), {
-    value: draft.easing, nativeCurve: {type: 'bezier', x1: 0, y1: 0, x2: .58, y2: 1},
+    value: draft.easing, baseline: draft.easing, nativeCurve: {type: 'bezier', x1: 0, y1: 0, x2: .58, y2: 1},
     onChange(easing) {
-      edits.edit(() => { draft.easing = easing; });
-      render();
+      edits.edit({...draft, easing});
     }
   });
   $('#easing-editor option[value=native]').textContent = 'Ease out (original)';
-  const edits = DesignLab.draftHistory(document, {
-    undo: $('#undo'), redo: $('#redo'), read: () => draft,
-    apply(snapshot) {
-      draft = snapshot;
-      editor.set(draft.easing);
-      render();
-    }
-  });
   for (const slider of sliders) {
     const key = slider.id;
     function change(next) {
       if (next === draft[key]) return;
-      edits.edit(() => { draft[key] = next; });
-      render();
+      edits.edit({...draft, [key]: next});
     }
     const exact = $('#' + key + '-value');
     setTime[key] = DesignLab.pairRange(slider, exact, change);
@@ -151,6 +149,24 @@
     };
     slider.setAttribute('aria-valuetext', slider.value + ' ms');
   }
+  const edits = DesignLab.tuning($('#tuning'), {
+    id: 'confirmation', scope: document, saved: draft,
+    historyButtons: {undo: $('#undo'), redo: $('#redo')},
+    validate(values) {
+      return Object.keys(values).length === 3 && DesignLab.validEasing(values.easing) &&
+        sliders.every(({id, min, max}) => Number.isInteger(values[id]) && values[id] >= +min && values[id] <= +max);
+    },
+    describe(key) {
+      if (key === 'duration' || key === 'start') return {label: key === 'start' ? 'Start time' : 'Duration', unit: 'ms'};
+      return {label: 'Easing', format: v => v.mode === 'custom' ? JSON.stringify(v.custom) : v.mode || v};
+    },
+    render(values, state) {
+      draft = values;
+      $('#fields').inert = state.comparing;
+      if (state.reason !== 'edit') editor.set(draft.easing);
+      if (state.reason !== 'initial') render();
+    }
+  });
   $('#replay').onclick = replay;
   reduced.addEventListener('change', stop);
   window.addEventListener('pagehide', event => {

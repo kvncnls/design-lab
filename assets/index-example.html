@@ -4,34 +4,35 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Design Lab · Experiments</title>
+  <link rel="stylesheet" href="design-system.css">
   <link rel="stylesheet" href="index-example.css">
   <script defer src="index-example.js"></script>
 </head>
-<body>
+<body class="dl-ui" data-dl-page>
 <main>
   <header>
     <h1>
       <svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="currentColor">
         <path d="M2 23 18 14 34 23 18 32Z"/>
-        <path d="M2 17 18 8 34 17 18 26Z" fill="#888888" stroke="#fafafa" stroke-width="2"/>
-        <path d="M2 11 18 2 34 11 18 20Z" fill="#dedede" stroke="currentColor" stroke-width="1.7"/>
+        <path d="M2 17 18 8 34 17 18 26Z" stroke-width="2"/>
+        <path d="M2 11 18 2 34 11 18 20Z" stroke-width="1.7"/>
       </svg>
       Design Lab
     </h1>
     <label class="search">
       <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-      <input type="search" aria-label="Search experiments" placeholder="Search experiments" autocomplete="off" maxlength="160">
+      <input class="dl-input" type="search" aria-label="Search experiments" placeholder="Search experiments" autocomplete="off" maxlength="160">
     </label>
   </header>
 
   <div class="controls">
-    <div role="group" aria-label="Experiment type">
+    <div class="dl-segments" role="group" aria-label="Experiment type">
       <button type="button" value="all" aria-pressed="true">All <span></span></button>
       <button type="button" value="tool" aria-pressed="false">Tools <span></span></button>
       <button type="button" value="prototype" aria-pressed="false">Prototypes <span></span></button>
     </div>
-    <select id="category" aria-label="Category"><option value="">All categories</option></select>
-    <select id="order" aria-label="Sort by">
+    <select class="dl-input" id="category" aria-label="Category"><option value="">All categories</option></select>
+    <select class="dl-input" id="order" aria-label="Sort by">
       <option value="newest">Newest first</option>
       <option value="oldest">Oldest first</option>
       <option value="name">A–Z</option>
@@ -41,7 +42,7 @@
 
   <div class="summary">
     <p role="status" aria-atomic="true"></p>
-    <button type="button" id="clear" hidden>Clear filters</button>
+    <button class="dl-button dl-ghost" type="button" id="clear" hidden>Clear filters</button>
   </div>
   <div id="results"></div>
   <noscript>Enable JavaScript to browse the examples or open them from the Design Lab README.</noscript>

@@ -6,13 +6,29 @@
 }
 .dl-motion .dl-controls-panel { gap: .5rem; }
 .dl-motion-bar { display: flex; gap: .5rem; align-items: center; margin-bottom: .25rem; }
-.dl-motion-bar strong { margin-inline-end: auto; font-size: 1rem; }
-.dl-motion-bar button:disabled { opacity: .45; cursor: default; }
-.dl-motion-bar button:enabled:hover { background: var(--dl-soft, #f5f5f5); }
-.dl-motion .dl-controls-numeric { align-items: center; gap: .65rem; }
+.dl-motion-bar strong { margin-inline-end: auto; font-size: .875rem; }
+.dl-motion-bar .dl-button { padding-inline: 8px; }
+.dl-motion-bar strong { color: var(--dl-ink, #202020); }
+.dl-motion .dl-controls-numeric { align-items: center; gap: var(--dl-space-2, 8px); }
 .dl-motion .dl-controls-numeric .dl-controls-label {
   grid-template-columns: 4.5rem minmax(0, 1fr);
   align-items: center;
 }
 .dl-motion .dl-controls-exact { align-self: center; }
+
+/* Keep the complete numeric row usable on a narrow phone. The reset remains
+   in the row and the exact value keeps enough width for a decimal entry. */
+@media (max-width: 360px) {
+  .dl-motion { gap: 1rem; }
+  .dl-motion .dl-controls-numeric { column-gap: .35rem; }
+  .dl-motion .dl-controls-numeric .dl-controls-label {
+    grid-template-columns: minmax(3.75rem, auto) minmax(0, 1fr);
+    gap: .3rem;
+  }
+  .dl-motion .dl-controls-numeric.dl-controls-row-resettable {
+    grid-template-columns: minmax(0, 1fr) max-content max-content;
+  }
+  .dl-motion .dl-controls-exact { padding-inline: 4px; gap: .1rem; }
+  .dl-motion .dl-controls-exact input { width: 4.2ch; }
+}
 .dl-motion .dl-controls-label select { width: calc(100% - 4.875rem); }

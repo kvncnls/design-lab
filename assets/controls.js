@@ -18,25 +18,33 @@
       exact.inputMode = [exact.min, exact.step].every(v => Number.isInteger(Number(v))) ? 'numeric' : 'decimal';
     }
 
+    slider.classList.add('dl-range');
+    function paint() {
+      const span = Number(exact.max) - Number(exact.min);
+      const progress = span > 0 ? (slider.valueAsNumber - Number(exact.min)) / span : 0;
+      slider.style.setProperty('--dl-progress', (progress * 100) + '%');
+    }
     function set(value) {
       slider.value = value;
+      paint();
       // Preserve a trailing decimal and the caret during a live edit.
       if (exact.valueAsNumber !== slider.valueAsNumber) exact.value = slider.value;
     }
     function commit() {
       const previous = slider.value;
       // A native range clamps and snaps to the closest legal step.
-      if (Number.isFinite(exact.valueAsNumber)) slider.value = exact.value;
+      if (Number.isFinite(exact.valueAsNumber)) set(exact.value);
       exact.value = slider.value;
       if (previous !== slider.value) onChange(slider.valueAsNumber);
     }
     slider.addEventListener('input', () => {
+      paint();
       exact.value = slider.value;
       onChange(slider.valueAsNumber);
     });
     exact.addEventListener('input', () => {
       if (!exact.validity.valid || !Number.isFinite(exact.valueAsNumber)) return;
-      slider.value = exact.value;
+      set(exact.value);
       onChange(slider.valueAsNumber);
     });
     exact.addEventListener('change', commit);
@@ -177,10 +185,10 @@
     const controller = new AbortController();
     const listen = (target, type, fn) => target.addEventListener(type, fn, {signal: controller.signal});
     const bar = make('div', 'dl-controls-bar');
-    const trigger = make('button', 'dl-controls-button', title);
-    const handle = make('button', 'dl-controls-handle');
-    const minimize = make('button', 'dl-controls-button dl-controls-minimize');
-    const hide = make('button', 'dl-controls-button', 'Hide');
+    const trigger = make('button', 'dl-controls-button dl-button', title);
+    const handle = make('button', 'dl-controls-handle dl-button dl-ghost');
+    const minimize = make('button', 'dl-controls-button dl-controls-minimize dl-button dl-ghost dl-icon');
+    const hide = make('button', 'dl-controls-button dl-button dl-ghost', 'Hide');
     trigger.type = handle.type = minimize.type = hide.type = 'button';
     panel.popover = 'auto';
     trigger.popoverTargetElement = hide.popoverTargetElement = panel;
@@ -228,7 +236,7 @@
   }
 
   function viewSwitch(body, board) {
-    const group = make('div', 'dl-controls-view');
+    const group = make('div', 'dl-controls-view dl-segments');
     group.setAttribute('role', 'group');
     group.setAttribute('aria-label', 'Study view');
     const canvas = make('button', '', 'Canvas');
@@ -252,13 +260,13 @@
 
   // Each mount owns its DOM. The caller owns the draft and any saved settings.
   lab.controls = function controls(host, {
-    fields = [], values = {}, baseline, onChange = () => {},
+    fields = [], values = {}, baseline, onChange = () => {}, links = [],
     placement = 'inline', title = 'Controls', shortcut, canvas
   }) {
     if (canvas && !['onViewChange', 'back', 'preview'].every(name => typeof canvas[name] === 'function')) {
       throw new TypeError('Pass the canvas board or the journey’s viewer.board to the view switch.');
     }
-    const root = make('div', 'dl-controls');
+    const root = make('div', 'dl-controls dl-ui');
     const panel = make('div', 'dl-controls-panel');
     panel.setAttribute('role', 'group');
     panel.setAttribute('aria-label', title);
@@ -268,9 +276,12 @@
 
     const state = Object.create(null);
     // Keep a private snapshot so editing a caller-owned baseline cannot change what reset means.
-    const original = baseline && typeof baseline === 'object' ? {...baseline} : null;
+    // `setBaseline` replaces this snapshot after a successful save.
+    let original = baseline && typeof baseline === 'object' ? {...baseline} : null;
+    let baselineName = 'original';
     const bindings = new Map();
     const groups = new Map();
+    const fieldSpecs = new Map();
     for (const field of fields) {
       const { key, label, type, unit = '', group } = field;
       if (!key || !label || bindings.has(key)) throw new Error('Give each control a unique key and a label.');
@@ -295,8 +306,10 @@
       } else {
         input.type = type;
       }
+      if (['text', 'select', 'color'].includes(type)) input.classList.add('dl-input');
       const numeric = type === 'range';
       const toggle = type === 'checkbox';
+      fieldSpecs.set(key, {type, min: field.min, max: field.max, unit});
       let nudgeSteps;
       let exact;
       if (numeric) {
@@ -331,27 +344,46 @@
       }
 
       let reset;
-      if (original && Object.hasOwn(original, key)) {
-        check(original[key]);
-        reset = make('button', 'dl-controls-reset', '↺');
+      function installReset() {
+        if (reset || !original || !Object.hasOwn(original, key)) return;
+        reset = make('button', 'dl-controls-reset dl-button dl-ghost dl-icon', '↺');
         reset.type = 'button';
         reset.setAttribute('aria-label', `Reset ${label}`);
-        reset.title = `Reset ${label} to original`;
+        reset.title = `Reset ${label} to ${baselineName}`;
         reset.onclick = () => {
           input.focus({preventScroll: true});
-          edit(original[key]);
+          // A property reset is intentionally independent: linked fields keep
+          // their edits and are not pulled along by this one-field action.
+          edit(original[key], false);
         };
         row.classList.add('dl-controls-row-resettable');
         row.append(reset);
       }
-      function updateModified() {
+      function removeReset() {
         if (!reset) return;
+        reset.remove();
+        reset = null;
+        row.classList.remove('dl-controls-row-resettable');
+      }
+      if (original && Object.hasOwn(original, key)) {
+        check(original[key]);
+        installReset();
+      }
+      function updateModified() {
+        if (!reset || !original || !Object.hasOwn(original, key)) {
+          row.classList.remove('dl-controls-row-modified');
+          for (const el of [input, exact]) {
+            if (el) el.removeAttribute('aria-description');
+          }
+          return;
+        }
         const changed = state[key] !== original[key];
         row.classList.toggle('dl-controls-row-modified', changed);
         reset.disabled = !changed;
+        reset.title = `Reset ${label} to ${baselineName}`;
         for (const el of [input, exact]) {
           if (!el) continue;
-          if (changed) el.setAttribute('aria-description', 'Modified from original');
+          if (changed) el.setAttribute('aria-description', `Modified from ${baselineName}`);
           else el.removeAttribute('aria-description');
         }
       }
@@ -366,10 +398,14 @@
         state[key] = toggle ? input.checked : numeric ? input.valueAsNumber : input.value;
         updateModified();
       }
-      function edit(value) {
+      function edit(value, linked = true) {
+        if (linked) {
+          applyEdit(key, value);
+          return;
+        }
         const last = state[key];
         sync(value);
-        if (last !== state[key]) onChange({...state}, key);
+        if (last !== state[key]) onChange({...state}, key, true);
       }
 
       function arrowEdit(event) {
@@ -394,18 +430,85 @@
       const initial = Object.hasOwn(values, key) ? values[key] : field.value;
       check(initial);
       sync(initial);
-      bindings.set(key, {check, sync});
+      bindings.set(key, {check, sync, installReset, removeReset, updateModified});
     }
+
+    // Each opt-in pair has a single mapping in both directions. Resets bypass it.
+    const pairs = new Map();
+    for (const {keys, mode = 'same', ratio = 1, offset = 0, enabled} of links) {
+      if (!Array.isArray(keys) || keys.length !== 2 || keys[0] === keys[1] ||
+          keys.some(k => !bindings.has(k) || pairs.has(k))) {
+        throw new Error('Each link needs two distinct, unpaired controls.');
+      }
+      const [a, b] = keys;
+      const left = fieldSpecs.get(a), right = fieldSpecs.get(b);
+      if (!['same', 'mirror', 'proportional'].includes(mode) || left.type !== right.type ||
+          (mode !== 'proportional' && left.unit !== right.unit) ||
+          (mode !== 'same' && left.type !== 'range') ||
+          !Number.isFinite(ratio) || !ratio || !Number.isFinite(offset)) {
+        throw new Error('Check the linked controls, units and mapping.');
+      }
+      function pair(from, target, source, dest, reverse) {
+        function map(value) {
+          if (mode === 'same') return value;
+          if (mode === 'proportional') return reverse ? (value - offset) / ratio : value * ratio + offset;
+          const progress = (value - source.min) / (source.max - source.min);
+          return dest.min + (1 - progress) * (dest.max - dest.min);
+        }
+        pairs.set(from, {target, map, enabled});
+      }
+      pair(a, b, left, right, false);
+      pair(b, a, right, left, true);
+    }
+
+    function applyEdit(key, value) {
+      if (state[key] === value) return;
+      const pair = pairs.get(key);
+      if (pair && (pair.enabled?.() ?? true)) {
+        const partner = bindings.get(pair.target);
+        const other = pair.map(value);
+        try { partner.check(other); }
+        catch {
+          bindings.get(key).sync(state[key]);
+          return;
+        }
+        partner.sync(other);
+      }
+      bindings.get(key).sync(value);
+      onChange({...state}, key);
+    }
+
+    function checkValues(next) {
+      for (const [key, binding] of bindings) {
+        if (Object.hasOwn(next, key)) binding.check(next[key]);
+      }
+    }
+
     const unmountPanel = floating ? floatingPanel(root, panel, body, title, shortcut) : null;
     const unmountSwitch = canvas ? viewSwitch(body, canvas) : null;
     host.append(root);
     return {
       body,
+      checkValues,
       set(next) {
-        // Validate every field first so a bad preset cannot partially update the view.
-        const keys = Object.keys(next).filter(key => bindings.has(key));
-        for (const key of keys) bindings.get(key).check(next[key]);
-        for (const key of keys) bindings.get(key).sync(next[key]);
+        checkValues(next);
+        for (const [key, binding] of bindings) {
+          if (Object.hasOwn(next, key)) binding.sync(next[key]);
+        }
+      },
+      setBaseline(next, label = 'saved') {
+        if (next != null && (typeof next !== 'object' || Array.isArray(next))) {
+          throw new TypeError('baseline must be an object or null.');
+        }
+        const candidate = next == null ? null : {...next};
+        if (candidate) checkValues(candidate);
+        original = candidate;
+        baselineName = candidate ? label : 'original';
+        for (const [key, binding] of bindings) {
+          if (candidate && Object.hasOwn(candidate, key)) binding.installReset();
+          else binding.removeReset();
+          binding.updateModified();
+        }
       },
       destroy() {
         unmountSwitch?.();

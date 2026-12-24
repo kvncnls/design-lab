@@ -1,0 +1,16 @@
+{
+  "enter": {
+    "duration": 270,
+    "start": 0,
+    "stagger": 50,
+    "blur": 4,
+    "easing": "ease-out"
+  },
+  "exit": {
+    "duration": 180,
+    "start": 0,
+    "stagger": 33,
+    "blur": 4,
+    "easing": "ease-in"
+  }
+}

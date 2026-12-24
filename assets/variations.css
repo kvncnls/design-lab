@@ -1,11 +1,13 @@
 .dl-var {
   box-sizing: border-box;
   width: min(100%, 34rem);
+  color-scheme: var(--dl-scheme, light dark);
   color: var(--dl-ink, #202020);
   background: var(--dl-surface, #ffffff);
   border: 1px solid var(--dl-line, #dedede);
-  border-radius: 0.8rem;
+  border-radius: var(--dl-radius, 10px);
   font: inherit;
+  font-family: var(--dl-font, inherit);
   line-height: 1.35;
   padding: 1rem;
 }
@@ -28,7 +30,7 @@
 
 .dl-var button:focus-visible,
 .dl-var input:focus-visible {
-  outline: 2px solid var(--dl-accent, #303030);
+  outline: 2px solid var(--dl-focus, var(--dl-accent, #303030));
   outline-offset: 2px;
 }
 
@@ -77,16 +79,16 @@
 .dl-var__field {
   align-items: center;
   border: 1px solid transparent;
-  border-radius: 0.5rem;
+  border-radius: var(--dl-radius-sm, 6px);
   display: grid;
-  gap: 0.5rem;
+  gap: var(--dl-space-2, 8px);
   grid-template-columns: minmax(0, 1fr) auto auto;
-  min-height: 2.1rem;
+  min-height: var(--dl-control, 32px);
   padding: 0.2rem 0.35rem;
 }
 
 .dl-var__field--selected {
-  background: var(--dl-soft, #f4f4f4);
+  background: var(--dl-hover, var(--dl-soft, #f4f4f4));
   border-color: var(--dl-line, #dedede);
 }
 
@@ -99,7 +101,7 @@
   display: inline-flex;
   min-width: 0;
   gap: .5rem;
-  min-height: 2rem;
+  min-height: var(--dl-control, 32px);
   cursor: pointer;
 }
 
@@ -120,6 +122,7 @@
 
 .dl-var__value {
   color: var(--dl-muted, #606060);
+  font-family: var(--dl-mono, ui-monospace, monospace);
   font-size: 0.75rem;
   max-width: 9rem;
   min-width: 0;
@@ -131,23 +134,31 @@
 
 .dl-var__button,
 .dl-var__lock {
-  background: var(--dl-surface, #ffffff);
+  background: var(--dl-raised, var(--dl-surface, #ffffff));
   border: 1px solid var(--dl-line, #dedede);
-  border-radius: 0.4rem;
+  border-radius: var(--dl-radius-sm, 6px);
   font-size: 0.76rem;
-  min-height: 2rem;
+  min-height: var(--dl-control, 32px);
   padding: 0.35rem 0.65rem;
+  transition: background-color var(--dl-feedback, 150ms) var(--dl-ease, ease), border-color var(--dl-feedback, 150ms) var(--dl-ease, ease), color var(--dl-feedback, 150ms) var(--dl-ease, ease);
 }
 
 .dl-var__button:hover,
 .dl-var__lock:hover {
-  border-color: var(--dl-accent, #303030);
+  border-color: var(--dl-line-strong, var(--dl-accent, #303030));
+  background: var(--dl-hover, var(--dl-soft, #f4f4f4));
 }
 
 .dl-var .dl-var__button--accent {
   background: var(--dl-accent, #303030);
   border-color: var(--dl-accent, #303030);
-  color: var(--dl-surface, #fff);
+  color: var(--dl-on-accent, var(--dl-surface, #fff));
+}
+
+.dl-var .dl-var__button--accent:hover {
+  background: var(--dl-accent, #303030);
+  border-color: var(--dl-accent, #303030);
+  color: var(--dl-on-accent, var(--dl-surface, #fff));
 }
 
 .dl-var__field--locked .dl-var__lock {
@@ -161,7 +172,7 @@
   align-items: center;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: var(--dl-space-2, 8px);
 }
 
 .dl-var__actions {
@@ -173,10 +184,10 @@
 }
 
 .dl-var__name {
-  background: var(--dl-surface, #ffffff);
+  background: var(--dl-raised, var(--dl-surface, #ffffff));
   border: 1px solid var(--dl-line, #dedede);
-  border-radius: 0.4rem;
-  min-height: 2rem;
+  border-radius: var(--dl-radius-sm, 6px);
+  min-height: var(--dl-field, 36px);
   min-width: 0;
   padding: 0.35rem 0.6rem;
   width: min(100%, 14rem);
@@ -194,9 +205,9 @@
   align-items: center;
   background: var(--dl-soft, #f4f4f4);
   border: 1px solid var(--dl-line, #dedede);
-  border-radius: 0.55rem;
+  border-radius: var(--dl-radius-sm, 6px);
   display: flex;
-  gap: 0.65rem;
+  gap: var(--dl-space-2, 8px);
   justify-content: space-between;
   min-width: 0;
   padding: 0.55rem;
@@ -205,7 +216,7 @@
 .dl-var__snapshot-details {
   align-items: center;
   display: flex;
-  gap: 0.55rem;
+  gap: var(--dl-space-2, 8px);
   min-width: 0;
 }
 
@@ -221,15 +232,15 @@
 }
 
 .dl-var__snapshot-actions .dl-var__button {
-  min-height: 1.8rem;
+  min-height: var(--dl-control, 32px);
   padding: 0.25rem 0.5rem;
 }
 
 .dl-var__thumbnail {
   align-items: center;
-  background: var(--dl-surface, #ffffff);
+  background: var(--dl-raised, var(--dl-surface, #ffffff));
   border: 1px solid var(--dl-line, #dedede);
-  border-radius: 0.35rem;
+  border-radius: var(--dl-radius-sm, 6px);
   display: flex;
   flex: 0 0 3.25rem;
   height: 2.25rem;
@@ -279,11 +290,11 @@
 }
 
 @media (pointer: coarse) {
-  .dl-var__pick { min-height: 2.75rem; }
+  .dl-var__pick { min-height: var(--dl-control, 44px); }
   .dl-var__button,
   .dl-var__lock,
   .dl-var__name {
-    min-height: 2.75rem;
+    min-height: var(--dl-field, 44px);
   }
 
   .dl-var__pick input {
@@ -291,5 +302,5 @@
     width: 1.25rem;
   }
   .dl-var__name { font-size: 1rem; }
-  .dl-var__snapshot-actions .dl-var__button { min-height: 2.75rem; }
+  .dl-var__snapshot-actions .dl-var__button { min-height: var(--dl-control, 44px); }
 }

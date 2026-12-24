@@ -1,21 +1,14 @@
-.dl-history {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+.dl-history { display: inline-flex; align-items: center; gap: var(--dl-space-1, 4px); }
+.dl-button.dl-history-action { font-size: 0; gap: 0; }
+.dl-history-action::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3 2.5 7.5 7 12 M3 7.5h8a6 6 0 0 1 6 6v2'/%3E%3C/svg%3E") center / contain no-repeat;
 }
-.dl-history button {
-  min-height: 40px;
-  padding: 7px 12px;
-  border: 1px solid var(--dl-line, #b0b0b0);
-  border-radius: 8px;
-  background: transparent;
-  color: inherit;
-  font: 540 .9rem/1.35 system-ui, sans-serif;
-  cursor: pointer;
-}
-.dl-history button:hover:enabled { background: var(--dl-soft, #f4f4f4) }
-.dl-history button:disabled { opacity: .5; cursor: default }
-.dl-history button:focus-visible { outline: 2px solid var(--dl-accent, #303030); outline-offset: 2px }
-@media (pointer: coarse) {
-  .dl-history button { min-height: 44px }
+.dl-history-action[data-history=Redo]::before { transform: scaleX(-1); }
+@media (forced-colors: active) {
+  .dl-history-action::before { forced-color-adjust: none; background-color: ButtonText; }
+  .dl-history-action:disabled::before { background-color: GrayText; }
 }

@@ -4,13 +4,21 @@ Aim for the shortest time to a usable experiment. Start with a meaningful action
 
 ## Adjust one value
 
-The [Save confirmation example](../assets/timing-example.html) isolates a one-way fade. Even here, show duration, easing and start time. Include stagger for groups. For two-way motion, show [Enter and Exit](tune.md#tune-enter-and-exit) together. Add a reset or [draft history](history.md#undo-and-redo) when recovery is part of the question. Three small conveniences fit beside the value.
+The [Save confirmation example](../assets/timing-example.html) isolates a one-way fade. Even here, show duration, easing and start time. Include stagger for groups. For two-way motion, show [Enter and Exit](tune.md#tune-enter-and-exit) together. For reusable tuning, include reset and [draft history](history.md#undo-and-redo). Three small conveniences fit beside the value.
 
 - **Precision.** Always show a labeled number field beside each slider. Let people type a sign or decimal point without interrupting the edit. Apply valid values live and restore the last valid value if the field is left empty. Use a practical arrow-key step. Shift moves ten ordinary steps. Alt/Option moves by the smallest legal step. For a 10 ms nudge and a 1 ms minimum step, those are 100 ms and 1 ms. Respect limits and precision. Keep left and right arrows available for text navigation in the field.
-- **Modified indicator.** Compare against an independent original captured at the start. Show a word or reset symbol and expose the change to assistive technology. Avoid layout shifts. Keep the original stable across selection, preset recall, undo and redo. A separate saved version can change without moving this baseline.
-- **Individual reset.** Label the property and restore its original value in one undoable edit. Preserve unrelated edits and return focus to the control. Hide or disable reset when unchanged. Recompute dependent values without breaking links.
+- **Modified indicator.** Compare against the latest saved values, or the original in an offline study. Show a word or reset symbol and expose the change to assistive technology. Avoid layout shifts. Keep the original stable across selection, preset recall, undo and redo. Update the reset baseline only after a confirmed save or refresh.
+- **Individual reset.** Label the property and restore its baseline value in one undoable edit. Preserve unrelated edits and return focus to the control. Hide or disable reset when unchanged. Recompute dependent values without breaking links.
 
 Use native controls or pass only the relevant baseline keys to [controls.js](../assets/controls.js). For example, use `step: 1, nudge: 5` for a percentage. Try both ends, a fine change, a reset and an undo. Verify that another edited value survives.
+
+## Preview and link related values
+
+Show what a property controls. In [Orbit](../assets/controls-example.html), both thumbnails and the large preview use the same drawing function. In motion, preview the actual sequence with its timing. Keep miniatures close to the controls when the subject is hard to see. Skip redundant previews when the effect is already clear.
+
+Keep independent values by default. Offer a visible link only for a meaningful relationship, with the property, both targets and an off state. For adjacent numeric controls, `links: [{keys: ['left', 'right'], mode: 'mirror'}]` in [controls.js](../assets/controls.js) reverses the normalized range. Use `same` for matching values or `proportional` with `ratio: 2` for a second value twice the first. Use disjoint pairs. Pass `enabled: () => linkToggle.checked` in the pair to follow a checkbox. Allow edits from either side. Validate both before applying. Keep unrelated fields and resets independent.
+
+For a pair of motion inspectors, [Menu motion](../assets/menu-example.js) links just the selected property on the next edit. Switching the link on or off leaves both values in place. A linked gesture is one undo step. Resetting one field changes only that field.
 
 ## Compare at the same instant
 

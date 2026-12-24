@@ -4,31 +4,55 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Orbit study · Design Lab</title>
+  <link rel="stylesheet" href="design-system.css">
   <link rel="stylesheet" href="controls.css">
+  <link rel="stylesheet" href="draft-history.css">
+  <link rel="stylesheet" href="variations.css">
+  <link rel="stylesheet" href="tuning.css">
   <style>
-    body { margin: 0; color: #202020; background: #f7f7f7; font: 15px/1.5 system-ui, sans-serif; }
+    body { margin: 0; font: 15px/1.5 var(--dl-font); }
     main { min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto;
       gap: 1rem; padding: clamp(16px, 4vw, 40px); box-sizing: border-box; }
     h1, p { margin: 0; }
     h1 { font-size: 1.25rem; letter-spacing: -.04em; }
     header { display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
-    svg { display: block; width: min(100%, 74dvh); margin: auto; }
-    p { color: #606060; font-size: .875rem; max-width: 54ch; text-wrap: pretty; }
+    .variants { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .variants button { display: grid; justify-items: center; gap: 4px; padding: 8px; color: var(--dl-ink); background: var(--dl-raised); border: 1px solid var(--dl-line); border-radius: var(--dl-radius); cursor: pointer; font: inherit; }
+    .dl-controls .variants button[aria-pressed=true] { border-color: currentColor; background: var(--dl-soft); }
+    .variants svg { width: 64px; height: 64px; }
+    .dl-var__thumbnail svg { width: 50%; }
+    main > svg { display: block; width: min(100%, 74dvh); margin: auto; }
+    p { color: var(--dl-muted); font-size: .875rem; max-width: 54ch; text-wrap: pretty; }
+    @media (min-width: 800px) {
+      main:has(:popover-open .dl-controls-body:not([hidden])) > svg { width: min(74dvh, 100% - 350px); margin-left: max(0px, (100% - 350px - 74dvh) / 2); }
+    }
     @media (max-width: 520px) { header { align-items: start; } }
   </style>
+  <script defer src="gallery-theme.js"></script>
 </head>
-<body>
+<body data-dl-page>
   <main>
     <header><h1>Orbit study</h1><div id="settings"></div></header>
     <svg viewBox="-250 -250 500 500" fill="none" role="img" aria-label="A rosette of overlapping elliptical orbits"></svg>
     <p>Drag Settings or tap its title to switch sides. Use the minus button to minimize it. Select Settings<span id="shortcut"> or press <kbd></kbd></span> to hide or show the panel.</p>
   </main>
   <script src="controls.js"></script>
+  <script src="draft-history.js"></script>
+  <script src="draft-recovery.js"></script>
+  <script src="variations.js"></script>
+  <script src="tuning.js"></script>
   <script>
     const host = document.querySelector('#settings');
     const art = document.querySelector('svg');
     const baseline = {count: 56, width: 62, offset: 61, ink: '#c83c20'};
-    function draw({count, width, offset, ink}) {
+    const saved = {Bloom: baseline, Halo: {count: 34, width: 88, offset: 8, ink: '#4546ab'}};
+    const names = Object.keys(saved);
+    let active = names[0], session;
+    const drawn = new WeakMap();
+    function draw(art, {count, width, offset, ink}) {
+      const key = [count, width, offset, ink].join('/');
+      if (drawn.get(art) === key) return;
+      drawn.set(art, key);
       art.setAttribute('stroke', ink);
       art.replaceChildren(...Array.from({length: count}, (_, i) => {
         const ring = document.createElementNS(art.namespaceURI, 'ellipse');
@@ -42,16 +66,73 @@
     const shortcut = 'Shift+H';
     document.querySelector('#shortcut').hidden = !shortcut;
     document.querySelector('#shortcut kbd').textContent = shortcut;
-    DesignLab.controls(host, {
-      title: 'Settings', placement: 'floating', shortcut, baseline, onChange: draw,
-      fields: [
+    const fields = [
         {key: 'count', label: 'Orbits', type: 'range', min: 4, max: 96, value: baseline.count},
         {key: 'width', label: 'Radius', type: 'range', min: 12, max: 110, value: baseline.width},
         {key: 'offset', label: 'Offset', type: 'range', min: 0, max: 105, value: baseline.offset},
         {key: 'ink', label: 'Ink', type: 'color', value: baseline.ink}
-      ]
+    ];
+    function validate(values) {
+      return Object.keys(values).length === names.length && names.every(name => {
+        const entry = values[name];
+        return entry && Object.keys(entry).length === fields.length && fields.every(({key, type, min, max}) =>
+          type === 'color' ? typeof entry[key] === 'string' && /^#[a-f0-9]{6}$/i.test(entry[key]) :
+            Number.isInteger(entry[key]) && entry[key] >= min && entry[key] <= max);
+      });
+    }
+    const panel = DesignLab.controls(host, {
+      title: 'Settings', placement: 'floating', shortcut, baseline, fields,
+      onChange(next) { session.edit({...session.draft, [active]: next}); }
     });
-    draw(baseline);
+    const rows = panel.body.querySelectorAll('.dl-controls-row');
+    const variants = document.createElement('div');
+    variants.className = 'variants';
+    panel.body.prepend(variants);
+    const footer = document.createElement('div');
+    panel.body.append(footer);
+    function miniature(parent) {
+      const svg = art.cloneNode(false);
+      svg.removeAttribute('aria-label');
+      svg.setAttribute('aria-hidden', 'true');
+      svg.setAttribute('stroke-width', 3);
+      parent.append(svg);
+      return svg;
+    }
+    const previews = names.map(name => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      const svg = miniature(button);
+      button.append(name);
+      variants.append(button);
+      button.onclick = () => { active = name; showVariant(); };
+      return {name, button, svg};
+    });
+    let display;
+    function showVariant() {
+      panel.setBaseline(saved[active], 'original');
+      panel.set(display[active]);
+      draw(art, display[active]);
+      for (const {name, button, svg} of previews) {
+        button.setAttribute('aria-pressed', String(name === active));
+        draw(svg, display[name]);
+      }
+    }
+    session = DesignLab.tuning(footer, {
+      id: 'orbit', scope: document, saved, validate, share: true,
+      describe(path) {
+        const [name, key] = path.split('.');
+        return {label: name + ' · ' + fields.find(field => field.key === key).label};
+      },
+      thumbnail(parent, values) { for (const name of names) draw(miniature(parent), values[name]); },
+      render(values, state) {
+        display = values;
+        rows.forEach(row => { row.inert = state.comparing; });
+        showVariant();
+      }
+    });
+    window.addEventListener('pagehide', event => {
+      if (!event.persisted) { session.destroy(); panel.destroy(); }
+    });
     if (matchMedia('(min-width: 800px)').matches) host.querySelector('.dl-controls-button')?.click();
   </script>
 </body>

@@ -4,16 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Menu motion · Design Lab</title>
+  <link rel="stylesheet" href="design-system.css">
   <link rel="stylesheet" href="controls.css">
   <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="draft-history.css">
+  <link rel="stylesheet" href="variations.css">
+  <link rel="stylesheet" href="tuning.css">
   <link rel="stylesheet" href="menu-example.css">
   <script defer src="controls.js"></script>
   <script defer src="motion.js"></script>
+  <script defer src="draft-history.js"></script>
+  <script defer src="draft-recovery.js"></script>
+  <script defer src="variations.js"></script>
+  <script defer src="menu-settings.js"></script>
+  <script defer src="tuning.js"></script>
   <script defer src="menu-example.js"></script>
+  <script defer src="gallery-theme.js"></script>
 </head>
-<body>
+<body data-dl-page>
 <main>
-  <h1>Menu motion</h1>
+  <header><h1>Menu motion</h1><div id="lab-entry"></div></header>
   <p>The menu opens from the bottom and closes from the top. Compare Original with Replay after an edit.</p>
   <section id="preview" aria-label="Palette preview" data-palette="dawn">
     <svg aria-hidden="true" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice">
@@ -54,20 +64,35 @@
   <div id="motion-tools" role="group" aria-label="Motion preview tools">
     <div class="rate-control">
       <span class="tool-label" id="rate-label">Playback rate</span>
-      <div id="playback-rate" role="group" aria-labelledby="rate-label">
+      <div id="playback-rate" class="dl-segments" role="group" aria-labelledby="rate-label">
         <button type="button" data-rate="1" aria-pressed="true">1×</button>
         <button type="button" data-rate=".5" aria-pressed="false">½×</button>
         <button type="button" data-rate=".25" aria-pressed="false">¼×</button>
       </div>
     </div>
     <div class="copy-control">
-      <button type="button" id="copy-changes">Copy changes</button>
-      <textarea id="copy-preview" aria-label="Preview-only prompt" rows="5" readonly hidden></textarea>
+      <button type="button" id="copy-changes" class="dl-button">Copy changes</button>
+      <textarea id="copy-preview" class="dl-input" aria-label="Preview-only prompt" rows="5" readonly hidden></textarea>
       <p id="copy-status" role="status" aria-live="polite"></p>
+    </div>
+    <div id="motion-link" role="group" aria-labelledby="motion-link-title">
+      <label class="motion-link-property">
+        <strong id="motion-link-title">Link Enter and Exit</strong>
+        <select id="link-property" class="dl-input" aria-label="Link Enter and Exit">
+          <option value="">Off</option>
+          <option value="duration">Duration</option>
+          <option value="start">Start time</option>
+          <option value="stagger">Stagger</option>
+          <option value="blur">Blur</option>
+          <option value="easing">Easing</option>
+        </select>
+      </label>
     </div>
   </div>
   <div id="settings"></div>
   <p id="reduced" hidden>Reduced motion is on. Replay shows the final state immediately.</p>
+  <p id="project-status" role="status" aria-live="polite" hidden></p>
+  <footer id="lab-footer" aria-label="Design Lab tools"></footer>
 </main>
 </body>
 </html>

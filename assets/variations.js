@@ -27,7 +27,10 @@
   }
 
   function button(label, className) {
-    var element = makeElement('button', className || 'dl-var__button', label);
+    var classes = className || 'dl-var__button';
+    classes += ' dl-button';
+    if (classes.includes('dl-var__button--accent')) classes += ' dl-primary';
+    var element = makeElement('button', classes, label);
     element.type = 'button';
     return element;
   }
@@ -225,6 +228,7 @@
 
     if (storageEnabled) snapshots = readStored();
 
+    var presetsOnly = options.presetsOnly === true;
     var panel = makeElement('section', 'dl-var');
     var titleId = 'dl-var-title-' + String(Date.now()) + '-' + String(Math.random()).slice(2);
     panel.setAttribute('aria-labelledby', titleId);
@@ -234,7 +238,7 @@
     title.id = titleId;
     header.appendChild(title);
     header.appendChild(makeElement('p', 'dl-var__intro', 'Choose fields to vary, then keep the result as a named snapshot.'));
-    panel.appendChild(header);
+    if (!presetsOnly) panel.appendChild(header);
 
     var fieldsSection = makeElement('section', 'dl-var__section');
     var fieldsHeading = makeElement('h3', 'dl-var__heading', 'Fields');
@@ -282,32 +286,33 @@
     actions.appendChild(shuffleButton);
     actions.appendChild(resetButton);
     fieldsSection.appendChild(actions);
-    panel.appendChild(fieldsSection);
+    if (!presetsOnly) panel.appendChild(fieldsSection);
 
     var snapshotsSection = makeElement('section', 'dl-var__section dl-var__snapshots');
-    var snapshotsHeading = makeElement('h3', 'dl-var__heading', 'Named snapshots');
+    var snapshotsHeading = makeElement('h3', 'dl-var__heading', presetsOnly ? 'Browser presets' : 'Named snapshots');
+    if (presetsOnly) snapshotsHeading.id = titleId;
     snapshotsSection.appendChild(snapshotsHeading);
     var form = makeElement('form', 'dl-var__save');
     form.noValidate = true;
     var nameInput = documentRef.createElement('input');
     nameInput.type = 'text';
-    nameInput.className = 'dl-var__name';
-    nameInput.placeholder = 'Snapshot name';
+    nameInput.className = 'dl-var__name dl-input';
+    nameInput.placeholder = presetsOnly ? 'Preset name' : 'Snapshot name';
     nameInput.maxLength = 80;
-    nameInput.setAttribute('aria-label', 'Snapshot name');
-    var saveButton = button('Save snapshot', 'dl-var__button');
+    nameInput.setAttribute('aria-label', nameInput.placeholder);
+    var saveButton = button(presetsOnly ? 'Save preset' : 'Save snapshot', 'dl-var__button');
     saveButton.type = 'submit';
     form.appendChild(nameInput);
     form.appendChild(saveButton);
     snapshotsSection.appendChild(form);
     var list = makeElement('ul', 'dl-var__list');
-    list.setAttribute('aria-label', 'Named snapshots');
+    list.setAttribute('aria-label', snapshotsHeading.textContent);
     snapshotsSection.appendChild(list);
-    var noSnapshots = makeElement('p', 'dl-var__empty', 'No snapshots yet.');
+    var noSnapshots = makeElement('p', 'dl-var__empty', presetsOnly ? 'No presets yet.' : 'No snapshots yet.');
     snapshotsSection.appendChild(noSnapshots);
     panel.appendChild(snapshotsSection);
 
-    var status = makeElement('p', 'dl-var__status', 'Ready. Select fields to vary.');
+    var status = makeElement('p', 'dl-var__status', presetsOnly ? 'Reuse a name to update its preset.' : 'Ready. Select fields to vary.');
     status.setAttribute('role', 'status');
     status.setAttribute('aria-live', 'polite');
     panel.appendChild(status);
@@ -398,6 +403,12 @@
         remove.setAttribute('data-id', entry.id);
         remove.setAttribute('aria-label', 'Remove “' + entry.name + '”');
         rowActions.appendChild(recall);
+        if (presetsOnly) {
+          var rename = button('Rename', 'dl-var__button');
+          rename.setAttribute('aria-label', 'Rename “' + entry.name + '”');
+          rename.onclick = function () { renamePreset(entry, row, rename); };
+          rowActions.appendChild(rename);
+        }
         rowActions.appendChild(remove);
         row.appendChild(rowActions);
         list.appendChild(row);
@@ -420,10 +431,39 @@
       return null;
     }
 
+    function renamePreset(entry, row, trigger) {
+      const editor = makeElement('form', 'dl-var__save');
+      const input = nameInput.cloneNode();
+      input.value = entry.name;
+      input.setAttribute('aria-label', 'New preset name');
+      const confirm = button('Rename', 'dl-var__button');
+      confirm.type = 'submit';
+      const cancel = button('Cancel', 'dl-var__button');
+      const content = [...row.children];
+      cancel.onclick = () => { row.replaceChildren(...content); trigger.focus(); };
+      editor.onkeydown = event => { if (event.key === 'Escape') cancel.click(); };
+      editor.onsubmit = event => {
+        event.preventDefault();
+        const name = input.value.trim();
+        if (!name || snapshots.some(item => item !== entry && item.name === name)) {
+          setStatus('Choose a unique preset name.');
+          input.focus();
+          return;
+        }
+        entry.name = name;
+        renderSnapshots();
+        setStatus(writeStored() ? 'Renamed “' + name + '” in this browser.' : 'Renamed for this session.');
+        nameInput.focus();
+      };
+      editor.append(input, confirm, cancel);
+      row.replaceChildren(editor);
+      input.select();
+    }
+
     function saveSnapshot() {
       var name = String(nameInput.value || '').trim().slice(0, 80);
       if (!name) {
-        setStatus('Enter a snapshot name first.');
+        setStatus(presetsOnly ? 'Enter a preset name first.' : 'Enter a snapshot name first.');
         nameInput.focus();
         return;
       }

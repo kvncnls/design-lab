@@ -1,12 +1,12 @@
 # Drafts, presets and sharing
 
-For a quick adjustment, keep a draft in memory. Add only the capabilities needed to answer the question. A direct edit, replay and property reset can be enough. When there are saved settings, initialize **Draft** as an independent copy of **Saved**. Use the [variations module](tooling.md#add-only-the-behavior-needed) for locks, shuffling or a preset gallery.
+A direct adjustment can stay in memory. For reusable tuning, start with the [shared footer](tooling.md#keep-a-tuning-session). It combines undo, reset, comparison and change review. Keep presets and sharing behind one disclosure. When there are saved settings, initialize **Draft** as an independent copy of **Saved**. Use the [variations module](tooling.md#add-only-the-behavior-needed) for locks, shuffling or a preset gallery.
 
 Use [rounds](rounds.md) to preserve relationships between alternatives. A branch creates a separate draft. Undo revises the current draft. A preset recalls exact values. Keep past rounds accessible when a new edit clears redo.
 
 ## Undo and redo
 
-Add draft history when several edits, linked values or costly recovery make it useful. Reuse the project’s undo stack or the [browser helper](tooling.md#draft-history). When history is present, offer visible **Undo** and **Redo** toolbar buttons with correct disabled states. Support **Command/Ctrl+Z** and **Shift+Command/Ctrl+Z** within the experiment. A simple preview can retain native undo or a property reset without a toolbar. Leave text, number and editable content shortcuts to the browser.
+Include draft history for multi-control tuning, linked values or costly recovery. Reuse the project’s undo stack or the [browser helper](tooling.md#draft-history). When history is present, offer visible **Undo** and **Redo** toolbar buttons with correct disabled states. Support **Command/Ctrl+Z** and **Shift+Command/Ctrl+Z** within the experiment. A simple preview can retain native undo or a property reset without a toolbar. Leave text, number and editable content shortcuts to the browser.
 
 Capture the previous draft once. Preview every input and commit the final change once per gesture, including a drag, trim, linked slider, numeric entry or curve-handle edit. Finish the gesture on release or interruption. Keep no-ops out of history. A new committed edit clears redo. Bound the in-memory history.
 

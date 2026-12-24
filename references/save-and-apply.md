@@ -18,6 +18,16 @@ Check what the product reads. Writing to a live settings or asset path can immed
 
 If the deliverable is a demo, preserve the controls and sample states its audience needs. For example, a learner may need to replay a lesson while only the designer needs the timing inspector. Try the handoff without the lab open.
 
+## Connect a project file
+
+For reusable tuning inside a project, provide **Save** to one explicitly named settings file. Prefer an existing reader and writer. When the product has no settings file, keep a lab-only configuration and identify it as such. Use one renderer and the same schema in the lab and its intended consumer. Keep the UI, storage and writer in development. If saving is unavailable, offer export and import.
+
+Try the [local example](../assets/serve-lab.mjs) with `node assets/serve-lab.mjs` from the Design Lab folder. Open [Menu motion](http://127.0.0.1:4173/lab/menu/). It uses a [shared validator](../assets/menu-settings.js) and the [project store](../assets/project-store.mjs). **Save** updates only [menu.config.json](../assets/menu.config.json). When adapting it, copy the relevant pieces into the host project and point them at that project’s own configuration.
+
+- `GET /lab/menu/settings` returns `{values, revision, path}`. The path is project-relative. Start the [tuning session](tooling.md#keep-a-tuning-session) with those validated values.
+- `PUT` to the same endpoint accepts only `{values, revision}` and returns the confirmed values, revision and path. Read the current revision inside the serialized write. Reject stale revisions with HTTP 409.
+- On conflict, keep the draft, load the newer saved version on request and show the differences. Require another explicit save to replace it. When the file feeds a live component, identify that component before the designer saves.
+
 ## Hand off exact values
 
 Offer **Copy prompt** when someone wants to continue in another chat or tool. Generate it from the selected snapshot. Include the intended action, project-relative target, direction, changed values with units, constraints to preserve and a check for success. For generated artwork include the seed, mode and required context or attach the [portable snapshot](history.md). Omit secrets, personal data, local machine paths and preview-only controls.
@@ -44,3 +54,5 @@ Keep reusable product code and its settings together. Let both the product and l
 ## Test without changing real settings
 
 Use an intercepted request for the browser flow and a temporary destination for writer tests. Adjust a value, compare Saved and Draft and confirm no write. Fail the first save, verify the draft survives, retry and check the reported path. Reload against the test data and reproduce the result. Cover invalid input, foreign origins and production requests to the actual write method. Confirm rejected attempts leave the target unchanged.
+
+Run `node --test tests/project-store.test.mjs` for the example writer. With Playwright available, `node tests/tuning.browser.mjs chromium` or `node tests/tuning.browser.mjs webkit` checks the full save and recovery flow against a temporary project, then exercises independent Orbit drafts, presets and JSON import. Set `PLAYWRIGHT_MODULE` to an existing Playwright module path if needed.
