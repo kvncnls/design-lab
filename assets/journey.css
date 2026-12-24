@@ -1,5 +1,12 @@
-.dl-route { height: 100%; display: flex; flex-direction: column; gap: 12px; }
-.dl-route__tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.dl-route {
+  color: var(--dl-ink, #202020);
+  display: flex;
+  flex-direction: column;
+  gap: var(--dl-space-3, 12px);
+  height: 100%;
+  font-family: var(--dl-font, system-ui, sans-serif);
+}
+.dl-route__tools { align-items: center; display: flex; flex-wrap: wrap; gap: var(--dl-space-3, 12px); }
 .dl-route__tools[hidden],
 .dl-route .dl-board--solo .dl-route__connector,
 .dl-route .dl-board--solo .dl-route__actions,
@@ -7,30 +14,90 @@
 .dl-route .dl-board--solo .dl-board__content { height: auto; }
 .dl-route .dl-board--solo .dl-board__item { max-width: calc(100cqi - 24px); overflow: clip; }
 .dl-route__connector {
-  position: absolute; left: 0; top: 50%; width: 1px; height: 1px; overflow: visible;
-  pointer-events: none; fill: none; stroke: #606060; stroke-width: 2.5;
-  stroke-linejoin: round; stroke-linecap: round;
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--dl-line-strong, #606060);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
 }
-.dl-route__path { margin: 0; font: 600 14px/1.5 system-ui,sans-serif; overflow-wrap: anywhere; }
-.dl-route__coverage { margin: 0; font: 13px/1.5 system-ui,sans-serif; color: #555; }
-.dl-route__tools button, .dl-route__actions button {
-  font: 550 13px/1.35 system-ui, sans-serif; cursor: pointer; border: 0; text-align: left;
+.dl-route__path {
+  margin: 0;
+  font: 600 13px/1.5 var(--dl-font, system-ui, sans-serif);
+  overflow-wrap: anywhere;
 }
-.dl-route__tools button { padding: 10px 15px; border-radius: 8px; color: white; background: #303030; }
-.dl-route__tools button:hover { background: #171717; }
+.dl-route__coverage {
+  margin: 0;
+  color: var(--dl-muted, #555);
+  font: 12px/1.5 var(--dl-font, system-ui, sans-serif);
+}
+.dl-route__tools button,
+.dl-route__actions button {
+  box-sizing: border-box;
+  cursor: pointer;
+  font: 500 12px/1.35 var(--dl-font, system-ui, sans-serif);
+  text-align: left;
+}
+.dl-route__tools button {
+  min-height: var(--dl-control, 32px);
+  padding: 4px 12px;
+  border: 1px solid var(--dl-accent, #303030);
+  border-radius: 999px;
+  background: var(--dl-accent, #303030);
+  color: var(--dl-on-accent, #fff);
+}
+.dl-route__tools button:hover { box-shadow: inset 0 0 0 100px var(--dl-hover, #ffffff20); }
 .dl-route__tools button:disabled { opacity: .55; cursor: default; }
 .dl-route__canvas { min-height: 240px; flex: 1; }
-.dl-route__source { padding: 11px 14px; height: 40px; font: 500 13px/18px system-ui,sans-serif; color: #555; box-sizing: border-box; }
+.dl-route__source {
+  box-sizing: border-box;
+  height: 40px;
+  padding: 11px 14px;
+  color: var(--dl-muted, #555);
+  font: 500 12px/18px var(--dl-font, system-ui, sans-serif);
+}
 .dl-route__preview { overflow: auto; overscroll-behavior: contain; }
 .dl-route__actions {
-  height: 112px; padding: 6px 9px; font: 13px/1.5 system-ui,sans-serif; color: #555;
-  box-sizing: border-box; overflow: auto; overscroll-behavior: contain;
+  box-sizing: border-box;
+  height: 112px;
+  padding: var(--dl-space-1, 4px) var(--dl-space-2, 8px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: var(--dl-muted, #555);
+  font: 12px/1.5 var(--dl-font, system-ui, sans-serif);
 }
 .dl-route__actions > * {
-  display: flex; justify-content: space-between; align-items: baseline; gap: 6px;
-  width: 100%; box-sizing: border-box; padding: 6px; border-radius: 5px; overflow-wrap: anywhere;
+  align-items: baseline;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--dl-space-1, 4px);
+  overflow-wrap: anywhere;
+  padding: var(--dl-space-1, 4px);
+  border-radius: var(--dl-radius-sm, 6px);
+  width: 100%;
 }
-.dl-route__actions > button { background: transparent; color: #303030; text-decoration: underline; text-underline-offset: 3px; }
-.dl-route__actions > button:hover { background: #f4f4f4; }
-.dl-route__actions > * > :last-child { font: 12px/1.4 system-ui,sans-serif; color: #606060; }
-.dl-route__tools :focus-visible, .dl-route__actions :focus-visible { outline: 3px solid #303030; outline-offset: 1px; }
+.dl-route__actions > button {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--dl-ink, #303030);
+  min-height: 28px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.dl-route__actions > button:hover { background: var(--dl-hover, #f4f4f4); }
+.dl-route__actions > * > :last-child {
+  color: var(--dl-muted, #606060);
+  font: 11px/1.4 var(--dl-font, system-ui, sans-serif);
+}
+.dl-route__tools :focus-visible,
+.dl-route__actions :focus-visible {
+  outline: 2px solid var(--dl-focus, #303030);
+  outline-offset: 2px;
+}

@@ -5,6 +5,11 @@
   // Only edits explicitly wrapped in edit() enter this experiment's history.
   lab.draftHistory = function draftHistory(scope, {read, apply, undo, redo, onCommit}) {
     const past = [], future = [];
+    for (const [button, action] of [[undo, 'Undo'], [redo, 'Redo']]) {
+      button.classList.add('dl-button', 'dl-ghost', 'dl-icon', 'dl-history-action');
+      button.dataset.history = action;
+      if (!button.title) button.title = action;
+    }
     const controller = new AbortController();
     const listen = (target, type, handler, capture = false) =>
       target.addEventListener(type, handler, {signal: controller.signal, capture});
@@ -63,6 +68,7 @@
       listen(window, type, e => { if (e.pointerId === pointer) finish(); }, true);
     }
     listen(window, 'blur', finish);
+    listen(window, 'pagehide', finish);
     listen(scope, 'focusout', e => { if (typing(e.target)) commit(); });
     listen(scope, 'change', e => { if (typing(e.target)) commit(); });
     listen(undo, 'click', back);
@@ -75,6 +81,6 @@
       else back();
     });
     update();
-    return {edit, destroy: () => controller.abort()};
+    return {edit, commit, destroy: () => controller.abort()};
   };
 })();

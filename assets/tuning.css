@@ -1,0 +1,49 @@
+.dl-tuning {
+  border-top: 1px solid var(--dl-line, #dedede);
+  color: var(--dl-ink, #202020);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  container: dl-tuning / inline-size;
+  gap: .5rem;
+  padding-block-start: .75rem;
+  font-size: .8125rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.dl-tuning [hidden], .dl-tuning-line:empty, .dl-tuning-note:empty,
+.dl-tuning > div:has(> .dl-draft-recovery[hidden]) { display: none !important; }
+.dl-tuning-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; }
+.dl-tuning-actions .dl-tuning-line:first-child { flex: 1 0 17rem; max-width: 100%; }
+.dl-tuning-actions .dl-tuning-line:last-child { flex: 0 1 auto; }
+.dl-tuning-copy { justify-self: start; }
+.dl-tuning .dl-draft-recovery { padding-block-end: .5rem; }
+.dl-tuning .dl-draft-recovery p { margin: 0 0 .5rem; color: inherit; font-size: inherit; }
+.dl-draft-recovery__actions, .dl-tuning-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--dl-space-1, 4px); }
+.dl-tuning .dl-tuning-primary { margin-inline-start: auto; }
+.dl-tuning-actions .dl-button:not(.dl-icon) { padding-inline: 10px; }
+@container dl-tuning (min-width: 36rem) {
+  .dl-tuning-actions .dl-tuning-line:first-child { display: contents; }
+  .dl-tuning-actions .dl-tuning-line:last-child { margin-inline-start: auto; }
+  .dl-tuning .dl-tuning-primary { order: 1; margin-inline-start: 0; }
+}
+.dl-tuning summary:focus-visible { outline: 2px solid var(--dl-focus, #202020); outline-offset: 2px; }
+.dl-tuning-note { font-size: .78rem; color: var(--dl-muted, #595959); }
+.dl-tuning summary { cursor: pointer; font-weight: 550; padding-block: .4rem; }
+.dl-tuning details[open] { display: block; }
+.dl-tuning .dl-var { border: 0; padding: .85rem 0 0; width: 100%; background: transparent; }
+.dl-tuning .dl-var__name { flex: 1 1 8rem; }
+.dl-tuning textarea { box-sizing: border-box; width: 100%; min-height: 6rem; margin-top: .5rem; font: inherit; color: inherit; }
+.dl-tuning-diff .dl-tuning-line {
+  display: grid;
+  grid-template-columns: minmax(0,1.4fr) repeat(2, minmax(0,1fr)) var(--dl-control, 32px);
+  font-size: .78rem;
+  font-variant-numeric: tabular-nums;
+  border-top: 1px solid var(--dl-line, #dedede);
+  padding: .35rem 0;
+}
+.dl-tuning-diff .dl-tuning-line button { width: 100%; font-size: 1rem; padding: 0; }
+@media (pointer: coarse) {
+  .dl-tuning summary { min-height: 44px; box-sizing: border-box; }
+  .dl-tuning summary { padding-block: .75rem; }
+  .dl-tuning .dl-var__name { font-size: 1rem; }
+}

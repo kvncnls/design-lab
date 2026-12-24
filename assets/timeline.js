@@ -84,7 +84,18 @@
     function add(parent, tag, part, text) {
       const el = document.createElement(tag);
       el.className = 'dl-time__' + part;
-      if (tag === 'button') el.type = 'button';
+      if (tag === 'button') {
+        el.type = 'button';
+        if (part.startsWith('button') || part.startsWith('speed-button')) {
+          el.classList.add('dl-button');
+          if (part.includes('--primary')) el.classList.add('dl-primary');
+        }
+        if (part === 'reset') el.classList.add('dl-button', 'dl-ghost', 'dl-icon');
+        if (part === 'inspect') el.classList.add('dl-button', 'dl-ghost');
+      }
+      if (tag === 'input' && (part === 'readout' || part === 'number')) {
+        el.classList.add('dl-input');
+      }
       if (text != null) el.textContent = text;
       parent.append(el);
       return el;
@@ -116,6 +127,7 @@
     add(label, 'span', 'scrub-title', 'Playhead');
     const scrub = add(label, 'input', 'scrub');
     Object.assign(scrub, {type: 'range', min: 0, max: duration, step: 1});
+    scrub.classList.add('dl-range');
     scrub.setAttribute('aria-label', 'Timeline playhead');
     const exact = add(label, 'label', 'playhead-exact');
     const clock = add(exact, 'input', 'readout');
@@ -166,6 +178,7 @@
         if (clock.valueAsNumber !== ms) clock.value = ms;
       }
       scrub.value = ms;
+      scrub.style.setProperty('--dl-progress', percent(ms));
       scrub.setAttribute('aria-valuetext', ms + ' ms');
       clock.setAttribute('aria-valuetext', ms + ' ms');
       for (const node of nodes) node.head.style.left = percent(ms);

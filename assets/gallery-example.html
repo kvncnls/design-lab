@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-dl-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Component gallery · Design Lab</title>
+  <link rel="stylesheet" href="design-system.css">
+  <link rel="stylesheet" href="controls.css">
+  <link rel="stylesheet" href="draft-history.css">
+  <link rel="stylesheet" href="variations.css">
+  <link rel="stylesheet" href="tuning.css">
+  <link rel="stylesheet" href="gallery-example.css">
+  <script defer src="controls.js"></script>
+  <script defer src="draft-history.js"></script>
+  <script defer src="draft-recovery.js"></script>
+  <script defer src="variations.js"></script>
+  <script defer src="tuning.js"></script>
+  <script defer src="gallery-example.js"></script>
+</head>
+<body data-dl-page class="dl-ui">
+  <header>
+    <a href="index-example.html">
+      <svg aria-hidden="true" width="26" height="26" viewBox="0 0 36 36" fill="currentColor">
+        <path d="M2 23 18 14 34 23 18 32Z"/>
+        <path d="M2 17 18 8 34 17 18 26Z" fill="var(--dl-muted)" stroke="var(--dl-page)" stroke-width="2"/>
+        <path d="M2 11 18 2 34 11 18 20Z" fill="var(--dl-soft)" stroke="currentColor" stroke-width="1.7"/>
+      </svg>
+      Design Lab
+    </a>
+    <div id="themes" class="dl-segments" role="group" aria-label="Appearance">
+      <button value="system" aria-pressed="true">System</button>
+      <button value="light" aria-pressed="false">Light</button>
+      <button value="dark" aria-pressed="false">Dark</button>
+    </div>
+  </header>
+  <main>
+    <h1>Component gallery</h1>
+    <p>Adjust the drawing, compare your edits and switch themes without losing your draft.</p>
+    <section class="study" aria-label="Line study">
+      <figure>
+        <svg id="drawing" role="img" aria-label="A spiral of nested contours" viewBox="-220 -200 440 400"></svg>
+        <figcaption><span>Line study</span><output id="count"></output></figcaption>
+      </figure>
+      <div class="inspector">
+        <h2>Shape</h2>
+        <div id="editor"></div>
+        <div id="footer"></div>
+      </div>
+    </section>
+    <section class="specimens" aria-label="Foundations">
+      <div>
+        <h2>Surfaces</h2>
+        <div class="surfaces">
+          <span>Page</span><span>Surface</span><span>Raised</span><span>Floating</span>
+        </div>
+      </div>
+      <div>
+        <h2>Fields and actions</h2>
+        <form>
+          <label for="name">Drawing name</label>
+          <div class="actions">
+            <input class="dl-input dl-form" id="name" value="Line study" maxlength="40" aria-describedby="hint">
+            <button class="dl-button dl-primary" type="submit">Rename</button>
+            <button class="dl-button" type="reset">Cancel</button>
+          </div>
+          <p id="hint" role="status">Enter a new name to update the caption.</p>
+        </form>
+      </div>
+    </section>
+    <section class="tools" aria-label="More components">
+      <div class="actions">
+        <h2>Tools in context</h2>
+        <select id="tool" class="dl-input" aria-label="Choose a study">
+          <option value="menu-example.html">Enter and Exit</option>
+          <option value="example.html">Timeline and curves</option>
+          <option value="journey-example.html">Canvas and Preview</option>
+          <option value="feedback-example.html">Feedback pins</option>
+          <option value="controls-example.html">Floating controls</option>
+          <option value="measure-example.html">Measurement</option>
+          <option value="poster-example.html">Design rounds</option>
+        </select>
+        <a class="dl-button" href="menu-example.html" target="_blank" rel="noopener">Open study ↗</a>
+      </div>
+      <iframe title="Enter and Exit" src="menu-example.html" loading="eager"></iframe>
+    </section>
+  </main>
+</body>
+</html>

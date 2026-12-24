@@ -14,6 +14,7 @@ For coordinated effects, see how [Ripple](../assets/example.js) connects the [ti
 
 | Decision | Files to copy into the development preview | Use |
 | --- | --- | --- |
+| Keep tuning across sessions | [Tuning footer](#keep-a-tuning-session) | Compare, undo, review changes, recover, save and share one draft |
 | Tune several values | [controls.js](../assets/controls.js) and [controls.css](../assets/controls.css) | Labeled inputs, exact numbers, optional groups and a floating panel you can drag, minimize or hide |
 | Tune a reveal or both directions | [motion.js](../assets/motion.js) and [motion.css](../assets/motion.css) with controls.js and controls.css | [Enter and Exit](#connect-enter-and-exit) with independent sliders, easing, replay and reset |
 | Edit an easing or spring | [curve.js](../assets/curve.js) and [curve.css](../assets/curve.css) | Current motion, named presets, custom curves and playback marker |
@@ -24,7 +25,7 @@ For coordinated effects, see how [Ripple](../assets/example.js) connects the [ti
 | Keep and revisit alternatives | [variations.js](../assets/variations.js) and [variations.css](../assets/variations.css) | Locks, selected changes, named snapshots and optional thumbnails |
 | Branch from a favorite | [rounds.js](../assets/rounds.js) | [Rounds](rounds.md) with protected source choices, independent drafts and validated import |
 
-Load each chosen script and its stylesheet, if provided, before mounting. Load the curve module before the timeline so every clip has editable easing. Keep the [standard motion controls](tune.md#motion-controls-for-every-animation) visible in all motion studies. For a single offline HTML file, inline the files in `<style>` and `<script>`. In an app, use the existing development-only path and mount after the host exists. Avoid imports from the installation path. Call each instance’s `destroy()` when its view unmounts.
+Load [design-system.css](../assets/design-system.css) first, then the selected scripts and stylesheets before mounting. Load the curve module before the timeline so every clip has editable easing. Keep the [standard motion controls](tune.md#motion-controls-for-every-animation) visible in all motion studies. For a single offline HTML file, inline the files in `<style>` and `<script>`. In an app, use the existing development-only path and mount after the host exists. Avoid imports from the installation path. Call each instance’s `destroy()` when its view unmounts.
 
 ## Inspect, arrange or review
 
@@ -41,6 +42,7 @@ Load only the relevant scripts. For example, measuring a color needs no canvas. 
 ## Connect a draft
 
 ```html
+<link rel="stylesheet" href="design-system.css">
 <link rel="stylesheet" href="controls.css">
 <div id="inspector"></div>
 <script src="controls.js"></script>
@@ -70,6 +72,32 @@ Pass a stable `baseline` object to enable [individual reset and modified indicat
 
 Keep one plain draft. When recalling a preset, update the draft, call `panel.set(draft)`, `editor.set(draft.curve)` or `timeline.setClips(draft.clips)` for the mounted tools, then refresh the preview. These setters do not emit edits. Apply the same validation to restored data as to any [import](history.md#share-an-experiment).
 
+## Keep a tuning session
+
+For a reusable inspector, start from [Orbit](../assets/controls-example.html) or [Menu motion](../assets/menu-example.js). Reuse existing project tools if they already cover these actions. Put the footer under the controls. Load [draft-history.js](../assets/draft-history.js), [draft-recovery.js](../assets/draft-recovery.js), [variations.js](../assets/variations.js) and [tuning.js](../assets/tuning.js), plus [draft-history.css](../assets/draft-history.css), [variations.css](../assets/variations.css) and [tuning.css](../assets/tuning.css).
+
+```js
+// Use a project adapter only when a development route is available.
+const project = await DesignLab.projectSettings('/lab/menu/settings');
+project.usage = 'Menu study only';
+const session = DesignLab.tuning(footer, {
+  id: 'menu-motion', scope: study, project, saved: project.values,
+  validate: DesignLab.menuSettings.valid,
+  render(values, {saved, comparing}) {
+    panel.setBaseline(saved);
+    panel.set(values);
+    fieldsHost.inert = comparing;
+    renderMenu(values);
+  }
+});
+```
+
+Use a stable project and study ID. Set `version` when the schema changes. Keep `scope` around this study’s controls and footer, leaving preview actions accessible during comparison. In the example above, `panel` is a mounted motion inspector. In its `onChange(direction, next)` call `session.edit({...session.draft, [direction]: next})`. For flat fields pass the complete next object directly. The session invokes `render` immediately. Read the supplied values there. Call `session.destroy()` on unmount.
+
+Keep one output object per variant, keyed by stable ID. Keep selection, panel layout, play speed and links outside it. Use `describe(path)` to return `{label, unit}` for changes, and `thumbnail(element, values)` for visual presets. Set `share: true` only for non-sensitive studies with a stable HTTP path. A link offers an explicit import into the draft. See [history and sharing](history.md).
+
+For standalone work omit `project` and supply the starting values as `saved`. This gives **Show original** and **Export JSON**. If a [project reader](save-and-apply.md#connect-a-project-file) fails, report it and keep export available using known good defaults. Never report a project save from a local preset or download.
+
 ## Connect Enter and Exit
 
 Load controls.js before motion.js and include both stylesheets. Mount in an inline inspector or in the existing [floating panel](#move-floating-controls). Start with the component’s own values. The [menu example](../assets/menu-example.js) uses the same renderer for manual toggles and replay.
@@ -91,6 +119,8 @@ const motion = DesignLab.motionControls(panel.body, {
 For a one-way reveal, supply just `saved.enter`, for example `{enter: {duration: 180, start: 0, easing: 'ease-out'}}`. An exit-only effect can supply just `saved.exit`. Supply both for two-way motion and use the same shape for the saved and draft objects. Each direction gets its own controls. The menu uses `{duration: 270, start: 0, stagger: 50, blur: 4, easing: 'ease-out'}` on entry and `{duration: 180, start: 0, stagger: 33, blur: 4, easing: 'ease-in'}` on exit.
 
 Duration, start time and easing are always available. The [starting ranges](tune.md#choose-useful-ranges) expand to fit longer timings or a larger blur. Use nonnegative values in ms or px with up to three decimal places. Older settings without `start` open at 0 ms. Include `stagger` for groups, even if it starts at zero. Delay each item by `start + rank * stagger` ms, counting from rank zero in playback order. For a single item, use `start` alone. Include `blur` in px where supported. The helper includes each direction’s original CSS easing alongside standard choices. Use the [curve editor](#connect-easing-to-the-preview) for custom curves or springs.
+
+Use `motion.set(values)` for a silent refresh and `motion.setBaseline(saved)` after a confirmed save. **Original** keeps the opening snapshot. Per-field and per-direction resets use the latest baseline. For optional links, `onChange(direction, values, key, isReset)` identifies the property. Skip propagation on reset. See the [menu’s wiring](../assets/menu-example.js).
 
 Read the latest draft on real open and close. Implement `replayMenu` to start **Enter** closed and **Exit** open, without running the opposite transition first. The controls call `onChange` during input and `onReplay` on commit, replay or reset. For a comparison, pass `onReplayOriginal(direction, original)` to add **Original** beside **Replay**. Render the supplied settings once from the same endpoint, leaving the draft intact. Keep each layout’s pair in its own draft. Call `motion.destroy()` before mounting a different pair or destroying the parent panel.
 
@@ -169,6 +199,6 @@ Snapshots stay in memory by default. The Ripple study explicitly saves named sna
 
 ## Style the tuning tools
 
-Use the host font and neutral grays throughout the lab, from the index and prototype badges to feedback pins and selection overlays. Scope the editor’s `--dl-ink`, `--dl-muted`, `--dl-line`, `--dl-surface` and `--dl-soft` to its controls. Keep `--dl-accent` neutral too, with charcoal on light surfaces or a light gray on dark ones. Set native control accents, links, hover states, focus rings and curves explicitly so browser defaults and product colors don’t tint the tools.
+Use the [shared design system](design-system.md) for the index, panels, controls and review tools. See the [gallery](../assets/gallery-example.html) for working examples. Scope styles to the editor and keep its theme independent from the preview.
 
-Distinguish selected tracks, active handles and modified values with outlines, contrast and visible labels. Make the playhead readable across the empty track and filled clips. Preserve colors in artwork, swatches, preset thumbnails and the actual product. Check keyboard focus and narrow widths. Keep the tools outside the [production build](workspace.md).
+Distinguish selected tracks, active handles and modified values with outlines, contrast and visible labels. Make the playhead readable across empty tracks and filled clips. Check keyboard focus and narrow widths. Keep the tools outside the [production build](workspace.md).

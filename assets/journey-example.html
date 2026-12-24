@@ -4,18 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Room booking journey</title>
+<link rel="stylesheet" href="design-system.css">
 <link rel="stylesheet" href="canvas.css">
 <link rel="stylesheet" href="controls.css">
 <link rel="stylesheet" href="journey.css">
 <style>
   * { box-sizing:border-box }
-  body { margin:0; padding:clamp(14px,3vw,48px); background:#fafafa; color:#202020; font:15px/1.5 system-ui,sans-serif }
+  body { margin:0; padding:clamp(14px,3vw,48px); background:var(--dl-page,#fafafa); color:var(--dl-ink,#202020); font:15px/1.5 var(--dl-font,system-ui,sans-serif) }
   main { max-width:1280px; margin:auto }
   header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px }
   h1 { font-weight:665; font-size:clamp(28px,4vw,40px); letter-spacing:-.045em; margin:0; line-height:1.15 }
-  main > p { max-width:76ch; color:#606060; margin:12px 0 24px }
+  main > p { max-width:76ch; color:var(--dl-muted,#606060); margin:12px 0 24px }
   #map { height:clamp(632px,72svh,860px) }
-  .room { background:#f2f4f8; padding:16px; height:100%; display:flex; flex-direction:column; justify-content:space-between; gap:8px; color:#1d3053 }
+  .room { background:#f2f4f8; color:#1d3053; color-scheme:light; padding:16px; height:100%; display:flex; flex-direction:column; justify-content:space-between; gap:8px }
   .room[data-step=reserved] { background:#e2f1e8; color:#164932 }
   .room[data-step=conflict] { background:#fff0dc; color:#7a340b }
   .room h2 { margin:0; font-size:20px; letter-spacing:-.04em; line-height:1.2 }
@@ -28,10 +29,11 @@
   .room button:hover { background:#122b56 }
   .room :focus-visible { outline:3px solid #315ef8; outline-offset:2px }
   .room [data-title] { font-size:20px; font-weight:650; line-height:1.2; overflow-wrap:anywhere }
-  .legend { margin-top:16px; font-size:14px; max-width:90ch }
+  .legend { color:var(--dl-muted,#606060); margin-top:16px; font-size:14px; max-width:90ch }
 </style>
+<script defer src="gallery-theme.js"></script>
 </head>
-<body>
+<body class="dl-ui" data-dl-page>
 <main>
   <header><h1>Room booking journey</h1><div id="settings"></div></header>
   <p>Open Design Lab to switch between Canvas and Preview. Try 11:00 to see how a booking conflict works. No room is actually reserved.</p>

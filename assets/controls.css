@@ -1,26 +1,23 @@
 .dl-controls {
-  --text: var(--dl-ink, #202020);
-  --border: var(--dl-line, #dedede);
-  color: var(--text);
   min-width: 0;
-  font: inherit;
-  font-size: .875rem;
-  line-height: 1.4;
+  color: var(--dl-ink, #202020);
+  font: 400 .8125rem/1.4 var(--dl-font, system-ui);
+  font-variant-numeric: tabular-nums;
   accent-color: var(--dl-accent, #303030);
 }
 .dl-controls *, .dl-controls-panel { box-sizing: border-box; }
 .dl-controls-panel, .dl-controls-panel details[open] {
   display: grid;
-  gap: 1.1rem;
+  gap: var(--dl-space-4, 16px);
   min-width: 0;
 }
 .dl-controls-panel[popover]:not(:popover-open) { display: none; }
 .dl-controls-panel[popover] {
-  color: var(--text);
-  background: var(--dl-surface, #fff);
-  padding: 1.15rem;
-  border: 1px solid var(--border);
-  border-radius: 16px;
+  color: var(--dl-ink, #202020);
+  background: var(--dl-floating, #fff);
+  padding: var(--dl-space-4, 16px);
+  border: 1px solid var(--dl-line, #dedede);
+  border-radius: var(--dl-radius-lg, 16px);
   width: min(21rem, 100% - 24px);
   max-height: calc(100dvh - 32px);
   position: fixed;
@@ -29,11 +26,11 @@
   overflow: hidden;
   inset: 16px 12px auto auto;
   margin: 0;
-  box-shadow: 0 10px 40px #00000019, 0 2px 6px #0000000c;
+  box-shadow: var(--dl-shadow, 0 10px 40px #0002);
 }
 .dl-controls-body {
   display: grid;
-  gap: 1.1rem;
+  gap: var(--dl-space-4, 16px);
   min-height: 0;
   overflow: auto;
   overscroll-behavior: contain;
@@ -49,7 +46,7 @@
   display: flex;
   flex: 1;
   align-items: center;
-  gap: .6rem;
+  gap: var(--dl-space-2, 8px);
   text-align: start;
   font-weight: 600;
   overflow-wrap: anywhere;
@@ -73,7 +70,7 @@
   justify-content: center;
   gap: .5rem;
 }
-.dl-controls button { -webkit-tap-highlight-color: #80808030; }
+
 .dl-controls-button kbd {
   color: var(--dl-muted, #606060);
   font: inherit;
@@ -82,7 +79,7 @@
   overflow-wrap: anywhere;
 }
 .dl-controls .dl-controls-minimize {
-  min-width: 34px;
+  min-width: var(--dl-control, 32px);
   padding: 0;
 }
 .dl-controls-minimize::before {
@@ -95,7 +92,6 @@
   border: 1.5px solid;
   border-radius: 2px;
 }
-.dl-controls .dl-controls-button:hover { background: var(--dl-soft, #f5f5f5); }
 .dl-controls-handle::before {
   content: "";
   flex: none;
@@ -113,29 +109,25 @@
   gap: .5rem;
 }
 .dl-controls-row, .dl-controls-label { min-width: 0; overflow-wrap: anywhere; }
-.dl-controls :is(input, select, button), .dl-controls-exact input {
-  font: inherit;
-  min-width: 0;
-  color: inherit;
-  margin: 0;
+.dl-controls-row input, .dl-controls-exact input { margin: 0; min-width: 0; color: inherit; font: inherit; }
+.dl-controls-exact {
+  color: var(--dl-ink, #202020);
+  background: var(--dl-raised, #fff);
+  border: 1px solid var(--dl-line, #dedede);
+  border-radius: var(--dl-radius-sm, 6px);
+  min-height: var(--dl-control, 32px);
+  box-sizing: border-box;
 }
-.dl-controls :is(input[type=text], select, input[type=color], button), .dl-controls-exact {
-  border: 1px solid var(--border, #c3c3c3);
-  border-radius: 8px;
-  background: var(--dl-surface, #fff);
-  min-height: 34px;
-  padding: 5px 9px;
-}
-.dl-controls :is(input[type=text], select) { width: 54%; }
+.dl-controls-row :is(input[type=text], select) { width: 54%; }
 .dl-controls :is(input[type=color], select, button, input[type=checkbox]) { cursor: pointer; }
 .dl-controls input[type=color] { padding: 2px 4px; width: 3.5rem; }
 .dl-controls input[type=checkbox] { width: 1.2rem; height: 1.2rem; }
 .dl-controls-numeric { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: .85rem; }
 .dl-controls-numeric .dl-controls-label { display: grid; grid-template-columns: minmax(0, 1fr); gap: .375rem; }
-.dl-controls-row-resettable { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: .55rem; }
+.dl-controls-row-resettable { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--dl-space-2, 8px); }
 .dl-controls-numeric.dl-controls-row-resettable { grid-template-columns: minmax(0, 1fr) auto auto; }
 .dl-controls .dl-controls-row .dl-controls-reset {
-  min-width: 32px;
+  min-width: var(--dl-control, 32px);
   font-size: 1.125rem;
   color: var(--dl-accent, #303030);
   border: 0;
@@ -144,7 +136,7 @@
 }
 .dl-controls-reset:disabled { visibility: hidden; }
 .dl-controls-numeric .dl-controls-reset { align-self: end; }
-.dl-controls input[type=range] { width: 100%; cursor: ew-resize; height: 24px; }
+.dl-controls input[type=range] { width: 100%; height: var(--dl-control, 32px); cursor: ew-resize; }
 .dl-controls-exact { align-self: end; cursor: text; padding: 3px 8px; gap: .2rem; font-variant-numeric: tabular-nums; }
 .dl-controls-exact input { width: 5.4ch; border: none; background: transparent; padding: 0; text-align: end; appearance: textfield; }
 .dl-controls-exact input::-webkit-inner-spin-button { appearance: none; }
@@ -152,22 +144,8 @@
 .dl-controls-view {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 3px;
-  padding: 3px;
-  border-radius: 10px;
-  background: var(--dl-soft, #efefef);
 }
-.dl-controls .dl-controls-view button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  background: transparent;
-  border: 1px solid transparent;
-  border-radius: 7px;
-  color: var(--dl-muted, #606060);
-  font-weight: 550;
-}
+.dl-controls-view button { gap: var(--dl-space-2, 8px); }
 .dl-controls-view button::before { content: ""; flex: none; }
 .dl-controls-view button:first-child::before {
   width: 5px;
@@ -181,21 +159,14 @@
   border-block: 6px solid transparent;
   border-left: 10px solid currentColor;
 }
-.dl-controls .dl-controls-view button:hover { color: var(--text); }
-.dl-controls .dl-controls-view button[aria-pressed=true] {
-  color: var(--dl-surface, #fff);
-  background: var(--text);
-  border-color: var(--text);
+.dl-controls :where(input[type=range],input[type=checkbox],summary):focus-visible {
+  outline: 2px solid var(--dl-focus, #303030);
+  outline-offset: 2px;
 }
-.dl-controls :focus-visible, .dl-controls-exact:focus-within { outline: 2px solid var(--dl-accent, #303030); outline-offset: 3px; }
 .dl-controls-exact input:focus { outline: none; }
 @media (pointer: coarse) {
   .dl-controls :is(input, select), .dl-controls-exact input { font-size: 1rem; }
-  .dl-controls :is(button, select, summary, .dl-controls-label), .dl-controls-exact,
-  .dl-controls button:is(.dl-controls-button, .dl-controls-handle) { min-height: 44px; }
-  .dl-controls input[type=range] { height: 36px; }
-  .dl-controls .dl-controls-minimize { min-width: 44px; }
-  .dl-controls .dl-controls-view button { min-height: 44px; }
+  .dl-controls :is(summary, .dl-controls-label) { min-height: 44px; }
 }
 @media (max-width: 359px), (pointer: coarse) {
   .dl-controls-button kbd { display: none; }

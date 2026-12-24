@@ -2,7 +2,7 @@
 
 Start with the real component at its intended size. For a [specific reference](match.md), align the views before exposing controls. Reuse the project’s inspector where possible. Keep each slider drag to one edit. Reuse existing replay and [history](history.md#undo-and-redo) controls.
 
-Start by checking that a change visibly affects the real preview and that you can reverse it. Use [precision steps, modified indicators and individual reset](editing.md#adjust-one-value) where they help. Stop here when this answers the question.
+Start by checking that a change visibly affects the real preview and that you can reverse it. For reusable tuning, include [precise inputs, modified indicators and individual reset](editing.md#adjust-one-value). Use the [shared footer](tooling.md#keep-a-tuning-session) or equivalent project controls. Preserve each variant’s settings independently.
 
 Keep the controls visually separate from the work. Use a [neutral palette](tooling.md#style-the-tuning-tools) for the inspector, sliders, timeline, curve editor and presets. Preserve the preview’s colors when switching themes or comparing variants.
 
@@ -74,4 +74,4 @@ Allow the designer to hold transient states, then release them to try real input
 ## Keep time and state predictable
 
 - For linked events or editable sequences, use the [timeline guide](timeline.md). Respect reduced motion, keep replay intentional and stop unused work when leaving the preview.
-- For a settings comparison, initialize **Draft** from **Saved**. Switch views without discarding edits. Keep the same seed, sample data and playhead. Make the scope of reset clear. An experiment can stay entirely in memory. Use [history](history.md) for an edit trail or [save and apply](save-and-apply.md) for project settings.
+- For a settings comparison, initialize **Draft** from **Saved**. Switch views without discarding edits. Keep the same seed, sample data and playhead. Make the scope of reset clear. A quick experiment can stay in memory. Use [history](history.md) for an edit trail or [save and apply](save-and-apply.md) for project settings.

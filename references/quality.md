@@ -10,7 +10,7 @@ Apply the same relevant checks to the baseline, each actual candidate and any hy
 | Interaction and forms | Complete the main task. Try keyboard, touch, interruption, dismissal, error and retry with simulated actions. Check names, reading order and focus return. |
 | Floating settings | Drag with mouse and touch, tap to switch sides, then use arrows and Home. Minimize, drag, hide and reopen from the trigger. Restore at a narrow width. Check position, focus, scrolling and edits. Keep the draft and undo history unchanged. |
 | Panel shortcut | Toggle twice with Shift+H, then remap and disable it. Check the displayed binding and leave the old keys free. Try typing, composition, a held key, a dialog and a shortcut handled by the preview. Leave the study and confirm the shortcut is gone. |
-| Lab interface | Check the index, controls and feedback in default, hover, focus and selected states. Keep the tools grayscale and verify that previews and swatches retain their colors. |
+| Lab interface | Check [the shared system](design-system.md) in light and dark. Test touch, hover, keyboard focus, disabled and selected states. Keep controls grayscale. Compare the preview and swatches before and after switching themes. |
 | Nested experiences | Before activation, can someone tell whose controls these are and what each affects? Try the same task with the lab tools hidden. Check that the intended experience still works and that a change of view or state keeps those distinctions clear. |
 | Content and layout | Use the same long, short, empty or crowded fixtures. Check the actual target width, zoom and any critical breakpoint. |
 | Graphic design | Check the first read, silhouette, spacing, essential copy, crop and contrast in the intended placement. Open the exported file independently at its intended dimensions. Inspect edge cases such as the longest event name or densest generated field. |
@@ -27,6 +27,8 @@ For a [branching study](rounds.md), return to an earlier round and try another c
 ## Keep evidence proportionate
 
 Check every slider on desktop and mobile. Can you see and type into its labeled number field? Drag, type a precise value, then try reset, undo and preset recall where available. Verify the slider, number and preview agree each time. Check fractional steps and both limits. A slider can silently round a default that falls between steps. Check that unrelated values survive the edit.
+
+For reusable tuning, switch variants, compare with Saved, inspect changed values and reset one. Confirm a linked edit undoes in one step. Reload and recover a draft. Recall a named preset, import a valid export and reject an incompatible one. For a project file, [test the writer](save-and-apply.md#test-without-changing-real-settings) with a stale revision and a failed save. Confirm the real consumer reads the intended values when connected.
 
 For each study that adds draft history, check [undo and redo](history.md#undo-and-redo) by button and keyboard. For a simple preview, check the native undo or property reset that the study exposes. Reverse a whole drag or trim in one step. Confirm text fields keep native undo and replay leaves the draft usable.
 

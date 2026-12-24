@@ -1,8 +1,8 @@
 ---
 name: design-lab
-description: Explore, compare and tune working UI, motion, marketing pages, graphics, illustration and visual identity. Use for design alternatives, art direction, visual research, repeated refinements, reference matching, asset conversion, hard-to-reach states, implementation benchmarks or a reusable development-only /lab. Supports standalone HTML, live controls, enter and exit animations, and requests like “Show the full journey on a canvas”.
+description: Explore, compare and tune working UI, motion, marketing pages, graphics, illustration and visual identity. Use for design alternatives, art direction, visual research, repeated refinements, reference matching, asset conversion, hard-to-reach states, implementation benchmarks or a reusable development-only /lab. Supports standalone HTML, live controls, saved tuning, enter and exit animations, and requests like “Show the full journey on a canvas”.
 metadata:
-  version: "2.0.0"
+  version: "2.2.0"
 ---
 
 # Design Lab
@@ -11,17 +11,17 @@ metadata:
 
 ## Find the decision
 
-What should someone be able to see, try or use when you finish? Infer it from the conversation, project and existing work. Ask only when the answer would change what you build. Respect discussion, inspection, planning, research and diagnosis requests. Stop at the requested scope.
+Infer the decision from context. Ask only when it changes the work. Respect discussion, inspection, planning, research and diagnosis requests.
 
-- **The change is clear.** “Reduce the gap by 4 px” or “Set the fade to 180 ms” means edit and verify, then stop. Skip new controls, variants and routes. The same applies to a specific measurement, combination or export.
-- **The designer is still searching.** Try a sketch or working interaction. When asked for options, vary only what’s open. Respect the requested count.
-- **Repeated guesses miss the same detail.** Identify what blocks judgment. Fix a known defect directly. Otherwise propose the smallest experiment that exposes the difference. Say what it shows, what the designer can change and what comes out. If already asked to build it, proceed.
+- **Clear request.** “Set the fade to 180 ms” means edit and verify, then stop. Keep precise measurements, combinations and exports equally direct. Skip new controls, variants and routes.
+- **Open question.** Sketch or prototype. Vary only what’s open and respect the requested count.
+- **Repeated misses.** Identify what blocks judgment. Fix known defects directly. Otherwise propose the smallest experiment that reveals the difference, its controls and output. Build it when requested.
 
-Reuse the real component, technique and fixtures. Check what consumes the result before choosing an export format. Start with one repeatable action. Let the designer try it and return to the start.
+Reuse the real component, technique and fixtures. Start with one repeatable action. Check what consumes the result before choosing an export format.
 
 ## Follow the request
 
-Read only the relevant guides. Combine them when needed. Follow intent even when the wording differs.
+Combine only the relevant guides.
 
 | What the designer wants | Where to start |
 | --- | --- |
@@ -35,9 +35,11 @@ Read only the relevant guides. Combine them when needed. Follow intent even when
 
 ## Try and compare
 
-Default to full-size Preview. Keep the subject visible while adjusting it, including on phones. Test with real, difficult content. Switch directions instantly at the same state and size. Give each equal care, a name, a distinct tradeoff and an independent draft. Match replays when comparing motion. Make edits reversible. Add [editing tools](references/editing.md) and [history](references/history.md) when useful.
+Default to full-size Preview. Keep the subject visible on phones. Test difficult content. Give each direction equal care, a name, a tradeoff and an independent draft. Switch instantly at the same size, state and replay time.
 
-**Pair every slider with a visible, labeled number input**, including custom sliders and timeline playheads. Keep both together on phones. Share units, bounds, step and draft. Dragging or typing updates both controls and the preview. Keep them in sync through reset, undo and preset changes.
+For reusable tuning, use [one panel](references/tooling.md#keep-a-tuning-session) with live previews, **Undo**, **Redo** and **Show saved**. **Reset** one or all values to the latest save. Count changes and let designers inspect, copy or revert them. Separate [recovery, presets and sharing](references/history.md) from [project saves](references/save-and-apply.md). In projects, offer **Save** to a known settings file. Show its path and consumers. Confirm writes, preserve drafts on failure and offer JSON import/export when offline or unable to write. Make [linked edits](references/editing.md) opt-in.
+
+**Pair every slider with a visible, labeled number input**, including custom sliders and timeline playheads on phones. Share units, bounds, steps and draft. Sync both controls and preview on drag, typing, reset, undo and preset recall.
 
 Honor explicit canvas requests. “Show the full journey on a canvas” or “Map the entire flow” opens the [journey](references/journeys.md) with `expanded: true`. Show all reachable branches and recovery paths. Flag gaps and unverified transitions. For the happy path alone, verify the main success route. Group supported [component states](references/components.md) or arrange [independent drafts](references/canvas.md) when requested.
 
@@ -52,12 +54,12 @@ For [two-way motion](references/tune.md#tune-enter-and-exit), always show **Ente
 ## Keep the lab separate
 
 - Reuse the [workspace](references/workspace.md). List new `/lab/<slug>` pages once in the [index](references/index.md). Keep old `/proto` links working. Standalone HTML needs no route. Use native inputs or only the [browser tools](references/tooling.md) needed.
-- Keep product actions in the preview. Distinguish viewer actions from designer settings. Keep tools grayscale and artwork, swatches and thumbnails in color.
+- Use the [Design Lab system](references/design-system.md) for grayscale tools in light and dark. Preserve product styling, artwork, swatches and thumbnails. Keep product actions in the preview. Default unstyled prototypes, dashboards and utilities to these foundations. Follow the brief for creative work.
 - Group `/lab` meta controls in a [draggable panel](references/tooling.md#move-floating-controls). Support minimize, hide and visible reopen. Show the active shortcut (**Shift+H** by default). Let builders remap or disable it. Preserve position, minimized state and edits when hidden. Retain existing inline and docked layouts.
 - Keep studies, editors and writers development-only. Protect private references, use permitted material and isolate real submissions, analytics, downloads and navigation.
 
 ## Verify and hand off
 
-[Check](references/quality.md) the result at its intended size. Try real interactions and reset. A screenshot only verifies appearance. Give the result, how to try it, what persists and any unverified limits.
+[Check](references/quality.md) the result at its intended size. Try real interactions and reset. A screenshot only verifies appearance. Show how to reopen it, where settings live, what changed and any unverified limits.
 
 The designer chooses unless they delegate. Offer Soul for creative critique when available and useful. Distinguish preference from evidence and get approval before recording [reasons or broader rules](references/decisions.md). Preview leaves product defaults alone. [Save, export or apply](references/save-and-apply.md) only as requested, using exact selected values. Keep reusable studies unless asked to remove them.

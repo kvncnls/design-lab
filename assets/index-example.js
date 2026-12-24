@@ -4,10 +4,12 @@
   // These are the dates the examples joined the collection. Keep them fixed across edits.
   const added = '2026-12-15T18:20:44-05:00';
   const studies = [
+    { name: 'Component gallery', path: 'gallery-example.html', type: 'tool', category: 'Design system', createdAt: '2026-12-23T20:35:00-08:00',
+      description: 'Inspect controls, edit a live study and compare light and dark themes.' },
     { name: 'Menu motion', path: 'menu-example.html', type: 'tool', category: 'Motion', createdAt: '2026-12-23T12:52:17-08:00',
-      description: 'Tune start time, stagger, duration, easing and blur independently for opening and closing.' },
+      description: 'Tune opening and closing separately, link a property or compare changes with the original.' },
     { name: 'Orbit study', path: 'controls-example.html', type: 'tool', category: 'Visual design', createdAt: '2026-12-23T00:43:18-08:00',
-      description: 'Adjust a rosette and drag the floating settings panel clear of the artwork.' },
+      description: 'Tune two rosettes independently, save presets and drag the settings panel clear of the artwork.' },
     { name: 'Festival poster', path: 'poster-example.html', type: 'tool', category: 'Visual design', createdAt: '2026-12-20T09:45:51-08:00',
       description: 'Compare three art directions, branch from a favorite and export the artwork.' },
     { name: 'Session picker', path: 'schedule-example.html', type: 'prototype', category: 'Scheduling', createdAt: '2026-12-20T09:45:51-08:00',

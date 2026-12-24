@@ -1,6 +1,16 @@
 # Changelog
 
-## Unreleased
+## 2.2.0 · 2026-12-23
+
+- Try the [component gallery](assets/gallery-example.html) in light, dark or system appearance. Change a drawing and explore the real tools together.
+- The [Design Lab system](references/design-system.md) gives lab controls shared sizing, type, surface colors, focus, motion and action hierarchy. It uses native controls and scoped CSS with no MDS-React dependency.
+- Keep existing product styling. Use the neutral defaults for new functional prototypes without a visual direction and follow the brief for creative work.
+
+## 2.1.0 · 2026-12-23
+
+- [Save menu motion](GUIDE.md#save-your-tuning) to a development settings file. Review changes against the latest saved values, keep editing while saving and recover from conflicts.
+- Use Undo, Redo, property reset, change summaries, local draft recovery and portable presets in Menu motion, Orbit and Save confirmation.
+- Compare live thumbnails of two independent Orbit designs. Link one menu property across Enter and Exit when you want to edit both together.
 
 - Type exact values beside every slider, including fade timing, sampling coordinates, print angles and the timeline playhead. Dragging and typing update the same preview.
 
@@ -41,7 +51,7 @@
 
 ## 1.7.0 · 2026-12-16
 
-- Prioritize [time to first usable experiment](README.md#time-to-first-usable-experiment). Start with one action the designer can try and repeat. Add editing tools only when they help answer the question.
+- Prioritize [time to first usable experiment](GUIDE.md#time-to-first-usable-experiment). Start with one action the designer can try and repeat. Add editing tools only when they help answer the question.
 - Use arrow keys for [precise adjustments](references/editing.md#adjust-one-value), spot modified values and reset one property without losing other edits. Try all three in [Save confirmation](assets/timing-example.html).
 - In the [Ripple study](assets/example.html), hold to compare the original at the same playhead position. Copy just the easing, palette or duration between effects and undo a paste in one step.
 - Offer [local draft recovery](references/editing.md#recover-a-draft) for longer experiments. Restore or discard a draft for up to seven days. Named snapshots and row layouts stay separate.

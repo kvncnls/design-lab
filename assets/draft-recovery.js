@@ -49,8 +49,8 @@
     status.setAttribute('role', 'status');
     status.setAttribute('aria-live', 'polite');
     const actions = make('div', 'dl-draft-recovery__actions');
-    const restore = make('button', 'dl-draft-recovery__button', 'Restore draft');
-    const discard = make('button', 'dl-draft-recovery__button', 'Discard');
+    const restore = make('button', 'dl-draft-recovery__button dl-button', 'Restore draft');
+    const discard = make('button', 'dl-draft-recovery__button dl-button dl-ghost', 'Discard');
     restore.type = discard.type = 'button';
     actions.append(restore, discard);
     root.append(message, status, actions);
@@ -144,6 +144,12 @@
     else say('Draft recovery unavailable.');
 
     return {
+      // A successful project write changes what counts as an unsaved edit.
+      setBaseline(values) {
+        const next = check(values);
+        if (!next) throw new TypeError('Invalid saved settings.');
+        baseline = next;
+      },
       update(draft) {
         if (destroyed || !storage) return;
         const candidate = check(draft);

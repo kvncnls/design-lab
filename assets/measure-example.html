@@ -4,11 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Measured light · Design Lab</title>
+<link rel="stylesheet" href="design-system.css">
 <link rel="stylesheet" href="controls.css">
 <link rel="stylesheet" href="measure-example.css">
 <link rel="stylesheet" href="draft-history.css">
+<script defer src="gallery-theme.js"></script>
 </head>
-<body>
+<body class="dl-ui" data-dl-page>
 <header class="topbar">
   <div>
     <h1>Sample a color</h1>
@@ -49,8 +51,8 @@
         <input id="point-y" type="range" min="0" max="100" step="1" value="46">
       </div>
       <div class="actions">
-        <button class="primary" id="emphasis" type="button" aria-pressed="false">Emphasize card</button>
-        <button class="secondary" id="reset" type="button">Reset point</button>
+        <button class="dl-button dl-primary primary" id="emphasis" type="button" aria-pressed="false">Emphasize card</button>
+        <button class="dl-button dl-ghost secondary" id="reset" type="button">Reset point</button>
         <div class="dl-history" role="group" aria-label="Sampling point history">
         <button type="button" id="undo" aria-keyshortcuts="Meta+Z Control+Z" title="Undo (⌘/Ctrl+Z)" disabled>Undo</button>
         <button type="button" id="redo" aria-keyshortcuts="Meta+Shift+Z Control+Shift+Z" title="Redo (⇧⌘/Ctrl+Shift+Z)" disabled>Redo</button>

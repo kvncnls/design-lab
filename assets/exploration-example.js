@@ -33,18 +33,18 @@
   const stage = $('#stage');
   const explorer = $('#explorer');
   explorer.innerHTML = `
-    <label class="round-label">Round <select id="round"></select></label>
-    <button id="parent" class="text-link"></button>
+    <label class="round-label">Round <select id="round" class="dl-input"></select></label>
+    <button id="parent" class="text-link dl-button dl-ghost"></button>
     <h2 id="question" tabindex="-1"></h2>
     <div id="options" role="group" aria-labelledby="question"></div>
     <div id="tools"></div>
     <p id="cost" aria-live="polite"></p>
-    <button id="branch" class="primary"></button>
+    <button id="branch" class="dl-button dl-primary"></button>
     <a class="jump" href="#stage">View preview ↑</a>
     <div class="files">
-      ${poster ? '<button id="svg">Export SVG</button>' : ''}
-      <button id="export">Export JSON</button>
-      <button id="open">Open JSON</button>
+      ${poster ? '<button id="svg" class="dl-button dl-ghost">Export SVG</button>' : ''}
+      <button id="export" class="dl-button dl-ghost">Export JSON</button>
+      <button id="open" class="dl-button dl-ghost">Open JSON</button>
       <input type="file" id="file" accept=".json,application/json" hidden>
     </div>
     <p class="storage">Rounds last until reload. Export JSON to reopen ${poster
@@ -76,7 +76,7 @@
     host.innerHTML = `
       <div class="tune-bar">
         <span class="dl-history"><button>Undo</button><button>Redo</button></span>
-        ${poster ? '<button class="roll">New variation</button>' : ''}
+        ${poster ? '<button class="roll dl-button dl-ghost">New variation</button>' : ''}
       </div>
       <div class="settings"></div>
       ${poster ? '<p class="seed" aria-live="polite"></p><div class="recent" role="group" aria-label="Recent seeds"></div>' : ''}`;
@@ -106,6 +106,7 @@
       list.replaceChildren('Recent');
       for (const seed of recent) {
         const button = document.createElement('button');
+        button.className = 'dl-button dl-ghost';
         button.textContent = seed;
         button.setAttribute('aria-label', 'Use seed ' + seed);
         button.onclick = () => {
@@ -158,6 +159,7 @@
     if (!variation) choices.forEach((draft, i) => {
       const idea = level === 'concept' ? conceptOf(draft) : executionOf(draft);
       const button = document.createElement('button');
+      button.className = 'dl-button';
       const name = document.createElement('strong'), gain = document.createElement('span');
       name.textContent = idea.name;
       gain.textContent = idea.gain;

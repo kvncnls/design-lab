@@ -4,46 +4,44 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ripple study · Design Lab</title>
+<link rel="stylesheet" href="design-system.css">
 <link rel="stylesheet" href="controls.css">
 <link rel="stylesheet" href="curve.css">
 <link rel="stylesheet" href="timeline.css">
 <link rel="stylesheet" href="variations.css">
 <style>
   :root {
-    --dl-ink: #202020;
-    --dl-muted: #606060;
-    --dl-accent: #303030;
-    --dl-line: #dedede;
-    --dl-surface: #fff;
-    --dl-soft: #f4f4f4;
-    font: 16px/1.45 system-ui, sans-serif;
-    color: var(--dl-ink);
-    background: #f8f8f8;
+    font-family: var(--dl-font, system-ui, sans-serif);
+    font-size: 16px;
+    line-height: 1.45;
+    color: var(--dl-ink, #202020);
+    background: var(--dl-page, #f8f8f8);
   }
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
   body { max-width: 1300px; margin: auto; padding: 0 clamp(12px, 3.5vw, 52px) 32px; }
   button, input, select, textarea { font: inherit; color: inherit; }
   button { cursor: pointer; }
-  :focus-visible { outline: 2px solid var(--dl-accent); outline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--dl-focus, var(--dl-accent, #303030)); outline-offset: 3px; }
   body > header, .brand, .tools, .switch, .copy, .section-title { display: flex; align-items: center; gap: 12px; }
   body > header { min-height: 84px; justify-content: space-between; }
   h1, h2, p { margin: 0; }
-  h1 { font-size: 1rem; font-weight: 500; color: var(--dl-muted); letter-spacing: -.025em; }
+  h1 { font-size: 1rem; font-weight: 500; color: var(--dl-muted, #606060); letter-spacing: -.025em; }
   h2 { font-size: .96rem; font-weight: 610; letter-spacing: -.015em; }
   .brand strong { font-size: 1.12rem; letter-spacing: -.05em; }
-  .brand svg { color: var(--dl-accent); }
-  .slash { color: #b3b3b3; }
-  .copy, .ghost, .switch button { border: 0; border-radius: 8px; font-size: .84rem; font-weight: 550; }
-  .copy { padding: 10px 15px; background: var(--dl-ink); color: white; gap: 8px; }
-  .copy:hover { background: #414141; }
-  .ghost { background: transparent; color: var(--dl-muted); padding: 8px; }
-  .ghost:hover { background: var(--dl-soft); color: var(--dl-ink); }
+  .brand svg { color: var(--dl-accent, #303030); }
+  .slash { color: var(--dl-muted, #606060); }
+  .copy, .ghost, .switch button { border: 0; font-size: .84rem; font-weight: 550; }
+  .copy, .ghost { border-radius: 999px; }
+  .switch button { border-radius: var(--dl-radius-sm, 6px); }
+  .copy { gap: 8px; }
+  .ghost { background: transparent; color: var(--dl-muted, #606060); padding: 8px; }
+  .ghost:hover { background: var(--dl-hover, var(--dl-soft, #f4f4f4)); color: var(--dl-ink, #202020); }
   .sheet {
-    background: var(--dl-surface);
-    border: 1px solid var(--dl-line);
-    box-shadow: 0 2px 3px #00000004;
-    border-radius: 18px;
+    background: var(--dl-surface, #fff);
+    border: 1px solid var(--dl-line, #dedede);
+    box-shadow: var(--dl-shadow, 0 2px 3px #00000008);
+    border-radius: var(--dl-radius-lg, 16px);
     min-width: 0;
     padding: clamp(15px, 2vw, 24px);
   }
@@ -70,55 +68,56 @@
   }
   .art { width: 100%; height: 100%; min-height: 0; display: block; }
   .stage-caption {
+    color-scheme: light;
     position: absolute;
     inset: 16px 19px auto;
     display: flex;
     justify-content: space-between;
-    font: 500 .75rem/1.4 ui-monospace, monospace;
-    color: var(--dl-muted);
+    font: 500 .75rem/1.4 var(--dl-mono, ui-monospace, monospace);
+    color: var(--dl-muted, #606060);
     pointer-events: none;
   }
   .stage-caption span { display: flex; align-items: center; gap: 7px; }
-  .stage-caption span::before { content: ""; width: 7px; height: 7px; background: var(--dl-accent); border-radius: 50%; }
+  .stage-caption span::before { content: ""; width: 7px; height: 7px; background: var(--dl-accent, #303030); border-radius: 50%; }
   #compare {
     position: absolute;
     bottom: 12px;
     left: 12px;
-    background: #fffe;
-    border: 1px solid var(--dl-line);
-    color: var(--dl-ink);
+    background: var(--dl-floating, #fff);
+    border: 1px solid var(--dl-line, #dedede);
+    color: var(--dl-ink, #202020);
     touch-action: none;
     user-select: none;
     -webkit-user-select: none;
     -webkit-touch-callout: none;
   }
-  #compare[aria-pressed=true], #paste-properties:enabled { background: var(--dl-accent); color: white; }
+  #compare[aria-pressed=true], #paste-properties:enabled { background: var(--dl-accent, #303030); color: var(--dl-on-accent, #fff); }
   .dl-draft-recovery, .dl-draft-recovery__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  .dl-draft-recovery { margin-bottom: 16px; padding: 10px 16px; font-size: .875rem; background: #eaeaea; border-radius: 12px; }
+  .dl-draft-recovery { margin-bottom: 16px; padding: 10px 16px; font-size: .875rem; background: var(--dl-soft, #f4f4f4); border-radius: var(--dl-radius, 10px); }
   .dl-draft-recovery__actions { margin-left: auto; }
-  .dl-draft-recovery button { border: 0; border-radius: 8px; background: white; font-weight: 550; padding: 10px 12px; }
+  .dl-draft-recovery button { border: 0; border-radius: var(--dl-radius-sm, 6px); background: var(--dl-raised, #fff); font-weight: 550; padding: 10px 12px; }
   #transfer { margin-top: 15px; font-size: .875rem; }
   #transfer summary { padding: 8px 0; font-weight: 550; cursor: pointer; }
-  #transfer button { padding-inline: 12px; background: var(--dl-soft); color: var(--dl-ink); }
-  #transfer button:disabled { color: var(--dl-muted); cursor: default; }
+  #transfer button { padding-inline: 12px; background: var(--dl-soft, #f4f4f4); color: var(--dl-ink, #202020); }
+  #transfer button:disabled { color: var(--dl-muted, #606060); cursor: default; }
   #paste-options { border: 0; margin: 12px 0 0; padding: 0; }
-  #paste-options legend { color: var(--dl-muted); padding: 0; }
+  #paste-options legend { color: var(--dl-muted, #606060); padding: 0; }
   #paste-options label { display: inline-flex; align-items: center; gap: 5px; min-height: 36px; margin-right: 6px; }
-  #paste-options input { margin: 0; width: 16px; height: 16px; accent-color: var(--dl-accent); }
+  #paste-options input { margin: 0; width: 16px; height: 16px; accent-color: var(--dl-accent, #303030); }
   #paste-properties { display: block; margin-top: 4px; }
-  #transfer-status:not(:empty) { margin-top: 8px; color: var(--dl-muted); }
+  #transfer-status:not(:empty) { margin-top: 8px; color: var(--dl-muted, #606060); }
   .section-title { justify-content: space-between; margin-bottom: 14px; }
-  .section-title p, .hint { color: var(--dl-muted); font-size: .875rem; }
-  .switch { padding: 4px; background: var(--dl-soft); border-radius: 11px; gap: 3px; margin-bottom: 24px; }
-  .switch button { flex: 1; padding: 8px 4px; background: transparent; color: var(--dl-muted); }
-  .switch button[aria-pressed=true] { color: var(--dl-ink); background: white; box-shadow: 0 1px 4px #00000018; }
-  .hint { border-top: 1px solid var(--dl-line); margin-top: 22px; padding-top: 16px; line-height: 1.55; }
+  .section-title p, .hint { color: var(--dl-muted, #606060); font-size: .875rem; }
+  .switch { padding: 4px; background: var(--dl-soft, #f4f4f4); border-radius: var(--dl-radius, 10px); gap: 3px; margin-bottom: 24px; }
+  .switch button { flex: 1; padding: 8px 4px; background: transparent; color: var(--dl-muted, #606060); }
+  .switch button[aria-pressed=true] { color: var(--dl-ink, #202020); background: var(--dl-raised, #fff); box-shadow: var(--dl-shadow, 0 1px 4px #00000018); }
+  .hint { border-top: 1px solid var(--dl-line, #dedede); margin-top: 22px; padding-top: 16px; line-height: 1.55; }
   .inspector { min-height: 315px; }
-  #stagger-hint { margin-top: 8px; font-size: .813rem; color: var(--dl-muted); }
-  #easing { border-top: 1px solid var(--dl-line); margin-top: 20px; padding-top: 16px; }
+  #stagger-hint { margin-top: 8px; font-size: .813rem; color: var(--dl-muted, #606060); }
+  #easing { border-top: 1px solid var(--dl-line, #dedede); margin-top: 20px; padding-top: 16px; }
   .inspector section { min-width: 0; }
-  #style-panel:focus { outline: 2px solid var(--dl-accent); outline-offset: 6px; border-radius: 8px; }
-  #back-to-effect { color: var(--dl-accent); }
+  #style-panel:focus { outline: 2px solid var(--dl-focus, var(--dl-accent, #303030)); outline-offset: 6px; border-radius: var(--dl-radius-sm, 6px); }
+  #back-to-effect { color: var(--dl-accent, #303030); }
   #timing .dl-time, #presets .dl-var { border: 0; box-shadow: none; padding: 0; border-radius: 0; }
   #timing .dl-time { font-size: .875rem; overflow: visible; }
   #timing .dl-time__toolbar { padding-top: 0; }
@@ -127,10 +126,10 @@
   #presets .dl-var { font-size: .875rem; }
   #presets .dl-var__header { min-height: auto; }
   #presets .art { display: block; width: 100%; height: 100%; background: #f6f6f6; }
-  dialog { color: inherit; border: 1px solid var(--dl-line); border-radius: 16px; width: min(92vw, 34rem); padding: 24px; }
+  dialog { color: inherit; background: var(--dl-floating, var(--dl-surface, #fff)); border: 1px solid var(--dl-line, #dedede); border-radius: var(--dl-radius-lg, 16px); width: min(92vw, 34rem); padding: 24px; }
   dialog::backdrop { background: #17171750; }
-  textarea { width: 100%; margin-top: 14px; border: 1px solid var(--dl-line); border-radius: 8px; padding: 12px; resize: vertical; }
-  #message { font-size: .8rem; color: var(--dl-muted); }
+  textarea { width: 100%; margin-top: 14px; border: 1px solid var(--dl-line, #dedede); border-radius: var(--dl-radius-sm, 6px); padding: 12px; resize: vertical; background: var(--dl-raised, #fff); }
+  #message { font-size: .8rem; color: var(--dl-muted, #606060); }
   @media (max-width: 870px) {
     html { scroll-padding-top: min(35svh, 320px); }
     main { grid-template-columns: minmax(0, 1fr); }
@@ -160,8 +159,9 @@
   }
 </style>
 <link rel="stylesheet" href="draft-history.css">
+<script defer src="gallery-theme.js"></script>
 </head>
-<body>
+<body class="dl-ui" data-dl-page>
 <header>
   <div class="brand">
     <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4">
@@ -171,7 +171,7 @@
   </div>
   <div class="tools">
     <span id="message" role="status"></span>
-    <button class="copy" type="button" id="copy">
+    <button class="copy dl-button dl-primary" type="button" id="copy">
       <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="7" y="7" width="10" height="11" rx="2"/><path d="M4 13H3a1 1 0 0 1-1-1V4a2 2 0 0 1 2-2h7a1 1 0 0 1 1 1v1"/></svg>
       Copy prompt
     </button>
@@ -182,46 +182,46 @@
   <div class="study">
     <div class="sheet stage" id="scene" role="group" aria-label="A glow appears as the ball lands, followed by concentric ripples.">
       <div class="stage-caption" aria-hidden="true"><span id="preview-label">Preview</span><output id="stamp"></output></div>
-      <button type="button" class="ghost" id="compare" title="Hold with a pointer, Space or Enter">Hold for original</button>
+      <button type="button" class="ghost dl-button dl-ghost" id="compare" title="Hold with a pointer, Space or Enter">Hold for original</button>
     </div>
     <section class="sheet" aria-label="Timing">
       <div class="section-title">
         <h2>Timeline</h2>
         <div class="dl-history" role="group" aria-label="Draft history">
-        <button type="button" id="undo" aria-keyshortcuts="Meta+Z Control+Z" title="Undo (⌘/Ctrl+Z)" disabled>Undo</button>
-        <button type="button" id="redo" aria-keyshortcuts="Meta+Shift+Z Control+Shift+Z" title="Redo (⇧⌘/Ctrl+Shift+Z)" disabled>Redo</button>
+        <button type="button" class="dl-button dl-ghost" id="undo" aria-keyshortcuts="Meta+Z Control+Z" title="Undo (⌘/Ctrl+Z)" disabled>Undo</button>
+        <button type="button" class="dl-button dl-ghost" id="redo" aria-keyshortcuts="Meta+Shift+Z Control+Shift+Z" title="Redo (⇧⌘/Ctrl+Shift+Z)" disabled>Redo</button>
       </div>
       </div>
       <div id="timing"></div>
     </section>
   </div>
   <aside class="sheet inspector" aria-label="Edit the design">
-    <div class="switch" role="group" aria-label="Appearance and presets">
+    <div class="switch dl-segments" role="group" aria-label="Appearance and presets">
       <button aria-pressed="true" aria-controls="style-panel">Style</button>
       <button aria-pressed="false" aria-controls="presets-panel">Presets</button>
     </div>
     <section id="style-panel" tabindex="-1" aria-labelledby="effect-title">
       <div class="section-title">
         <h2 id="effect-title" aria-live="polite"></h2>
-        <button id="reset" type="button" class="ghost">Reset style</button>
+        <button id="reset" type="button" class="ghost dl-button dl-ghost">Reset style</button>
       </div>
       <div id="style-fields"></div>
       <p id="stagger-hint" hidden></p>
       <div id="easing"></div>
       <details id="transfer">
         <summary>Copy and paste properties</summary>
-        <button type="button" class="ghost" id="copy-properties">Copy properties</button>
+        <button type="button" class="ghost dl-button dl-ghost" id="copy-properties">Copy properties</button>
         <fieldset id="paste-options" hidden>
           <legend id="property-source"></legend>
           <label><input type="checkbox" value="easing" checked>Easing</label>
           <label><input type="checkbox" value="palette">Palette</label>
           <label><input type="checkbox" value="duration">Duration</label>
-          <button type="button" class="ghost" id="paste-properties" disabled>Paste properties</button>
+          <button type="button" class="ghost dl-button dl-ghost" id="paste-properties" disabled>Paste properties</button>
         </fieldset>
         <p role="status" id="transfer-status"></p>
       </details>
       <div class="hint">
-        <button type="button" id="back-to-effect" class="ghost">Back to selected clip</button>
+        <button type="button" id="back-to-effect" class="ghost dl-button dl-ghost">Back to selected clip</button>
       </div>
     </section>
     <section id="presets-panel" hidden>
@@ -231,7 +231,7 @@
   </aside>
 </main>
 <dialog aria-labelledby="copy-title">
-  <div class="section-title"><h2 id="copy-title">Copy your settings</h2><form method="dialog"><button class="ghost">Close</button></form></div>
+  <div class="section-title"><h2 id="copy-title">Copy your settings</h2><form method="dialog"><button class="ghost dl-button dl-ghost">Close</button></form></div>
   <p>Automatic copying is unavailable. Select and copy the text below.</p>
   <textarea aria-label="Preview prompt" rows="10" readonly></textarea>
 </dialog>
